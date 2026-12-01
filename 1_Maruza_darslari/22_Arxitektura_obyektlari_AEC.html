@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>22-modul. Yakuniy loyihalar — 3ds Max: asboblar atlasi</title>
-<meta name="description" content="Yigirma bir modul davomida asboblarni alohida o‘rgandik. Endi ularni uchta to‘liq loyihaga birlashtiramiz: mahsulot rendri, interyer va animatsiya. Bu modul — ish daftari: bosqichlar, tekshiruv ro‘yxatlari, baholash mezonlari va himoyaga tayyorgarlik.">
+<title>22-modul. Arxitektura obyektlari (AEC) — 3ds Max: asboblar atlasi</title>
+<meta name="description" content="Devor, eshik, deraza, zina va daraxtni har safar noldan modellash shart emas: 3ds Max’da ular uchun tayyor parametrik obyektlar bor. Bu modulda AEC to‘plami bilan tanishamiz va o‘lchamli CAD rejadan interyer yig‘amiz.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/22_Yakuniy_loyihalar.html">
+<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/22_Arxitektura_obyektlari_AEC.html">
 <meta name="theme-color" content="#0E1114">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mx326:theme')||'dark')}catch(e){}</script>
@@ -611,7 +611,7 @@ code{color:var(--accent)}
 </style>
 </head>
 <body data-prog="max">
-<script type="application/json" id="lesson-meta">{"id": "M22", "kind": "maruza", "num": 22, "prog": "max", "title": "Yakuniy loyihalar", "lead": "Yigirma bir modul davomida asboblarni alohida o‘rgandik. Endi ularni uchta to‘liq loyihaga birlashtiramiz: mahsulot rendri, interyer va animatsiya. Bu modul — ish daftari: bosqichlar, tekshiruv ro‘yxatlari, baholash mezonlari va himoyaga tayyorgarlik.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Loyihani brifdan yakuniy faylgacha bosqichlarga bo‘lasiz", "Mahsulot rendrini modeldan Arnold kadrigacha mustaqil bajarasiz", "Interyer vizualizatsiyasida o‘lcham, yorug‘lik va kompozitsiyani nazorat qilasiz", "Qisqa animatsiyani previzdan rasm ketma-ketligigacha olib borasiz", "O‘z ishingizni mezon bo‘yicha baholab, portfolioda ko‘rsatib himoya qilasiz"], "plan": ["1-loyiha: mahsulot rendri (modellashtirish, material, yorug‘lik, kamera)", "2-loyiha: interyer vizualizatsiyasi", "3-loyiha: personaj yoki obyekt animatsiyasi", "Portfolio tayyorlash va ishni himoya qilish"], "file": "22_Yakuniy_loyihalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M22", "kind": "maruza", "num": 22, "prog": "max", "title": "Arxitektura obyektlari (AEC)", "lead": "Devor, eshik, deraza, zina va daraxtni har safar noldan modellash shart emas: 3ds Max’da ular uchun tayyor parametrik obyektlar bor. Bu modulda AEC to‘plami bilan tanishamiz va o‘lchamli CAD rejadan interyer yig‘amiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Wall, Door va Window obyektlarini o‘lcham bo‘yicha qurasiz", "Eshik va derazani devorga to‘g‘ri joylab, teshik ochilishini tekshirasiz", "Zina turini tanlab, balandlik va pog‘ona sonini hisoblaysiz", "Railing‘ni yo‘l bo‘ylab qurasiz va Foliage’ni tejamli ishlatasiz", "CAD rejani import qilib, undan interyer qobig‘ini yig‘asiz"], "plan": ["Wall, Door va Window obyektlari", "Stairs va Railing", "Foliage va muhit obyektlari", "CAD reja asosida interyer yig‘ish"], "file": "22_Arxitektura_obyektlari_AEC.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">3ds</span><span>3ds Max: asboblar atlasi</span></a>
@@ -632,275 +632,267 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Modul · Autodesk 3ds Max 2027</span>
-  <h1>Yakuniy loyihalar</h1>
-  <p class="lead">Yigirma bir modul davomida asboblarni alohida o‘rgandik. Endi ularni uchta to‘liq loyihaga birlashtiramiz: mahsulot rendri, interyer va animatsiya. Bu modul — ish daftari: bosqichlar, tekshiruv ro‘yxatlari, baholash mezonlari va himoyaga tayyorgarlik.</p>
+  <h1>Arxitektura obyektlari (AEC)</h1>
+  <p class="lead">Devor, eshik, deraza, zina va daraxtni har safar noldan modellash shart emas: 3ds Max’da ular uchun tayyor parametrik obyektlar bor. Bu modulda AEC to‘plami bilan tanishamiz va o‘lchamli CAD rejadan interyer yig‘amiz.</p>
   <div class="meta">
     <span class="chip">:ik-kitob: <b>22-modul</b></span>
     <span class="chip">⏱ <b>3 akademik soat (120 daqiqa)</b></span>
     <span class="chip">🧊 <b>3D simulyatorlar</b> · 3ds Max 2027</span>
-    <span class="chip">⚡ Tugatilgan ish — eng yaxshi portfolio</span>
+    <span class="chip">⚡ O‘lcham to‘g‘ri — kadr ishonarli</span>
   </div>
   <div class="num">22</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Loyihani brifdan yakuniy faylgacha bosqichlarga bo‘lasiz</li><li>Mahsulot rendrini modeldan Arnold kadrigacha mustaqil bajarasiz</li><li>Interyer vizualizatsiyasida o‘lcham, yorug‘lik va kompozitsiyani nazorat qilasiz</li><li>Qisqa animatsiyani previzdan rasm ketma-ketligigacha olib borasiz</li><li>O‘z ishingizni mezon bo‘yicha baholab, portfolioda ko‘rsatib himoya qilasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>1-loyiha: mahsulot rendri (modellashtirish, material, yorug‘lik, kamera)</li><li>2-loyiha: interyer vizualizatsiyasi</li><li>3-loyiha: personaj yoki obyekt animatsiyasi</li><li>Portfolio tayyorlash va ishni himoya qilish</li></ol></div></div><div class="pyto"><p>Bir yo‘la uchta loyihani boshlamang. Bittasini oxirigacha yetkazing, keyin keyingisiga o‘ting: har tugatilgan ish navbatdagisini yengillashtiradi.</p></div></section>
-<div class="hook"><b class="q">Ish beruvchi sizning nimangizga qaraydi: bilgan tugmalaringizgami yoki tugatgan ishingizgami?</b><p>Futbolchini mashqdagi fintiga qarab emas, o‘yindagi natijasiga qarab baholaydilar. 3D’da ham shunday: bitta puxta tugatilgan kadr o‘nta yarim qolgan sahnadan ko‘proq gapiradi. Keling, o‘sha tugatilgan ishlarni quramiz.</p></div>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Wall, Door va Window obyektlarini o‘lcham bo‘yicha qurasiz</li><li>Eshik va derazani devorga to‘g‘ri joylab, teshik ochilishini tekshirasiz</li><li>Zina turini tanlab, balandlik va pog‘ona sonini hisoblaysiz</li><li>Railing‘ni yo‘l bo‘ylab qurasiz va Foliage’ni tejamli ishlatasiz</li><li>CAD rejani import qilib, undan interyer qobig‘ini yig‘asiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Wall, Door va Window obyektlari</li><li>Stairs va Railing</li><li>Foliage va muhit obyektlari</li><li>CAD reja asosida interyer yig‘ish</li></ol></div></div><div class="pyto"><p>Avval birliklarni tekshiring, keyin devor chizing. Millimetr bilan metr adashsa, eshik ignadek yoki osmono‘par bo‘lib chiqadi.</p></div></section>
+<div class="hook"><b class="q">Bitta xonaning devori, ikki derazasi va eshigini qancha vaqtda qurasiz: bir soatmi yoki besh daqiqami?</b><p>Uy sotuvchi sayt yoki mebel do‘koni mijozga xonaning ko‘rinishini tez ko‘rsatishi kerak. Parametrik arxitektura obyektlarida devor balandligini bitta son bilan o‘zgartirasiz, eshik esa o‘ziga o‘zi o‘rin ochadi. Keling, avval rejani, keyin xonani quramiz.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
 <h2>Tayanch iboralar</h2>
-<div class="w-flip" data-title="Loyiha atamalari"><script type="application/json">
+<div class="w-flip" data-title="Arxitektura atamalari"><script type="application/json">
 [
 {
-"t": "Brif",
-"d": "Maqsad, tomoshabin, format va muddat yozilgan qisqa topshiriq"
+"t": "AEC",
+"d": "Arxitektura, muhandislik va qurilish (Architecture, Engineering, Construction) sohasi"
 },
 {
-"t": "Referens",
-"d": "Shakl, material va yorug‘lik uchun namuna rasmlar"
+"t": "Parametrik obyekt",
+"d": "Shakli sonli qiymatlar bilan boshqariladigan obyekt"
 },
 {
-"t": "Blockout",
-"d": "Oddiy shakllar bilan o‘lcham va kompozitsiya qoralamasi"
+"t": "Justification",
+"d": "Devor qalinligi chizilgan chiziqning qaysi tomonida turishi"
 },
 {
-"t": "Previz",
-"d": "Animatsiyaning qo‘pol, tez ko‘rinadigan namunasi"
+"t": "Opening",
+"d": "Devorda eshik yoki deraza uchun ochilgan o‘rin"
 },
 {
-"t": "Clay render",
-"d": "Bitta kulrang materialli sinov kadri"
+"t": "Riser",
+"d": "Zinaning tik qismi, pog‘ona balandligi"
 },
 {
-"t": "Iteratsiya",
-"d": "Ko‘rik va tuzatishning navbatdagi aylanasi"
+"t": "Tread",
+"d": "Oyoq qo‘yiladigan gorizontal qism"
 },
 {
-"t": "Breakdown",
-"d": "Ish qatlamlari va bosqichlarini ko‘rsatuvchi namoyish"
+"t": "Railing",
+"d": "Ustunlar va tutqichlardan iborat panjara"
 },
 {
-"t": "Portfolio",
-"d": "Eng yaxshi ishlarning tanlangan to‘plami"
+"t": "Foliage",
+"d": "Tayyor daraxt va o‘simlik obyektlari"
 },
 {
-"t": "Himoya",
-"d": "Yechimlaringizni tushuntirib, savollarga javob berish"
+"t": "CAD",
+"d": "Kompyuterda chizilgan o‘lchamli loyiha chizmasi (masalan, DWG)"
 }
 ]
 </script></div>
-<div class="table-wrap"><div class="cap">Taxminiy ish rejasi (o‘z tempingizga moslang)</div><table><thead><tr><th>Bosqich</th><th>Natija</th><th>Nazorat savoli</th></tr></thead><tbody>
-<tr><td><b>Brif va referens</b></td><td>Bir abzas va rasm to‘plami</td><td>Kimga va nima uchun?</td></tr>
-<tr><td><b>Blockout</b></td><td>Kulrang sahna va kamera</td><td>Kompozitsiya o‘qiladimi?</td></tr>
-<tr><td><b>Model</b></td><td>Toza geometriya</td><td>Yaqindan ham chidaydimi?</td></tr>
-<tr><td><b>Material</b></td><td>Sinov kadrlari</td><td>Material turi tanilyaptimi?</td></tr>
-<tr><td><b>Yorug‘lik</b></td><td>Ikki-uch variant</td><td>Ko‘z qayerga tushyapti?</td></tr>
-<tr><td><b>Yakun</b></td><td>Render, izoh, arxiv</td><td>Boshqa odam ocha oladimi?</td></tr>
-</tbody></table></div>
-<p><b>Ish daftaridan foydalanish.</b> Har loyihada bosqichlar tartib bilan beriladi. Ro‘yxatdagi bandni haqiqatan bajargach belgilang — belgilar shu brauzerda saqlanadi. Har loyiha oxirida o‘zingizni kalkulyatorda baholang.</p>
-<div class="table-wrap"><div class="cap">Har loyiha uchun papka tuzilmasi</div><table><thead><tr><th>Papka</th><th>Ichida nima</th></tr></thead><tbody>
-<tr><td><b>scenes</b></td><td>Raqamlangan .max versiyalari</td></tr>
-<tr><td><b>maps</b></td><td>Teksturalar va HDRI</td></tr>
-<tr><td><b>references</b></td><td>Namuna rasmlar va brif</td></tr>
-<tr><td><b>renderoutput</b></td><td>Sinov va yakuniy kadrlar alohida</td></tr>
-<tr><td><b>final</b></td><td>Topshiriladigan fayllar</td></tr>
-</tbody></table></div>
+<div class="callout note"><p><b>Versiya haqida.</b> AEC obyektlari 3ds Max’dagi ancha eski vositalar to‘plami. Menyudagi joyi, parametr nomlari va imkoniyatlari versiyangizda farq qilishi mumkin — shubha bo‘lsa, o‘z versiyangiz Help’idan tekshiring.</p></div>
 </section>
 
-
-<section class="sec" data-toc="Mahsulot rendri" data-sub="22.1-mavzu">
-<h2>1-loyiha: mahsulot rendri (modellashtirish, material, yorug‘lik, kamera)</h2>
-<p><b>Brif:</b> o‘zingiz o‘lchay oladigan bitta buyum (soat, termos, quloqchin, atir shishasi) uchun reklama sahifasiga mo‘ljallangan bitta asosiy va ikkita yordamchi kadr. Brend logotipi va nomidan foydalansangiz, o‘quv ishi ekanini yozing yoki o‘ylab topilgan brend yarating.</p>
-<div class="table-wrap"><div class="cap">Brif namunasi: o‘zingiznikini shunday yozing</div><table><thead><tr><th>Savol</th><th>Namuna javob</th></tr></thead><tbody>
-<tr><td><b>Nima ko‘rsatiladi?</b></td><td>O‘ylab topilgan markadagi po‘lat termos</td></tr>
-<tr><td><b>Kim uchun?</b></td><td>Sayohatni yaxshi ko‘radigan talabalar</td></tr>
-<tr><td><b>Qayerda ko‘rinadi?</b></td><td>Internet do‘kon sahifasi va ijtimoiy tarmoq</td></tr>
-<tr><td><b>Kadrlar</b></td><td>Bitta kvadrat asosiy, ikki vertikal yordamchi</td></tr>
-<tr><td><b>Kayfiyat</b></td><td>Toza, sovuq tong, metall yaltirashi nazoratda</td></tr>
-<tr><td><b>Nima tayyor hisoblanadi?</b></td><td>Uch toza render, clay kadr va qisqa izoh</td></tr>
+<section class="sec" data-toc="Devor, eshik, deraza" data-sub="22.1-mavzu">
+<h2>Wall, Door va Window obyektlari</h2>
+<p><b>Wall</b> obyektini Top ko‘rinishda nuqtama-nuqta bosib chizasiz, o‘ng tugma chizishni tugatadi. Chiziqni boshlang‘ich nuqtaga qaytarsangiz, dastur nuqtalarni birlashtirishni so‘raydi. Chizishdan oldin <b>Width</b> (qalinlik), <b>Height</b> (balandlik) va <b>Justification</b> (Left, Center, Right) qiymatlarini belgilang. Chizma tashqi o‘lcham bo‘yicha berilganmi yoki o‘q bo‘yichami — shu tanlovni hal qiladi.</p>
+<div class="table-wrap"><div class="cap">Atlas 1: devor</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Wall</b></td><td>Parametrik devor yaratadi</td><td>Create > Geometry > AEC Extended</td><td>Xona qobig‘i</td></tr>
+<tr><td><b>Width va Height</b></td><td>Qalinlik va balandlik</td><td>Wall parametrlari</td><td>Chizishdan oldin va keyin</td></tr>
+<tr><td><b>Justification</b></td><td>Chiziqqa nisbatan joylashuv</td><td>Wall parametrlari</td><td>Ichki yoki tashqi o‘lcham bo‘yicha chizish</td></tr>
+<tr><td><b>Vertex sub-object</b></td><td>Burchak nuqtalarini suradi yoki qo‘shadi</td><td>Modify paneli</td><td>Rejani tuzatish</td></tr>
+<tr><td><b>Segment sub-object</b></td><td>Devorning alohida bo‘lagi bilan ishlaydi</td><td>Modify paneli</td><td>Bir bo‘lakni boshqa o‘lchamda qilish</td></tr>
+<tr><td><b>Profile sub-object</b></td><td>Devorning yon ko‘rinishdagi konturini o‘zgartiradi</td><td>Modify paneli</td><td>Tom qiyaligiga moslash</td></tr>
+<tr><td><b>Attach</b></td><td>Boshqa devorni shu obyektga qo‘shadi</td><td>Modify paneli</td><td>Bo‘laklarni birlashtirish</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 1: mahsulot loyihasi vositalari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Units Setup</b></td><td>Haqiqiy o‘lchov birligi</td><td>Customize menyusi</td><td>Boshlashda (1-modul)</td></tr>
-<tr><td><b>Editable Poly</b></td><td>Aniq shakl va faskalar</td><td>Modify paneli</td><td>Modellashtirish (3-modul)</td></tr>
-<tr><td><b>Physical Material</b></td><td>Metall, plastik, shisha</td><td>Slate Material Editor</td><td>Materiallar (9-modul)</td></tr>
-<tr><td><b>Unwrap UVW</b></td><td>Yorliq va teksturani joylash</td><td>Modifier List</td><td>Etiketka (10-modul)</td></tr>
-<tr><td><b>Arnold Light</b></td><td>Yumshoq studiya yoritishi</td><td>Create > Lights > Arnold</td><td>Key va fill (11-modul)</td></tr>
-<tr><td><b>Physical Camera</b></td><td>Fokus, chuqurlik va ekspozitsiya</td><td>Create > Cameras</td><td>Kadr (12-modul)</td></tr>
-<tr><td><b>Arnold, AOV</b></td><td>Yakuniy hisob va qatlamlar</td><td>Render Setup</td><td>Chiqarish (13-modul)</td></tr>
+<p>Eshiklarning uch turi bor: <b>Pivot</b> (oshiq-moshiqli), <b>Sliding</b> (suriladigan) va <b>BiFold</b> (buklanadigan). Derazalar turi ko‘proq: ochilish usuliga qarab Awning, Casement, Fixed, Pivoted, Projected va Sliding.</p>
+<div class="table-wrap"><div class="cap">Atlas 2: eshik va deraza</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Pivot Door</b></td><td>Oshiq-moshiqda ochiladigan eshik</td><td>Create > Geometry > Doors</td><td>Xona eshigi</td></tr>
+<tr><td><b>Sliding Door</b></td><td>Surilib ochiladi</td><td>Create > Geometry > Doors</td><td>Balkon, shkaf</td></tr>
+<tr><td><b>BiFold Door</b></td><td>Buklanib ochiladi</td><td>Create > Geometry > Doors</td><td>Tor yo‘lak</td></tr>
+<tr><td><b>Casement Window</b></td><td>Yon tomondan ochiladigan tavaqa</td><td>Create > Geometry > Windows</td><td>Odatiy ochiladigan deraza</td></tr>
+<tr><td><b>Fixed Window</b></td><td>Ochilmaydigan oyna</td><td>Create > Geometry > Windows</td><td>Vitrina</td></tr>
+<tr><td><b>Sliding Window</b></td><td>Tavaqasi suriladi</td><td>Create > Geometry > Windows</td><td>Oshxona, ofis</td></tr>
+<tr><td><b>Open</b></td><td>Tavaqaning ochilish darajasi</td><td>Obyekt parametrlari</td><td>Kadrda yarim ochiq holat</td></tr>
+<tr><td><b>Flip Swing / Flip Hinge</b></td><td>Ochilish tomonini va oshiq-moshiq o‘rnini almashtiradi</td><td>Pivot Door parametrlari</td><td>Rejadagi yoyga moslash</td></tr>
 </tbody></table></div>
-<h3>1-bosqich: referens va blockout</h3>
-<ul class="checklist"><li data-pts="1">Brif bir abzasda yozilgan: kim uchun, qayerda ko‘rinadi, o‘lcham nisbati</li><li data-pts="1">Kamida olti referens yig‘ilgan: shakl, material, yorug‘lik</li><li data-pts="2">Asosiy o‘lchamlar chizg‘ich bilan olingan va blockout shunga mos</li><li data-pts="1">Kamera burchagi blockout bosqichida tanlangan</li></ul>
-<h3>2-bosqich: model va material</h3>
-<ul class="checklist"><li data-pts="3">Siluet referensga mos, o‘tkir qirralarda faska bor</li><li data-pts="2">Clay renderda normal va silliqlash nuqsonlari yo‘q</li><li data-pts="2">Har materialning roughness va metalness tanlovi referensga tayanadi</li><li data-pts="1">Yorliq UV’si cho‘zilmagan</li></ul>
-<h3>3-bosqich: yorug‘lik, kamera, render</h3>
-<ul class="checklist"><li data-pts="2">Fon sikloramasi yoki toza muhit bor, buyum havoda «suzmayapti»</li><li data-pts="2">Qirra yorug‘ligi siluetni fondan ajratadi</li><li data-pts="2">Oq joylar kuymagan, qora joylarda shakl o‘qiladi</li><li data-pts="2">Shovqin maqbul, uch kadr bir uslubda</li></ul>
-<div class="table-wrap"><div class="cap">Ko‘rik savollari: kadrni boshqa ko‘z bilan</div><table><thead><tr><th>Sinov</th><th>Nimani ochib beradi</th></tr></thead><tbody>
-<tr><td><b>Kadrni kichraytirib qarash</b></td><td>Asosiy shakl uzoqdan o‘qiladimi</td></tr>
-<tr><td><b>Qora-oq qilib ko‘rish</b></td><td>Yorqinlik kontrasti yetarlimi</td></tr>
-<tr><td><b>Gorizontal aks ettirish</b></td><td>Muvozanat buzilgan joylar</td></tr>
-<tr><td><b>Bir kun o‘tkazib qayta qarash</b></td><td>Ko‘nikib qolgan xatolar</td></tr>
-<tr><td><b>Begona odamga 5 soniya ko‘rsatish</b></td><td>Diqqat qayerga tushgani</td></tr>
+<p><b>Teshik qachon ochiladi?</b> Eng ishonchli yo‘l — snap (masalan, Edge) yoqib, eshik yoki derazani <b>to‘g‘ridan-to‘g‘ri devor ustida</b> yaratish. Shunda obyekt devorga bog‘lanadi (child bo‘ladi) va o‘rin o‘zi ochiladi. Obyekt sichqoncha bilan bosqichma-bosqich yaratiladi: standart Creation Method’da avval kenglik, keyin chuqurlik, so‘ng balandlik beriladi. Chuqurlikni devor qalinligiga tenglang.</p>
+<div class="table-wrap"><div class="cap">O‘lcham tanlashda o‘zingizdan so‘rang</div><table><thead><tr><th>Element</th><th>Savol</th><th>Tekshirish manbasi</th></tr></thead><tbody>
+<tr><td><b>Devor qalinligi</b></td><td>Tashqi devormi yoki ichki to‘siqmi?</td><td>Rejadagi qo‘sh chiziq</td></tr>
+<tr><td><b>Eshik kengligi</b></td><td>Mebel shu yerdan o‘tadimi?</td><td>Haqiqiy eshikni o‘lchang</td></tr>
+<tr><td><b>Deraza joyi</b></td><td>Podokonnik poldan qancha yuqorida?</td><td>Obyektning balandlikdagi holati</td></tr>
+<tr><td><b>Shift balandligi</b></td><td>Qavat balandligi qancha?</td><td>Qirqim chizmasi</td></tr>
 </tbody></table></div>
-<h3>Dasturda takrorla: yorug‘likni bittalab qo‘shish</h3>
+<h3>Dasturda takrorla: birinchi xona</h3>
 <ol class="steps">
-<li><div class="st-title">Qorong‘i sahna</div><p>Barcha chiroqlarni o‘chirib, faqat key’ni qo‘ying va sinov kadri oling.</p></li>
-<li><div class="st-title">Fill va orqa</div><p>Har chiroqni alohida qo‘shib, nima o‘zgarganini yozing.</p></li>
-<li><div class="st-title">Clay va beauty</div><p>Bir xil kameradan ikkala kadrni saqlang — breakdown uchun kerak.</p></li>
+<li><div class="st-title">Birlik va snap</div><p>Units Setup’da birlikni tanlang, Top ko‘rinishga o‘ting (T) va Grid snap’ni yoqing (S).</p></li>
+<li><div class="st-title">Devor</div><p>Wall bilan 5 × 4 metrlik yopiq kontur chizing va balandligini kiriting.</p></li>
+<li><div class="st-title">Eshik</div><p>Edge snap bilan devor ustida Pivot Door yarating, Open qiymatini o‘zgartirib ko‘ring.</p></li>
+<li><div class="st-title">Deraza</div><p>Qarama-qarshi devorga deraza qo‘ying va Front ko‘rinishda balandligini sozlang.</p></li>
+<li><div class="st-title">Sinov</div><p>Devor balandligini o‘zgartirib, eshik va deraza o‘rnida qolganini tekshiring.</p></li>
 </ol>
 </section>
 
-<section class="sec" data-toc="Interyer" data-sub="22.2-mavzu">
-<h2>2-loyiha: interyer vizualizatsiyasi</h2>
-
-<p><b>Brif:</b> haqiqiy xonangiz yoki auditoriyaning o‘lchangan rejasi asosida ikki kadr: kunduzgi va kechki. Geometriya bir xil, kayfiyat esa boshqacha. Suratga olish va o‘lchashdan oldin xona egasidan ruxsat oling.</p>
-<div class="table-wrap"><div class="cap">Atlas 2: interyer vositalari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>DWG / DXF import</b></td><td>Chizmani asos qilib olish</td><td>File > Import</td><td>Reja mavjud bo‘lsa (20-modul)</td></tr>
-<tr><td><b>Spline va Extrude</b></td><td>Devor va shift</td><td>Modify paneli</td><td>Qobiq (5-modul)</td></tr>
-<tr><td><b>Boolean yoki Poly</b></td><td>Deraza va eshik o‘rinlari</td><td>Compound yoki Modify</td><td>Teshiklar</td></tr>
-<tr><td><b>Instance</b></td><td>Takror mebel va panellar</td><td>Clone Options</td><td>Sahnani yengil tutish</td></tr>
-<tr><td><b>XRef / Merge</b></td><td>Tayyor buyumlarni qo‘shish</td><td>File menyusi</td><td>Mebel kutubxonasi</td></tr>
-<tr><td><b>Sun va muhit yoritishi</b></td><td>Derazadan tabiiy nur</td><td>Arnold yoritish vositalari</td><td>Kunduzgi kadr</td></tr>
-<tr><td><b>Physical Camera</b></td><td>Ko‘z balandligi va vertikallar</td><td>Create > Cameras</td><td>Kompozitsiya</td></tr>
+<section class="sec" data-toc="Zina va panjara" data-sub="22.2-mavzu">
+<h2>Stairs va Railing</h2>
+<p>Zinaning to‘rt turi mavjud: <b>Straight</b> (to‘g‘ri), <b>L-Type</b>, <b>U-Type</b> va <b>Spiral</b> (aylanma). Ularda <b>Open</b>, <b>Closed</b> va <b>Box</b> ko‘rinishlari tanlanadi: pog‘onalar orasi ochiq, tik qismi yopiq yoki osti to‘ldirilgan. <b>Rise</b> guruhida umumiy balandlik, pog‘ona balandligi va pog‘onalar soni o‘zaro bog‘langan: bittasi qulflanadi, ikkinchisini siz o‘zgartirasiz, uchinchisi hisoblab chiqiladi.</p>
+<div class="table-wrap"><div class="cap">Atlas 3: zina va panjara</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Straight Stair</b></td><td>To‘g‘ri bitta marsh</td><td>Create > Geometry > Stairs</td><td>Joy uzunasiga yetarli bo‘lsa</td></tr>
+<tr><td><b>L-Type Stair</b></td><td>Burchak bo‘ylab ikki marsh</td><td>Create > Geometry > Stairs</td><td>Xona burchagi</td></tr>
+<tr><td><b>U-Type Stair</b></td><td>Qaytma ikki marsh</td><td>Create > Geometry > Stairs</td><td>Qavatlar orasi</td></tr>
+<tr><td><b>Spiral Stair</b></td><td>Markaz atrofida aylanadi</td><td>Create > Geometry > Stairs</td><td>Tor joy, dekorativ yechim</td></tr>
+<tr><td><b>Stringers va Carriage</b></td><td>Yon to‘sinlar va ostki tayanch</td><td>Zina parametrlari</td><td>Konstruksiyani ko‘rsatish</td></tr>
+<tr><td><b>Rail Path</b></td><td>Tutqich uchun spline hosil qiladi</td><td>Zina parametrlari</td><td>Railing‘ga yo‘l berish</td></tr>
+<tr><td><b>Railing</b></td><td>Panjara quradi</td><td>Create > Geometry > AEC Extended</td><td>Zina, balkon, hovli</td></tr>
+<tr><td><b>Pick Railing Path</b></td><td>Panjarani tanlangan spline bo‘ylab qo‘yadi</td><td>Railing rollout’i</td><td>Egri yoki qiya yo‘l</td></tr>
+<tr><td><b>Top Rail, Posts, Fencing</b></td><td>Tutqich, ustun va to‘ldiruvchini sozlaydi</td><td>Railing rollout’lari</td><td>Dizaynni o‘zgartirish</td></tr>
+<tr><td><b>Respect Corners</b></td><td>Yo‘l burchaklarini saqlaydi</td><td>Railing rollout’i</td><td>Burchakli balkon</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Interyerda ko‘p tekshiriladigan nuqtalar</div><table><thead><tr><th>Joy</th><th>Nimaga qaraladi</th></tr></thead><tbody>
-<tr><td><b>Pol va devor tutashuvi</b></td><td>Tirqish yoki ustma-ust sirt yo‘q</td></tr>
-<tr><td><b>Deraza</b></td><td>Tashqi fon va yorug‘lik yo‘nalishi mos</td></tr>
-<tr><td><b>Takror tekstura</b></td><td>Naqsh bir xil katakdek takrorlanmaydi</td></tr>
-<tr><td><b>Mebel</b></td><td>Polda turibdi: botmagan va uchmagan</td></tr>
-<tr><td><b>Kadr cheti</b></td><td>Yarim kesilgan chalg‘ituvchi buyum yo‘q</td></tr>
+<p><b>Pog‘ona qulayligi.</b> Loyihalashda ko‘p ishlatiladigan taxminiy qoida: ikki pog‘ona balandligi va bitta qadam chuqurligi yig‘indisi inson qadamiga yaqin, ya’ni taxminan 60–65 sm bo‘lsin. Masalan, 2 × 16 + 30 = 62 sm. Bu faqat dastlabki mo‘ljal: haqiqiy qurilishda amaldagi me’yorlar hal qiladi.</p>
+<div class="table-wrap"><div class="cap">Hisob namunasi: qavat balandligi 300 sm, chuqurlik 30 sm</div><table><thead><tr><th>Pog‘ona soni</th><th>Pog‘ona balandligi</th><th>2h + b</th><th>Xulosa</th></tr></thead><tbody>
+<tr><td><b>12</b></td><td>25,0 sm</td><td>80 sm</td><td>Juda tik</td></tr>
+<tr><td><b>18</b></td><td>16,7 sm</td><td>63 sm</td><td>Mo‘ljal ichida</td></tr>
+<tr><td><b>22</b></td><td>13,6 sm</td><td>57 sm</td><td>Yotiq, ko‘p joy oladi</td></tr>
 </tbody></table></div>
-<h3>1-bosqich: qobiq va masshtab</h3>
-<ul class="checklist"><li data-pts="2">Reja o‘lchamlari yozilgan, devor qalinligi va shift balandligi to‘g‘ri</li><li data-pts="1">Deraza va eshiklar haqiqiy joyida</li><li data-pts="1">Odam siluetidagi tayanch shakl bilan masshtab tekshirilgan</li></ul>
-<h3>2-bosqich: jihoz va material</h3>
-<ul class="checklist"><li data-pts="1">Mebellar qatlamlarga ajratilgan va nomlangan</li><li data-pts="2">Pol, devor va mato teksturalarining o‘lchami hayotiy</li><li data-pts="1">Mayda buyumlar bor, lekin diqqat markazini bosib ketmaydi</li><li data-pts="2">Manbasi va litsenziyasi noma’lum model ishlatilmagan</li></ul>
-<h3>3-bosqich: yorug‘lik va kadr</h3>
-<ul class="checklist"><li data-pts="2">Kunduzgi kadrda asosiy manba deraza ekanligi o‘qiladi</li><li data-pts="2">Kechki kadrda sun’iy manbalar ierarxiyasi bor</li><li data-pts="2">Kamera ko‘z yoki ko‘krak balandligida, vertikal chiziqlar tik</li><li data-pts="2">Burchaklarda shovqin va yorug‘lik sizishi tekshirilgan</li></ul>
-<div class="callout tip"><span class="ct">Sinov kichik o‘lchamda</span><p>Interyer renderi og‘ir bo‘lishi mumkin. Yorug‘likni kichik kadr va past sampling bilan sozlang, yakuniy sifatga faqat kompozitsiya tasdiqlangach o‘ting.</p></div>
+<h3>Dasturda takrorla: zina va tutqich</h3>
+<ol class="steps">
+<li><div class="st-title">Zina</div><p>Straight Stair yarating, umumiy balandlikni devor balandligiga moslang.</p></li>
+<li><div class="st-title">Hisob</div><p>Pog‘onalar sonini o‘zgartirib, pog‘ona balandligi qanday o‘zgarishini yozing.</p></li>
+<li><div class="st-title">Yo‘l</div><p>Rail Path’ni yoqing yoki zina qiyaligiga mos spline chizing.</p></li>
+<li><div class="st-title">Panjara</div><p>Railing yarating, Pick Railing Path bilan spline’ni tanlang va Segments sonini oshirib, shakl yo‘lga yaqinlashishini ko‘ring.</p></li>
+</ol>
 </section>
 
-<section class="sec" data-toc="Animatsiya" data-sub="22.3-mavzu">
-<h2>3-loyiha: personaj yoki obyekt animatsiyasi</h2>
-<p><b>Brif:</b> 5–10 soniyalik bitta g‘oyali sahna. Boshlovchi uchun «sakrayotgan chiroq» yoki «ochiladigan quti», tajribaliroq uchun Biped yoki o‘z skeletidagi personajning bitta harakati.</p>
-<div class="table-wrap"><div class="cap">Atlas 3: animatsiya vositalari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Time Configuration</b></td><td>Kadr tezligi va uzunlik</td><td>Vaqt boshqaruvi tugmalari yonida</td><td>Boshlashda</td></tr>
-<tr><td><b>Auto Key / Set Key</b></td><td>Kalit kadr yozish</td><td>Pastki animatsiya paneli</td><td>Harakat (15-modul)</td></tr>
-<tr><td><b>Curve Editor</b></td><td>Tezlanish va sekinlashish egri chizig‘i</td><td>Graph Editors</td><td>Harakatni silliqlash</td></tr>
-<tr><td><b>Constraints</b></td><td>Yo‘l yoki nigoh bo‘yicha harakat</td><td>Animation menyusi</td><td>Kamera va rekvizit</td></tr>
-<tr><td><b>Biped / Bone, Skin</b></td><td>Skelet va teri</td><td>Create > Systems, Modifier List</td><td>Personaj (16-modul)</td></tr>
-<tr><td><b>Simulyatsiya</b></td><td>Zarracha, mato, suyuqlik</td><td>17–19-modullar</td><td>Faqat g‘oyaga xizmat qilsa</td></tr>
-<tr><td><b>Preview animatsiyasi</b></td><td>Rendersiz tez ko‘rik video</td><td>Viewport yoki Tools menyusidagi preview buyruqlari</td><td>Har iteratsiyada</td></tr>
+<section class="sec" data-toc="Foliage va muhit" data-sub="22.3-mavzu">
+<h2>Foliage va muhit obyektlari</h2>
+<p><b>Foliage</b> kutubxonasidan daraxt yoki butani tanlab, viewportga qo‘yasiz. O‘simlik parametrik: <b>Height</b>, <b>Density</b> (barg zichligi), <b>Pruning</b> (shox kesish) va <b>Seed</b> (tasodifiy variant) bilan har bir nusxani boshqacha qilish mumkin. Muammo ham shunda: bitta daraxt juda ko‘p poligonga aylanishi mumkin.</p>
+<div class="table-wrap"><div class="cap">Atlas 4: o‘simlik va ko‘paytirish</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Foliage</b></td><td>Kutubxonadan o‘simlik yaratadi</td><td>Create > Geometry > AEC Extended</td><td>Hovli, ko‘cha, deraza orti</td></tr>
+<tr><td><b>Seed</b></td><td>Shox va barg joylashuvini o‘zgartiradi</td><td>Foliage parametrlari</td><td>Bir xillikni yo‘qotish</td></tr>
+<tr><td><b>Show guruhi</b></td><td>Barg, tana, meva, gul kabi qismlarni yoqadi</td><td>Foliage parametrlari</td><td>Qishki ko‘rinish yoki yengillashtirish</td></tr>
+<tr><td><b>Viewport Canopy Mode</b></td><td>Viewportda toj qismini soddalashtirib ko‘rsatadi</td><td>Foliage parametrlari</td><td>Sahna sekinlashganda</td></tr>
+<tr><td><b>Level-of-Detail</b></td><td>Render tafsiloti darajasini tanlaydi</td><td>Foliage parametrlari</td><td>Uzoq va yaqin daraxt</td></tr>
+<tr><td><b>Instance</b></td><td>Umumiy ma’lumotli nusxa</td><td>Clone Options (Shift bilan surish)</td><td>Takror daraxtlar</td></tr>
+<tr><td><b>Array modifier</b></td><td>Nusxalarni tartib yoki sirt bo‘ylab taqsimlaydi</td><td>Modifier List</td><td>Alleya, maysazor</td></tr>
+<tr><td><b>Arnold Procedural (stand-in)</b></td><td>Og‘ir modelni render vaqtida tashqi fayldan oladi</td><td>Arnold obyektlari (joyini versiyangizda tekshiring)</td><td>Juda ko‘p nusxa</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Kadrlar hisobi</div><table><thead><tr><th>Davomiylik</th><th>24 kadr/s</th><th>25 kadr/s</th><th>30 kadr/s</th></tr></thead><tbody>
-<tr><td><b>5 soniya</b></td><td>120 kadr</td><td>125 kadr</td><td>150 kadr</td></tr>
-<tr><td><b>10 soniya</b></td><td>240 kadr</td><td>250 kadr</td><td>300 kadr</td></tr>
+<div class="table-wrap"><div class="cap">Masofaga qarab yechim</div><table><thead><tr><th>Reja</th><th>Yechim</th><th>Sabab</th></tr></thead><tbody>
+<tr><td><b>Oldingi (kameraga yaqin)</b></td><td>To‘liq geometriya, turli Seed</td><td>Barg shakli ko‘rinadi</td></tr>
+<tr><td><b>O‘rta</b></td><td>Kam variantli Instance’lar</td><td>Takror sezilmaydi, sahna yengil</td></tr>
+<tr><td><b>Uzoq</b></td><td>Rasmli tekislik yoki muhit (HDRI)</td><td>Geometriya farqi deyarli bilinmaydi</td></tr>
 </tbody></table></div>
-<p>Render vaqtini oldindan chamalang: <code>bitta kadr vaqti × kadrlar soni</code>. Kadri 4 daqiqa bo‘lgan 120 kadrlik sahna 480 daqiqa, ya’ni 8 soat oladi.</p>
-<div class="table-wrap"><div class="cap">Previzdan oldin: kadrlar rejasi namunasi</div><table><thead><tr><th>Vaqt</th><th>Voqea</th><th>Kamera</th></tr></thead><tbody>
-<tr><td><b>0–2 s</b></td><td>Quti stolda tinch turadi</td><td>Umumiy plan</td></tr>
-<tr><td><b>2–4 s</b></td><td>Quti silkinadi, qopqoq tayyorlanadi</td><td>Sekin yaqinlashish</td></tr>
-<tr><td><b>4–7 s</b></td><td>Qopqoq ochiladi, buyum ko‘tariladi</td><td>Yaqin plan</td></tr>
-<tr><td><b>7–8 s</b></td><td>Buyum to‘xtaydi, yorug‘lik aksi o‘tadi</td><td>Qo‘zg‘almas</td></tr>
-</tbody></table></div>
-<h3>1-bosqich: g‘oya va previz</h3>
-<ul class="checklist"><li data-pts="1">Ssenariy uch jumlada: boshlanish, voqea, yakun</li><li data-pts="2">Asosiy pozalar chizilgan yoki blockout qilingan</li><li data-pts="2">Preview video ovozsiz ham tushunarli</li></ul>
-<h3>2-bosqich: harakat</h3>
-<ul class="checklist"><li data-pts="2">Tezlanish va sekinlashish Curve Editor’da sozlangan</li><li data-pts="2">Tayyorlanish (anticipation) va inersiya sezildi</li><li data-pts="2">Oyoq yoki asos sirpanmaydi, obyektlar bir-biriga kirmaydi</li></ul>
-<h3>3-bosqich: render va montaj</h3>
-<ul class="checklist"><li data-pts="1">Simulyatsiya keshlari yakuniy va alohida papkada</li><li data-pts="2">Kadrlar rasm ketma-ketligi sifatida chiqarilgan</li><li data-pts="2">Video montaj qilingan, kadr tezligi sahnaniki bilan bir xil</li></ul>
+<p>Muhit ishonarli chiqishi uchun uchta narsaga qarang: nusxalarning burilishi va masshtabi biroz turlicha, daraxt yerga tegib turadi, soyalar umumiy yorug‘lik yo‘nalishiga mos.</p>
+<h3>Dasturda takrorla: deraza orti manzarasi</h3>
+<ol class="steps">
+<li><div class="st-title">Ikki tur</div><p>Bitta daraxt va bitta butani qo‘ying, balandligini deraza o‘lchami bilan solishtiring.</p></li>
+<li><div class="st-title">Variant</div><p>Daraxtdan Copy nusxa olib Seed’ni o‘zgartiring, undan keyin Instance’lar yarating.</p></li>
+<li><div class="st-title">Yengillashtirish</div><p>Viewport statistikasi bilan poligon sonini oldin va keyin solishtiring.</p></li>
+</ol>
 </section>
 
-<section class="sec" data-toc="Portfolio va himoya" data-sub="22.4-mavzu">
-<h2>Portfolio tayyorlash va ishni himoya qilish</h2>
-<p>Portfolio — arxiv emas, tanlov. Eng kuchli ish birinchi turadi. Har ishda yakuniy kadr, clay yoki wireframe, qisqa breakdown va o‘z hissangiz yozilsin. Tayyor model, tekstura yoki skript ishlatgan bo‘lsangiz, ochiq ko‘rsating.</p>
-<div class="table-wrap"><div class="cap">Atlas 4: namoyish materiallari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Yakuniy render</b></td><td>Birinchi taassurot</td><td>Portfolio boshi</td><td>Har ishda</td></tr>
-<tr><td><b>Clay render</b></td><td>Shakl sifatini ko‘rsatadi</td><td>Breakdown</td><td>Modellashtirish ishida</td></tr>
-<tr><td><b>Wireframe (Edged Faces, F4)</b></td><td>Topologiyani ko‘rsatadi</td><td>Viewport yoki wire materialli render</td><td>Model himoyasida</td></tr>
-<tr><td><b>Render elementlari</b></td><td>Qatlamlarni tushuntiradi</td><td>Kompozit breakdown</td><td>Vizualizatsiyada</td></tr>
-<tr><td><b>Preview yoki video</b></td><td>Harakatni ko‘rsatadi</td><td>Animatsiya bo‘limi</td><td>Animatsiyada</td></tr>
-<tr><td><b>Qisqa izoh</b></td><td>Maqsad, vazifa, vositalar, muddat</td><td>Har ish ostida</td><td>Doim</td></tr>
+<section class="sec" data-toc="CAD rejadan interyer" data-sub="22.4-mavzu">
+<h2>CAD reja asosida interyer yig‘ish</h2>
+<p>Dizayner ko‘pincha DWG reja beradi. Vazifa — uni qaytadan chizib o‘tirmay, <b>tayanch</b> sifatida ishlatish: import qilish, muzlatish va ustidan snap bilan qurish. Importdan oldin chizma birligini so‘rang, importdan keyin esa ma’lum bir o‘lchamni (masalan, eshik kengligini) Tape bilan tekshiring.</p>
+<div class="table-wrap"><div class="cap">Atlas 5: reja bilan ishlash</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Import (DWG / DXF)</b></td><td>Chizmani sahnaga olib kiradi</td><td>File > Import</td><td>Bir martalik asos</td></tr>
+<tr><td><b>File Link</b></td><td>Chizmaga bog‘lanadi, o‘zgarsa qayta yuklanadi</td><td>Havola (link) vositalari, nomi va joyini versiyangizda tekshiring</td><td>Reja hali o‘zgarayotganda</td></tr>
+<tr><td><b>Layer Explorer</b></td><td>Chizma qatlamlarini yashiradi va muzlatadi</td><td>Tools menyusi yoki toolbar</td><td>Mebel va yozuvlarni olib turish</td></tr>
+<tr><td><b>Grid and Snap Settings</b></td><td>Vertex, Endpoint va boshqa snap turlari</td><td>Snap tugmasini o‘ng bosish</td><td>Reja ustidan aniq chizish</td></tr>
+<tr><td><b>Snap to frozen objects</b></td><td>Muzlatilgan chizmaga yopishadi</td><td>Grid and Snap Settings, Options</td><td>Tayanchni himoyalab ishlash</td></tr>
+<tr><td><b>Tape Helper</b></td><td>Masofani o‘lchaydi</td><td>Create > Helpers</td><td>Masshtab nazorati</td></tr>
+<tr><td><b>Line va Extrude</b></td><td>Pol va shift plitasi</td><td>Shapes va Modifier List</td><td>Murakkab konturli xona</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Baholash mezonlari (kurs ichidagi o‘z-o‘zini baholash)</div><table><thead><tr><th>Mezon</th><th>A’lo (4)</th><th>O‘rta (2)</th><th>Boshlang‘ich (1)</th><th>Vazn</th></tr></thead><tbody>
-<tr><td><b>Model va masshtab</b></td><td>Siluet va o‘lcham ishonchli</td><td>Ayrim nomuvofiqlik</td><td>Shakl qo‘pol</td><td>25</td></tr>
-<tr><td><b>Material va tekstura</b></td><td>Materiallar aniq farqlanadi</td><td>Bir qismi sun’iy</td><td>Hammasi bir xil</td><td>20</td></tr>
-<tr><td><b>Yorug‘lik va kadr</b></td><td>Diqqat markazi ravshan</td><td>Tekis yoki kontrast</td><td>O‘qib bo‘lmaydi</td><td>25</td></tr>
-<tr><td><b>Texnik tozalik</b></td><td>Nom, yo‘l, shovqin joyida</td><td>Mayda nuqsonlar</td><td>Fayl ochilmaydi yoki nuqson ko‘p</td><td>15</td></tr>
-<tr><td><b>Taqdimot</b></td><td>Qisqa, dalilli, halol</td><td>Tushunarli, lekin tartibsiz</td><td>Izoh yo‘q</td><td>15</td></tr>
+<div class="table-wrap"><div class="cap">Ikki usul: qaysi biri qachon</div><table><thead><tr><th>Usul</th><th>Afzalligi</th><th>Cheklovi</th></tr></thead><tbody>
+<tr><td><b>Wall + Door + Window</b></td><td>Tez, o‘lcham keyin ham o‘zgaradi</td><td>Burchak va ulanishlarni tekshirish kerak</td></tr>
+<tr><td><b>Spline + Extrude + Poly</b></td><td>Istalgan shakl, geometriyani o‘zingiz boshqarasiz</td><td>Teshiklarni qo‘lda ochasiz</td></tr>
 </tbody></table></div>
-<p>3 ball — «yaxshi» (a’lo va o‘rta orasida), 0 — bajarilmagan. Animatsiyada «Material va tekstura» o‘rniga <b>harakat sifati</b> baholanadi.</p>
+<div class="w-order" data-title="CAD rejadan interyergacha"><script type="application/json">
+[
+"Birliklarni sozlash va chizma birligini aniqlash",
+"DWG faylni import qilish yoki bog‘lash",
+"Ma’lum o‘lchamni tekshirish va chizmani koordinata boshiga yaqin joylash",
+"Keraksiz qatlamlarni yashirib, rejani muzlatish",
+"Devorlarni snap bilan qurish",
+"Eshik, deraza, pol va shiftni qo‘shish",
+"Zina, mebel va o‘simliklarni joylab, kamera bilan tekshirish"
+]
+</script></div>
 <div class="mx-sim">
-<h3>Kalkulyator: o‘z-o‘zini baholash</h3>
-<p>Loyihani tanlang va har mezonga 0–4 qo‘ying. Natija shu brauzerda saqlanadi. Bu rasmiy baho emas — qayerni tuzatishni ko‘rsatuvchi kompas.</p>
-<div class="mx-bar"><span>Loyiha</span><div class="seg" id="m22-proj"><button type="button" class="on" data-v="0">Mahsulot</button><button type="button" data-v="1">Interyer</button><button type="button" data-v="2">Animatsiya</button></div></div>
-<div class="mx-grid"><label><span id="m22-n0">Model va masshtab</span><b id="m22-c0-v"></b><input type="range" id="m22-c0" min="0" max="4" step="1" value="0"></label><label><span id="m22-n1">Material va tekstura</span><b id="m22-c1-v"></b><input type="range" id="m22-c1" min="0" max="4" step="1" value="0"></label><label><span id="m22-n2">Yorug‘lik va kadr</span><b id="m22-c2-v"></b><input type="range" id="m22-c2" min="0" max="4" step="1" value="0"></label><label><span id="m22-n3">Texnik tozalik</span><b id="m22-c3-v"></b><input type="range" id="m22-c3" min="0" max="4" step="1" value="0"></label><label><span id="m22-n4">Taqdimot</span><b id="m22-c4-v"></b><input type="range" id="m22-c4" min="0" max="4" step="1" value="0"></label></div>
-<div class="mx-bar"><button type="button" class="btn sm" id="m22-reset">Shu loyihani nollash</button></div>
+<h3>Simulyator: 2D reja va 3D ko‘rinish</h3>
+<p>Asbobni tanlab, rejaga (birinchi oyna) bosing. <b>Wall</b>: ketma-ket nuqtalar, zanjir «Zanjirni tugatish» bilan uziladi. <b>Door</b> va <b>Window</b> faqat devor ustiga tushadi. <b>Stair</b> va <b>Foliage</b> bosilgan joyga qo‘yiladi. 3D ko‘rinishni sudrab aylantiring. Katak — 0,5 metr. Bu soddalashtirilgan model, dasturning o‘zi emas.</p>
+<div class="mx-bar" id="m22-tool"><button type="button" class="btn sm on" data-v="wall">Wall</button><button type="button" class="btn sm" data-v="door">Door</button><button type="button" class="btn sm" data-v="win">Window</button><button type="button" class="btn sm" data-v="stair">Stair</button><button type="button" class="btn sm" data-v="tree">Foliage</button><button type="button" class="btn sm" data-v="del">O‘chirish</button></div>
+<div class="mx-bar"><button type="button" class="btn sm" id="m22-end">Zanjirni tugatish</button><button type="button" class="btn sm" id="m22-turn">Zinani burish</button><button type="button" class="btn sm" id="m22-demo">Namuna reja</button><button type="button" class="btn sm" id="m22-clear">Tozalash</button></div>
+<div class="mx-grid">
+<label>Devor balandligi: <b id="m22-h-v"></b><input type="range" id="m22-h" min="2.2" max="4" step="0.1" value="3"></label>
+<label>Devor qalinligi: <b id="m22-w-v"></b><input type="range" id="m22-w" min="0.1" max="0.5" step="0.05" value="0.25"></label>
+<label>Pog‘onalar soni: <b id="m22-n-v"></b><input type="range" id="m22-n" min="10" max="24" step="1" value="18"></label>
+<label>Pog‘ona chuqurligi: <b id="m22-d-v"></b><input type="range" id="m22-d" min="22" max="36" step="1" value="29"></label>
+</div>
+<div class="mx-two"><div><canvas id="m22-plan" tabindex="0" aria-label="Yuqoridan reja"></canvas></div><div><canvas id="m22-view" tabindex="0" aria-label="Uch o‘lchamli ko‘rinish"></canvas></div></div>
 <div class="mx-out" id="m22-out" aria-live="polite"></div>
 </div>
-<div class="mx-sim">
-<h3>Taymer: himoya repetitsiyasi</h3>
-<p>To‘rt qismli sakkiz daqiqalik mashq. Vaqt tugagach keyingi qismga o‘tadi. Kafedra yoki komissiya boshqa reglament bergan bo‘lsa, o‘shanga amal qiling.</p>
-<div class="mx-bar"><button type="button" class="btn sm" id="m22-go">Boshlash</button><button type="button" class="btn sm" id="m22-next">Keyingi qism</button><button type="button" class="btn sm" id="m22-zero">Qayta</button></div>
-<div class="mx-out" id="m22-time" aria-live="polite"></div>
-</div>
-<div class="table-wrap"><div class="cap">Himoyada beriladigan savollarga tayyorgarlik</div><table><thead><tr><th>Savol</th><th>Javobda nima bo‘lsin</th></tr></thead><tbody>
-<tr><td><b>Nega aynan shu burchak?</b></td><td>Brifdagi maqsad va diqqat markazi</td></tr>
-<tr><td><b>Eng qiyin joy qaysi edi?</b></td><td>Muammo, sinalgan yo‘llar, tanlangan yechim</td></tr>
-<tr><td><b>Nimasi tayyor manbadan?</b></td><td>Aniq ro‘yxat va litsenziya</td></tr>
-<tr><td><b>Yana bir hafta bo‘lsa-chi?</b></td><td>Eng zaif mezon va tuzatish rejasi</td></tr>
-</tbody></table></div>
-<h3>Himoya nutqi qolipi</h3>
-<ol class="num-list">
-<li><b>Maqsad:</b> bu ish kim uchun va qaysi savolga javob beradi.</li>
-<li><b>Jarayon:</b> ikki muhim qaror va bitta qiyinchilik, rasm bilan.</li>
-<li><b>Natija:</b> yakuniy kadr yoki video, sharhsiz bir necha soniya ko‘rsating.</li>
-<li><b>Xulosa:</b> nimani o‘rgandingiz va keyingi safar nimani boshqacha qilasiz.</li>
-</ol>
-<p>Savolga javobni bilmasangiz, to‘qimang: «Buni sinamaganman, tekshirib ko‘raman» — halol va professional javob.</p>
-<ul class="checklist"><li data-pts="2">Portfolioda har ishning yakuniy kadri va breakdown’i bor</li><li data-pts="2">Har ish ostida vazifa, vositalar va o‘z hissangiz yozilgan</li><li data-pts="1">Havolalar va video boshqa qurilmada ochib ko‘rilgan</li></ul>
-<h3>Dasturda takrorla: topshirish paketi</h3>
+<p><b>Sinab ko‘ring:</b> namuna rejada devor balandligini oshiring, pog‘onalar sonini esa o‘zgartirmang. Zina nega noqulay bo‘lib qoladi va uni nechta pog‘ona tuzatadi?</p>
+<h3>Dasturda takrorla: o‘z xonangiz rejasi</h3>
 <ol class="steps">
-<li><div class="st-title">Tozalash</div><p>Keraksiz obyektlarni olib tashlab, nom va qatlamlarni tekshiring.</p></li>
-<li><div class="st-title">Arxiv</div><p>Archive bilan sahna va asset’larni yig‘ing, simulyatsiya keshlarini alohida tekshiring.</p></li>
-<li><div class="st-title">Sinov</div><p>Paketni boshqa papkada yoki kompyuterda ochib, bitta kadr render qiling.</p></li>
-<li><div class="st-title">Sahifa</div><p>Har loyiha uchun kadr, breakdown va to‘rt qatorli izoh joylang.</p></li>
+<li><div class="st-title">O‘lchang</div><p>Xonangizni ruletka bilan o‘lchab, qog‘ozga reja chizing.</p></li>
+<li><div class="st-title">Tayanch</div><p>CAD fayl bo‘lsa import qiling; bo‘lmasa reja rasmini haqiqiy o‘lchamli Plane’ga qo‘ying.</p></li>
+<li><div class="st-title">Qobiq</div><p>Devor, eshik, deraza va polni quring, qatlamlarga ajrating.</p></li>
+<li><div class="st-title">Nazorat</div><p>Uch joyda Tape bilan o‘lchab, reja bilan farqni yozing.</p></li>
 </ol>
 </section>
 
 <section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
 <h2>Ko‘p uchraydigan xatolar</h2>
 <div class="table-wrap"><div class="cap">Xato, sababi va davosi</div><table><thead><tr><th>Xato</th><th>Nega yuz beradi</th><th>Davosi</th></tr></thead><tbody>
-<tr><td><b>Loyiha tugamay qoladi</b></td><td>Hajm juda katta olingan</td><td>Brifni qisqartiring, blockout’dan boshlang</td></tr>
-<tr><td><b>Yakuniy render muddatga ulgurmaydi</b></td><td>Kadr vaqti hisoblanmagan</td><td>Sinov kadri bo‘yicha rejalang, zaxira vaqt qoldiring</td></tr>
-<tr><td><b>Hammasi «plastik» ko‘rinadi</b></td><td>Roughness bir xil, referens yo‘q</td><td>Har materialni namuna bilan solishtiring</td></tr>
-<tr><td><b>Fayl komissiyada ochilmaydi</b></td><td>Asset yoki versiya tekshirilmagan</td><td>Arxivni oldindan sinang, rasm va video nusxasini olib boring</td></tr>
-<tr><td><b>Portfolio ko‘ngilni sovutadi</b></td><td>Zaif ishlar ham qo‘shilgan</td><td>Kamroq, lekin kuchli ish qoldiring</td></tr>
-<tr><td><b>Himoyada chalkashish</b></td><td>Repetitsiya yo‘q</td><td>Taymer bilan kamida ikki marta ayting</td></tr>
+<tr><td><b>Eshik bor, teshik yo‘q</b></td><td>Obyekt devor ustida yaratilmagan yoki bog‘lanmagan</td><td>Snap bilan devor ustida qayta yarating, ierarxiyani tekshiring</td></tr>
+<tr><td><b>Teshik chala ochilgan</b></td><td>Eshik chuqurligi devorga mos emas yoki obyekt surilib ketgan</td><td>Depth va joylashuvni moslang</td></tr>
+<tr><td><b>Import qilingan reja ulkan yoki mitti</b></td><td>Chizma birligi noto‘g‘ri tanlangan</td><td>Birlikni aniqlab qayta import qiling</td></tr>
+<tr><td><b>Devor burchaklari uzilgan</b></td><td>Bo‘laklar alohida chizilgan, nuqtalar birlashmagan</td><td>Snap bilan chizing, Vertex darajasida birlashtiring</td></tr>
+<tr><td><b>Panjara yo‘lga yopishmayapti</b></td><td>Segments kam yoki spline noto‘g‘ri joyda</td><td>Segments’ni oshiring, spline joyini tuzating</td></tr>
+<tr><td><b>Viewport qotib qoldi</b></td><td>Ko‘p Copy daraxt, to‘liq tafsilot</td><td>Instance, Canopy Mode, stand-in</td></tr>
 </tbody></table></div>
-<div class="w-order" data-title="Loyiha tartibi"><script type="application/json">
+<div class="w-match" data-title="Vazifa va vosita"><script type="application/json">
 [
-"Brif va referens",
-"Blockout va kamera",
-"Modellashtirish",
-"Material va UV",
-"Yorug‘lik sinovlari",
-"Yakuniy render va kompozit",
-"Portfolio va himoya"
+[
+"Burchakda buriladigan ikki marshli zina",
+"L-Type Stair"
+],
+[
+"Spline bo‘ylab tutqich va ustunlar",
+"Railing"
+],
+[
+"Ochilmaydigan katta oyna",
+"Fixed Window"
+],
+[
+"Daraxtning boshqacha shaxlanishli varianti",
+"Seed"
+],
+[
+"Rejaga yopishib chizish",
+"Grid and Snap Settings"
+]
 ]
 </script></div>
 <div class="w-tf" data-title="To‘g‘ri yoki noto‘g‘ri"><script type="application/json">
 [
 {
-"s": "Blockout bosqichida mayda faskalarga vaqt sarflash kerak.",
+"s": "Muzlatilgan CAD rejaga snap qilish uchun tegishli sozlamani yoqish kerak bo‘lishi mumkin.",
+"a": true,
+"e": "Snap to frozen objects holatini tekshiring."
+},
+{
+"s": "Door obyektining o‘lchami yaratilgandan keyin o‘zgarmaydi.",
 "a": false,
-"e": "Avval o‘lcham va kompozitsiya."
+"e": "U parametrik: qiymatlarni Modify panelida o‘zgartirasiz."
 },
 {
-"s": "Yakuniy renderdan oldin sinov kadri vaqti bo‘yicha umumiy vaqtni chamalash foydali.",
-"a": true,
-"e": "Muddat shunga qarab rejalanadi."
+"s": "Foliage har doim juda yengil geometriya beradi.",
+"a": false,
+"e": "Bitta daraxt ham juda ko‘p poligonli bo‘lishi mumkin."
 },
 {
-"s": "Himoyada bilmagan narsangizni halol aytish mumkin.",
+"s": "Import qilingan rejaning masshtabini ma’lum o‘lcham bilan tekshirish kerak.",
 "a": true,
-"e": "To‘qib aytishdan ancha yaxshi."
+"e": "Birlik xatosi ko‘p uchraydigan muammo."
 }
 ]
 </script></div>
@@ -908,95 +900,95 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
 <h2>Yakuniy test</h2>
-<div class="w-quiz" data-title="Yakuniy loyihalar bo‘yicha test"><script type="application/json">
+<div class="w-quiz" data-title="22-modul bo‘yicha test"><script type="application/json">
 [
 {
-"q": "Loyiha nimadan boshlanishi kerak?",
+"q": "Wall obyekti qaysi toifada?",
 "o": [
-"Brif va referensdan",
-"Yakuniy renderdan",
-"Kompozitdan",
-"Portfolio sahifasidan"
+"AEC Extended",
+"NURBS Surfaces",
+"Particle Systems",
+"Compound Objects"
 ],
 "a": 0,
-"e": "Maqsad keyingi qarorlarni belgilaydi."
+"e": "Wall, Railing va Foliage AEC Extended’da."
 },
 {
-"q": "Blockout vazifasi?",
+"q": "Devor qalinligining chiziqqa nisbatan joyini nima belgilaydi?",
 "o": [
-"O‘lcham va kompozitsiyani erta tekshirish",
-"Yakuniy tekstura berish",
-"Videoni siqish",
-"Faylni arxivlash"
+"Justification",
+"Seed",
+"Respect Corners",
+"Open"
 ],
 "a": 0,
-"e": "Qoralama shakl."
+"e": "Left, Center yoki Right tanlanadi."
 },
 {
-"q": "Clay render nimani yaxshi ko‘rsatadi?",
+"q": "Teshik o‘zi ochilishining ishonchli yo‘li?",
 "o": [
-"Shakl va yorug‘likni",
-"Tekstura ranglarini",
-"Fayl yo‘llarini",
-"Ovozni"
+"Eshikni snap bilan devor ustida yaratish",
+"Eshikni guruhlash",
+"Devorni muzlatish",
+"Renderni takrorlash"
 ],
 "a": 0,
-"e": "Material chalg‘itmaydi."
+"e": "Shunda eshik devorga bog‘lanadi."
 },
 {
-"q": "10 soniya, 25 kadr/s — nechta kadr?",
+"q": "Buklanib ochiladigan eshik turi?",
 "o": [
-"250",
-"100",
-"35",
-"2500"
+"BiFold",
+"Pivot",
+"Fixed",
+"Spiral"
 ],
 "a": 0,
-"e": "10 × 25."
+"e": "BiFold buklanadi."
 },
 {
-"q": "Nega yakuniy animatsiya rasm ketma-ketligi qilib chiqariladi?",
+"q": "Zinaning osti to‘ldirilgan ko‘rinishi?",
 "o": [
-"Uzilsa qolgan kadrdan davom etish oson",
-"Render har doim bir soniya bo‘ladi",
-"Materiallar kerak bo‘lmaydi",
-"Kamera o‘chadi"
+"Box",
+"Open",
+"Spiral",
+"Pivot"
 ],
 "a": 0,
-"e": "Har kadr alohida fayl."
+"e": "Box turi pastni yopadi."
 },
 {
-"q": "Tayyor model ishlatgan bo‘lsangiz?",
+"q": "Panjarani egri yo‘l bo‘ylab qo‘yish tugmasi?",
 "o": [
-"Manbasini ochiq ko‘rsatasiz",
-"O‘zimniki deysiz",
-"Wireframe’ni yashirasiz",
-"Nomini o‘chirib qo‘yasiz"
+"Pick Railing Path",
+"Attach",
+"Capture Current State",
+"Load Animation"
 ],
 "a": 0,
-"e": "Halollik portfolio sharti."
+"e": "Tugmadan keyin spline tanlanadi."
 },
 {
-"q": "Interyer kamerasida nimaga e’tibor beriladi?",
+"q": "Bir xil turdagi daraxtlarni turlicha ko‘rsatadigan parametr?",
 "o": [
-"Balandlik va vertikal chiziqlar",
-"Gridning rangi",
-"Skript nomi",
-"Listener o‘lchami"
+"Seed",
+"Width",
+"Justification",
+"Depth"
 ],
 "a": 0,
-"e": "Qiyshiq vertikallar ko‘zga tashlanadi."
+"e": "Seed tasodifiy variantni o‘zgartiradi."
 },
 {
-"q": "Portfolioda eng kuchli ish qayerda turadi?",
+"q": "CAD rejani importdan keyin birinchi navbatda?",
 "o": [
-"Boshida",
-"Oxirgi sahifada yashirin",
-"Arxiv ichida",
-"Faqat og‘zaki aytiladi"
+"Birlik va nazorat o‘lchamini tekshirish",
+"Yakuniy render olish",
+"Barcha qatlamni o‘chirish",
+"Zarracha tizimi qo‘shish"
 ],
 "a": 0,
-"e": "Birinchi taassurot muhim."
+"e": "Xato masshtab butun ishni buzadi."
 }
 ]
 </script></div>
@@ -1004,27 +996,24 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
 <h2>Mustaqil ish</h2>
-<p><b>Dasturdagi mavzu:</b> «Mahsulot rendri: studiya yoritishi, kamera va Arnold» (3 soat).</p>
-<p>1-loyihadagi buyum uchun yoritishning ikkinchi variantini tayyorlang: birinchisi yorug‘ fonli katalog kadri bo‘lsa, ikkinchisi qorong‘i fonli reklama kadri bo‘lsin. Model va material o‘zgarmaydi.</p>
-<ul class="checklist"><li data-pts="3">Ikki studiya sxemasi va chiroq vazifalari chizib ko‘rsatilgan</li><li data-pts="2">Kamera parametrlari va tanlov sababi yozilgan</li><li data-pts="3">Ikki Arnold renderi toza va ekspozitsiyasi nazoratda</li><li data-pts="2">Clay va yakuniy kadr yonma-yon taqdim etilgan</li></ul>
+<p>O‘zingiz o‘lchagan ikki xonali kichik uy (yoki auditoriya va yo‘lak) interyer qobig‘ini yig‘ing: devor, kamida ikki eshik va ikki deraza, bitta zina yoki panjarali balkon, deraza ortida o‘simliklar. Bitta Top reja rasmi va ikki kamera kadrini topshiring. Begona xonani o‘lchashdan oldin ruxsat oling.</p>
+<ul class="checklist"><li data-pts="3">Birlik to‘g‘ri, uch nazorat o‘lchami reja bilan mos</li><li data-pts="2">Eshik va derazalarda teshik toza ochilgan</li><li data-pts="2">Zina pog‘onalari yoki panjara o‘lchami hisobi izohda keltirilgan</li><li data-pts="2">O‘simliklar Instance yoki yengil usulda ko‘paytirilgan</li><li data-pts="1">Obyektlar nomlangan va qatlamlarga ajratilgan</li></ul>
 </section>
 
 <section class="sec" data-toc="Boss level" data-sub="Sinov">
 <h2>Boss level</h2>
 <div class="boss">
-<h3>Boss level: yakuniy diplom ishi — «Mening mahsulotim, mening xonam»</h3>
-<p>Uch loyihani bitta hikoyaga bog‘lang: 1-loyihadagi mahsulot 2-loyihadagi interyerda turadi va 3-loyihada jonlanadi. Topshiriladi: ikki mahsulot kadri, ikki interyer kadri, 5–10 soniyalik video, breakdown va himoya. <span class="xp">+200 XP</span></p>
-<div class="timer" data-min="8" data-label="Himoya vaqti"></div>
+<h3>Boss level: mijoz rejani o‘zgartirdi</h3>
+<p>Tayyor xonangizda mijoz uch narsani so‘radi: devor 30 sm balandlashsin, bitta deraza suriladigan turga almashsin, eshik boshqa tomonga ochilsin. Hammasini xonani qayta qurmasdan bajaring. <span class="xp">+80 XP</span></p>
+<div class="timer" data-min="30" data-label="O‘zgarish vaqti"></div>
 <p><b>Qabul mezonlari:</b></p>
-<ul class="checklist"><li data-pts="15">Mahsulot ikkala muhitda masshtab va material jihatdan mos</li><li data-pts="25">Ikki mahsulot va ikki interyer kadri topshirilgan, nuqsonsiz</li><li data-pts="20">Video g‘oyasi tushunarli, harakat silliq, kadr tezligi to‘g‘ri</li><li data-pts="15">Arxiv boshqa joyda ochiladi, asset va keshlar topiladi</li><li data-pts="10">Breakdown va manbalar ro‘yxati halol va to‘liq</li><li data-pts="15">Himoya vaqtida tugaydi va kamida uch savolga dalil bilan javob beriladi</li></ul>
-<p>O‘tish chegarasi (kurs ichida tavsiya): 100 balldan kamida 60, shu jumladan arxiv bandi albatta bajarilgan.</p>
+<ul class="checklist"><li data-pts="3">Balandlik parametr orqali o‘zgargan, burchaklar butun</li><li data-pts="2">Yangi deraza eski joyida, teshigi toza</li><li data-pts="2">Eshik tomoni Flip parametrlari yoki to‘g‘ri qayta joylash bilan o‘zgargan</li><li data-pts="2">Zina yoki panjara yangi balandlikka moslab tekshirilgan</li><li data-pts="1">Oldingi versiya alohida fayl sifatida saqlangan</li></ul>
 </div>
 </section>
 
 <section class="sec" data-toc="Xulosa" data-sub="Yakun">
 <h2>Xulosa</h2>
-<div class="takeaways"><div><b>Brif</b>Maqsadsiz chiroyli kadr tasodifga tayanadi.</div><div><b>Blockout</b>Xatoni arzon paytda topadi.</div><div><b>Mahsulot</b>Shakl, material va qirra yorug‘ligi hal qiladi.</div><div><b>Interyer</b>Masshtab, yorug‘lik ierarxiyasi, tik vertikallar.</div><div><b>Animatsiya</b>Previz, egri chiziq, rasm ketma-ketligi.</div><div><b>Baholash</b>Eng zaif mezondan tuzatishni boshlang.</div><div><b>Portfolio</b>Kam, kuchli va halol.</div><div><b>Himoya</b>Qaror sababini ayta oling va repetitsiya qiling.</div></div>
-<div class="callout tip"><span class="ct">Atlas yakunlandi</span><p>Siz interfeysdan skript va himoyagacha yo‘l bosib o‘tdingiz. Endi eng foydali odat — har oy bitta kichik ishni oxirigacha yetkazish.</p></div>
+<div class="takeaways"><div><b>Wall</b>Qalinlik, balandlik va Justification’ni avval o‘ylang.</div><div><b>Eshik va deraza</b>Devor ustida snap bilan yarating — teshik ochiladi.</div><div><b>Stairs</b>Turini joyga, pog‘ona sonini qulaylikka qarab tanlang.</div><div><b>Railing</b>Spline yo‘l, ustun va tutqich bilan boshqariladi.</div><div><b>Foliage</b>Chiroyli, lekin og‘ir: Instance va soddalashtirish kerak.</div><div><b>CAD</b>Import, tekshirish, muzlatish, keyin qurish.</div><div><b>Versiya</b>Eski vositalarning joyi va holatini Help’dan tasdiqlang.</div></div>
 </section>
 
 <style>
@@ -1070,34 +1059,70 @@ function $id(x){return document.getElementById(x);}
 function bind(id,fn){var e=$id(id);e.addEventListener('input',fn);e.addEventListener('change',fn);}
 function num(id){return parseFloat($id(id).value);}
 function seg(id,fn){var box=$id(id);Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(box.querySelectorAll('button'),function(x){x.classList.remove('on');});b.classList.add('on');fn(b.getAttribute('data-v'));});});}
-var KEY='mx3:m22-baho',NAMES=['Mahsulot','Interyer','Animatsiya'],WT=[25,20,25,15,15],cur=0,S=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
-var BASE=['Model va masshtab','Material va tekstura','Yorug‘lik va kadr','Texnik tozalik','Taqdimot'];
-var TIP=['siluet va o‘lchamni referens bilan solishtiring.','materiallarni yonma-yon sinov sharida tekshiring.','chiroqlarni o‘chirib, bittalab qayta qo‘shing.','nomlar, fayl yo‘llari va shovqinni tekshiring.','izohni qisqartirib, breakdown qo‘shing va ovoz chiqarib repetitsiya qiling.'];
-try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.length===3)S=saved.map(function(r){return [0,1,2,3,4].map(function(i){var v=+(r&&r[i]);return v>=0&&v<=4?v:0;});});}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function total(r){return r.reduce(function(s,v,i){return s+v/4*WT[i];},0);}
-function name(i){return cur===2&&i===1?'Harakat sifati':BASE[i];}
-function show(){var r=S[cur],t=Math.round(total(r)),weak=0,i;
-  for(i=0;i<5;i++){$id('m22-n'+i).textContent=name(i);$id('m22-c'+i+'-v').textContent=r[i]+' / 4';if(r[i]<r[weak])weak=i;}
-  var lvl=t>=86?'a’lo':t>=71?'yaxshi':t>=60?'qoniqarli':'hali topshirishga tayyor emas';
-  var tip=cur===2&&weak===1?'harakat egri chiziqlari va sirpanishni tekshiring.':TIP[weak];
-  $id('m22-out').innerHTML='<b>'+NAMES[cur]+': '+t+' / 100</b> — '+lvl+'.<br>'+(r[weak]<4?'Avval tuzating: <b>'+name(weak)+'</b> — '+tip:'Barcha mezon to‘liq. Endi ishni boshqa odamga ko‘rsatib, fikr oling.')+'<br>Uch loyiha: '+S.map(function(q,k){return NAMES[k]+' <b>'+Math.round(total(q))+'</b>';}).join(', ')+'.';}
-function load(){S[cur].forEach(function(v,i){$id('m22-c'+i).value=String(v);});show();}
-seg('m22-proj',function(v){cur=+v;load();});
-[0,1,2,3,4].forEach(function(i){bind('m22-c'+i,function(){S[cur][i]=num('m22-c'+i);save();show();});});
-$id('m22-reset').addEventListener('click',function(){S[cur]=[0,0,0,0,0];save();load();});
-/* himoya taymeri */
-var PARTS=[['Maqsad va brif',60],['Jarayon va qiyinchilik',150],['Yakuniy natija',90],['Savol-javob',180]],part=0,left=60,iv=null,done=false;
-function clock(s){var m=Math.floor(s/60),q=s%60;return m+':'+(q<10?'0':'')+q;}
-function tshow(){$id('m22-time').innerHTML=done?'<b>Repetitsiya tugadi.</b> Qaysi qismda shoshganingizni yozib qo‘ying.':PARTS.map(function(p,i){var t=(i+1)+'. '+p[0]+' ('+clock(p[1])+')';return i===part?'<b>▶ '+t+' — qoldi '+clock(left)+'</b>':t;}).join('<br>');
-  $id('m22-go').textContent=iv?'Pauza':'Boshlash';}
-function stop(){if(iv){clearInterval(iv);iv=null;}}
-function next(){if(done)return;if(part<PARTS.length-1){part++;left=PARTS[part][1];}else{done=true;stop();}tshow();}
-function zero(){stop();part=0;left=PARTS[0][1];done=false;tshow();}
-$id('m22-go').addEventListener('click',function(){if(done)zero();if(iv)stop();else{var last=Date.now();iv=setInterval(function(){var d=Math.floor((Date.now()-last)/1000);if(d<1)return;last+=d*1000;left-=d;if(left<=0)next();else tshow();},250);}tshow();});
-$id('m22-next').addEventListener('click',next);
-$id('m22-zero').addEventListener('click',zero);
-load();tshow();
+var pl=$id('m22-plan'),vw=$id('m22-view'),WX=10,WY=7.5,W,S,T,tool='wall',cur=null,msg='',yaw=0.65;
+function reset(){W=[];S=[];T=[];cur=null;}
+function demo(){reset();[[1,1,9,1],[9,1,9,6.5],[9,6.5,1,6.5],[1,6.5,1,1]].forEach(function(a){W.push({a:[a[0],a[1]],b:[a[2],a[3]],o:[]});});
+  W[0].o.push({t:'win',u:0.3},{t:'win',u:0.72});W[2].o.push({t:'door',u:0.75});S.push({x:2,y:2.25,r:0});T.push([8,5.5],[9.5,3]);msg='Namuna reja ochildi.';}
+function snap(v,m){return Math.max(0,Math.min(m,Math.round(v*4)/4));}
+function len(w){return Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]);}
+function near(p){var best=null,bd=0.35;W.forEach(function(w){var dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L=dx*dx+dy*dy;if(!L)return;var u=Math.max(0,Math.min(1,((p[0]-w.a[0])*dx+(p[1]-w.a[1])*dy)/L)),d=Math.hypot(w.a[0]+u*dx-p[0],w.a[1]+u*dy-p[1]);if(d<bd){bd=d;best={w:w,u:u};}});return best;}
+function wid(o){return o.t==='door'?0.9:1.4;}
+function dirs(r){return [[1,0],[0,1],[-1,0],[0,-1]][r];}
+function click(p){var x=snap(p[0],WX),y=snap(p[1],WY),h;
+  if(tool==='wall'){if(!cur){cur=[x,y];msg='Birinchi nuqta qo‘yildi. Keyingisini bosing.';}else if(x!==cur[0]||y!==cur[1]){if(W.length>=20)msg='Simulyatorda 20 tagacha devor.';else{W.push({a:cur,b:[x,y],o:[]});msg='Devor qo‘shildi: <b>'+len(W[W.length-1]).toFixed(2)+' m</b>.';cur=[x,y];}}}
+  else if(tool==='door'||tool==='win'){h=near(p);if(!h)msg='Eshik va deraza faqat <b>devor ustiga</b> qo‘yiladi.';else{var L=len(h.w),o={t:tool,u:h.u},half=wid(o)/2;
+      if(wid(o)+0.2>L)msg='Bu devor juda qisqa.';else{o.u=Math.max((half+0.1)/L,Math.min(1-(half+0.1)/L,o.u));
+        if(h.w.o.some(function(q){return Math.abs(q.u-o.u)*L<(wid(q)+wid(o))/2+0.05;}))msg='Bu yerda boshqa teshik bor: ustma-ust tushmasin.';else{h.w.o.push(o);msg=(tool==='door'?'Eshik':'Deraza')+' qo‘yildi, teshik ochildi.';}}}}
+  else if(tool==='stair'){S=[{x:x,y:y,r:S.length?S[0].r:0}];msg='Zina qo‘yildi. «Zinani burish» yo‘nalishini o‘zgartiradi.';}
+  else if(tool==='tree'){if(T.length>=12)msg='Simulyatorda 12 tagacha o‘simlik.';else{T.push([x,y]);msg='O‘simlik qo‘yildi.';}}
+  else{var ti=-1;T.forEach(function(t,i){if(Math.hypot(t[0]-p[0],t[1]-p[1])<0.4)ti=i;});h=near(p);
+    if(ti>=0){T.splice(ti,1);msg='O‘simlik o‘chirildi.';}else if(h){var oi=-1;h.w.o.forEach(function(q,i){if(Math.abs(q.u-h.u)*len(h.w)<wid(q)/2)oi=i;});
+      if(oi>=0){h.w.o.splice(oi,1);msg='Teshik yopildi.';}else{W.splice(W.indexOf(h.w),1);cur=null;msg='Devor teshiklari bilan o‘chirildi.';}}
+    else if(S.length&&Math.hypot(S[0].x-p[0],S[0].y-p[1])<1.2){S=[];msg='Zina o‘chirildi.';}else msg='Bu yerda o‘chiradigan narsa yo‘q.';}
+  draw();}
+function pt(w,u){return [w.a[0]+(w.b[0]-w.a[0])*u,w.a[1]+(w.b[1]-w.a[1])*u];}
+function drawPlan(){var s=M3D.fit(pl,WY/WX),g=s.g,k=s.w/WX,i;g.clearRect(0,0,s.w,s.h);g.save();g.scale(k,k);
+  function line(a,b,c,t){g.strokeStyle=c;g.lineWidth=t;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+  for(i=0;i<=WX;i+=0.5)line([i,0],[i,WY],'#454c53',1/k);for(i=0;i<=WY;i+=0.5)line([0,i],[WX,i],'#454c53',1/k);
+  var t=num('m22-w'),n=num('m22-n'),d=num('m22-d')/100;
+  W.forEach(function(w){line(w.a,w.b,'#d9dde1',t);w.o.forEach(function(o){var h=wid(o)/2/len(w);line(pt(w,o.u-h),pt(w,o.u+h),o.t==='door'?'#c98f55':'#5cc8ff',t*1.1);});});
+  S.forEach(function(st){var v=dirs(st.r),qx=-v[1]*0.5,qy=v[0]*0.5;for(var j=0;j<=n;j++){var cx=st.x+v[0]*j*d,cy=st.y+v[1]*j*d;line([cx-qx,cy-qy],[cx+qx,cy+qy],'#f2d05a',2/k);}});
+  T.forEach(function(p){g.fillStyle='rgba(90,190,100,.75)';g.beginPath();g.arc(p[0],p[1],0.35,0,6.2832);g.fill();});
+  if(cur){g.fillStyle='#ff6b6b';g.beginPath();g.arc(cur[0],cur[1],0.12,0,6.2832);g.fill();}g.restore();}
+function draw3(){var s=M3D.fit(vw,WY/WX),g=s.g,k=s.w/13,H=num('m22-h'),t=num('m22-w'),F=[],c=Math.cos(yaw),sn=Math.sin(yaw);
+  g.clearRect(0,0,s.w,s.h);
+  function pr(x,y,z){x-=WX/2;y-=WY/2;var X=x*c-y*sn,Y=x*sn+y*c;return [s.w/2+X*k,s.h*0.58+(Y*0.62-z*0.75)*k,Y*0.75+z*0.62];}
+  function avg(q){return q.reduce(function(a,p){return a+p[2];},0)/q.length;}
+  function path(q){g.beginPath();q.forEach(function(p,i){if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});g.closePath();}
+  function box(cx,cy,ux,uy,hl,hw,z0,z1,col){if(z1-z0<0.01||hl<0.01)return;var b=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(m){return [cx+ux*hl*m[0]-uy*hw*m[1],cy+uy*hl*m[0]+ux*hw*m[1]];});
+    var lo=b.map(function(p){return pr(p[0],p[1],z0);}),hi=b.map(function(p){return pr(p[0],p[1],z1);}),faces=[[hi,1]];
+    for(var i=0;i<4;i++){var j=(i+1)%4;faces.push([[lo[i],lo[j],hi[j],hi[i]],i%2?0.62:0.8]);}
+    faces.sort(function(a,b){return avg(a[0])-avg(b[0]);});F.push({d:avg(lo.concat(hi)),f:faces,c:col});}
+  path([pr(0,0,0),pr(WX,0,0),pr(WX,WY,0),pr(0,WY,0)]);g.fillStyle='#3d444b';g.fill();
+  W.forEach(function(w){var L=len(w),ux=(w.b[0]-w.a[0])/L,uy=(w.b[1]-w.a[1])/L,wall=[214,218,222];
+    function piece(a,b,z0,z1,col,th){if(b-a<0.02)return;var n=Math.ceil((b-a)/1.2),st=(b-a)/n;for(var i=0;i<n;i++){var m=a+st*(i+0.5);box(w.a[0]+ux*m,w.a[1]+uy*m,ux,uy,st/2,th/2,z0,z1,col);}}
+    var last=0;w.o.slice().sort(function(a,b){return a.u-b.u;}).forEach(function(o){var a=o.u*L-wid(o)/2,b=a+wid(o),lo=o.t==='door'?0:0.9,hi=Math.min(2.1,H);
+      piece(last,a,0,H,wall,t);piece(a,b,0,lo,wall,t);piece(a,b,hi,H,wall,t);piece(a,b,lo,hi,o.t==='door'?[190,130,80]:[100,190,240],0.06);last=b;});
+    piece(last,L,0,H,wall,t);});
+  var n=num('m22-n'),d=num('m22-d')/100;
+  S.forEach(function(st){var v=dirs(st.r);for(var i=0;i<n;i++){var m=(i+0.5)*d;box(st.x+v[0]*m,st.y+v[1]*m,v[0],v[1],d/2,0.5,0,(i+1)*H/n,[236,204,90]);}});
+  T.forEach(function(p){box(p[0],p[1],1,0,0.08,0.08,0,0.8,[130,95,60]);box(p[0],p[1],0.7,0.7,0.35,0.35,0.8,1.7,[90,180,100]);});
+  F.sort(function(a,b){return a.d-b.d;});F.forEach(function(o){o.f.forEach(function(f){path(f[0]);g.fillStyle='rgb('+o.c.map(function(v){return Math.round(v*f[1]);}).join(',')+')';g.fill();});});}
+function draw(){var H=num('m22-h'),n=num('m22-n'),d=num('m22-d');
+  $id('m22-h-v').textContent=H.toFixed(1)+' m';$id('m22-w-v').textContent=num('m22-w').toFixed(2)+' m';$id('m22-n-v').textContent=n;$id('m22-d-v').textContent=d+' sm';
+  drawPlan();draw3();
+  var tl=W.reduce(function(a,w){return a+len(w);},0),doors=0,wins=0;W.forEach(function(w){w.o.forEach(function(o){if(o.t==='door')doors++;else wins++;});});
+  var r=H*100/n,q=Math.round(2*r+d),v=q>65?'mo‘ljaldan katta: pog‘ona tik yoki qadam uzun':q<60?'mo‘ljaldan kichik: pog‘ona yotiq yoki qadam qisqa':'mo‘ljal (60–65 sm) ichida';
+  $id('m22-out').innerHTML=msg+'<br>Devor: <b>'+W.length+'</b> ta, jami <b>'+tl.toFixed(1)+' m</b>. Eshik: <b>'+doors+'</b>, deraza: <b>'+wins+'</b>, o‘simlik: <b>'+T.length+'</b>.'+(S.length?'<br>Zina: pog‘ona balandligi <b>'+r.toFixed(1)+' sm</b>, uzunligi <b>'+(n*d/100).toFixed(2)+' m</b>, 2h + b = <b>'+q+' sm</b> — '+v+'.':'');}
+M3D.drag(pl,{click:function(p){var k=WX/(pl.clientWidth||600);click([p[0]*k,p[1]*k]);}});
+M3D.drag(vw,{move:function(dx){yaw+=dx*0.01;draw3();}});
+seg('m22-tool',function(v){tool=v;cur=null;msg='Asbob tanlandi.';draw();});
+$id('m22-end').addEventListener('click',function(){cur=null;msg='Zanjir tugatildi.';draw();});
+$id('m22-turn').addEventListener('click',function(){if(S.length){S[0].r=(S[0].r+1)%4;msg='Zina burildi.';}else msg='Avval zina qo‘ying.';draw();});
+$id('m22-demo').addEventListener('click',function(){demo();draw();});
+$id('m22-clear').addEventListener('click',function(){reset();msg='Reja tozalandi.';draw();});
+['m22-h','m22-w','m22-n','m22-d'].forEach(function(i){bind(i,draw);});
+M3D.onResize(draw);demo();draw();
 })();
 </script>
 <section class="final" id="natija">
@@ -1109,7 +1134,7 @@ load();tshow();
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
 </section>
-<nav class="pager"><a class="prev" href="21_Avtomatlashtirish_MAXScript_Python_va_AI_yordamchisi.html"><small>← Oldingi dars</small><b>21-modul. Avtomatlashtirish: MAXScript, Python va AI yordamchisi</b></a><span class="ph"></span></nav>
+<nav class="pager"><a class="prev" href="21_Avtomatlashtirish_MAXScript_Python_va_AI_yordamchisi.html"><small>← Oldingi dars</small><b>21-modul. Avtomatlashtirish: MAXScript, Python va AI yordamchisi</b></a><a class="next" href="23_Yuz_va_ilgor_animatsiya.html"><small>Keyingi dars →</small><b>23-modul. Yuz va ilg‘or animatsiya</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «3ds Max: asboblar atlasi» muallif kursi · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
 </main>
 </div>
