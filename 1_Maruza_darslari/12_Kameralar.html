@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>9-modul. Yorug‘lik — 3ds Max: asboblar atlasi</title>
-<meta name="description" content="Eng yaxshi model ham yomon yorug‘likda yassi ko‘rinadi. Bu modulda chiroq turlarini ajratamiz, Arnold va HDRI bilan muhit yoritamiz, soya va ekspozitsiyani boshqaramiz hamda tayyor yoritish sxemalarini quramiz.">
+<title>12-modul. Kameralar — 3ds Max: asboblar atlasi</title>
+<meta name="description" content="Kamera tomoshabin qayerdan va qanday qarashini hal qiladi. Bu modulda Physical Camera’ni haqiqiy fotoapparatdek sozlaymiz, kadr tuzamiz, chuqurlik va harakat xiraligini qo‘shamiz hamda kamerani yo‘l bo‘ylab uchiramiz.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/09_Yoruglik.html">
+<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/12_Kameralar.html">
 <meta name="theme-color" content="#0E1114">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mx326:theme')||'dark')}catch(e){}</script>
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 </style>
 </head>
 <body data-prog="max">
-<script type="application/json" id="lesson-meta">{"id": "M09", "kind": "maruza", "num": 9, "prog": "max", "title": "Yorug‘lik", "lead": "Eng yaxshi model ham yomon yorug‘likda yassi ko‘rinadi. Bu modulda chiroq turlarini ajratamiz, Arnold va HDRI bilan muhit yoritamiz, soya va ekspozitsiyani boshqaramiz hamda tayyor yoritish sxemalarini quramiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Standard, Photometric va Arnold chiroqlari orasidan mosini tanlay olasiz", "HDRI muhit va Skydome bilan tabiiy yoritish berasiz", "Soya yumshoqligi va ekspozitsiyani ongli boshqarasiz", "Color Management (OCIO) nima uchun kerakligini tushuntirasiz", "Uch nuqtali, interyer va eksteryer sxemalarini yig‘asiz"], "plan": ["Standard va Photometric yorug‘lik manbalari", "Arnold Light va HDRI muhit yoritishi", "Soyalar, ekspozitsiya va Color Management (OCIO)", "Uch nuqtali yoritish va interyer/eksteryer sxemalari"], "file": "09_Yoruglik.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M12", "kind": "maruza", "num": 12, "prog": "max", "title": "Kameralar", "lead": "Kamera tomoshabin qayerdan va qanday qarashini hal qiladi. Bu modulda Physical Camera’ni haqiqiy fotoapparatdek sozlaymiz, kadr tuzamiz, chuqurlik va harakat xiraligini qo‘shamiz hamda kamerani yo‘l bo‘ylab uchiramiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Focal length, diafragma, ISO va shutter qiymatlari natijasini oldindan ayta olasiz", "Kadr nisbati va Safe Frame bilan chiqish formatiga mos kompozitsiya tuzasiz", "DOF va motion blur’ni maqsadga qarab yoqib sozlaysiz", "Path Constraint yordamida silliq kamera harakatini yaratasiz", "Mahsulot rendri uchun kamera, yorug‘lik va Arnold’ni birga sozlaysiz"], "plan": ["Physical Camera: fokus masofasi, diafragma, ISO va ekspozitsiya", "Kadr nisbati, Safe Frame va kompozitsiya", "Chuqurlik effekti (DOF) va harakat xiraligi", "Kamera animatsiyasi va Path Constraint"], "file": "12_Kameralar.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">3ds</span><span>3ds Max: asboblar atlasi</span></a>
-  <span class="crumb">/ Modul / 9-modul</span>
+  <span class="crumb">/ Modul / 12-modul</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -632,328 +632,319 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Modul · Autodesk 3ds Max 2027</span>
-  <h1>Yorug‘lik</h1>
-  <p class="lead">Eng yaxshi model ham yomon yorug‘likda yassi ko‘rinadi. Bu modulda chiroq turlarini ajratamiz, Arnold va HDRI bilan muhit yoritamiz, soya va ekspozitsiyani boshqaramiz hamda tayyor yoritish sxemalarini quramiz.</p>
+  <h1>Kameralar</h1>
+  <p class="lead">Kamera tomoshabin qayerdan va qanday qarashini hal qiladi. Bu modulda Physical Camera’ni haqiqiy fotoapparatdek sozlaymiz, kadr tuzamiz, chuqurlik va harakat xiraligini qo‘shamiz hamda kamerani yo‘l bo‘ylab uchiramiz.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>9-modul</b></span>
+    <span class="chip">:ik-kitob: <b>12-modul</b></span>
     <span class="chip">⏱ <b>3 akademik soat (120 daqiqa)</b></span>
     <span class="chip">🧊 <b>3D simulyatorlar</b> · 3ds Max 2027</span>
-    <span class="chip">⚡ Yorug‘lik — kadr rassomi</span>
+    <span class="chip">⚡ Kadr — sizning nigohingiz</span>
   </div>
-  <div class="num">09</div>
+  <div class="num">12</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Standard, Photometric va Arnold chiroqlari orasidan mosini tanlay olasiz</li><li>HDRI muhit va Skydome bilan tabiiy yoritish berasiz</li><li>Soya yumshoqligi va ekspozitsiyani ongli boshqarasiz</li><li>Color Management (OCIO) nima uchun kerakligini tushuntirasiz</li><li>Uch nuqtali, interyer va eksteryer sxemalarini yig‘asiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Standard va Photometric yorug‘lik manbalari</li><li>Arnold Light va HDRI muhit yoritishi</li><li>Soyalar, ekspozitsiya va Color Management (OCIO)</li><li>Uch nuqtali yoritish va interyer/eksteryer sxemalari</li></ol></div></div><div class="pyto"><p>Chiroqlarni bittalab yoqing. Har biri nima qilayotganini ko‘rmasangiz, u sahnada ortiqcha bo‘lishi mumkin!</p></div></section>
-<div class="hook"><b class="q">Nega bir xil selfi deraza yonida chiroyli, shift chirog‘i ostida esa charchagan chiqadi?</b><p>Yuz o‘zgarmadi — yorug‘likning yo‘nalishi, o‘lchami va rangi o‘zgardi. Fotograf ham, 3D rassom ham aynan shu uch narsa bilan ishlaydi.</p></div>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Focal length, diafragma, ISO va shutter qiymatlari natijasini oldindan ayta olasiz</li><li>Kadr nisbati va Safe Frame bilan chiqish formatiga mos kompozitsiya tuzasiz</li><li>DOF va motion blur’ni maqsadga qarab yoqib sozlaysiz</li><li>Path Constraint yordamida silliq kamera harakatini yaratasiz</li><li>Mahsulot rendri uchun kamera, yorug‘lik va Arnold’ni birga sozlaysiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Physical Camera: fokus masofasi, diafragma, ISO va ekspozitsiya</li><li>Kadr nisbati, Safe Frame va kompozitsiya</li><li>Chuqurlik effekti (DOF) va harakat xiraligi</li><li>Kamera animatsiyasi va Path Constraint</li></ol></div></div><div class="pyto"><p>Avval kadrni qulflang, keyin yorug‘lik va material ustida ishlang. Kamera ko‘rinishiga o‘tish uchun C tugmasi bor!</p></div></section>
+<div class="hook"><b class="q">Nega telefonda yaqindan olingan selfida burun kattaroq ko‘rinadi?</b><p>Sabab — masofa. Yaqindan olishda yuzning old qismi qulog‘ingizga nisbatan ancha yaqin bo‘ladi. Uzoqlashib, uzunroq fokus bilan olsangiz, nisbatlar tabiiylashadi. 3D kamerada ham qonun shu.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
 <h2>Tayanch iboralar</h2>
-<div class="w-flip" data-title="Yoritish atamalari"><script type="application/json">
+<div class="w-flip" data-title="Kamera atamalari"><script type="application/json">
 [
 {
-"t": "Key light",
-"d": "Asosiy chiroq: shakl va soya yo‘nalishini beradi"
+"t": "Focal length",
+"d": "Obyektiv fokus uzunligi (mm): ko‘rish burchagini belgilaydi"
 },
 {
-"t": "Fill light",
-"d": "To‘ldiruvchi chiroq: soyani yumshatadi"
+"t": "FOV",
+"d": "Kamera ko‘radigan burchak"
 },
 {
-"t": "Rim light",
-"d": "Orqadan tushib obyekt chetini ajratadigan chiroq"
+"t": "f-number",
+"d": "Diafragma ko‘rsatkichi: son kichik bo‘lsa teshik katta"
 },
 {
-"t": "Photometric",
-"d": "Haqiqiy o‘lchov birliklariga asoslangan chiroq"
+"t": "ISO",
+"d": "Sensor sezgirligi darajasi"
 },
 {
-"t": "Color temperature",
-"d": "Yorug‘lik rangining Kelvin shkalasidagi ifodasi"
+"t": "Shutter",
+"d": "Zatvor ochiq turadigan vaqt"
 },
 {
-"t": "HDRI",
-"d": "Yorqinlik diapazoni keng muhit rasmi"
+"t": "DOF",
+"d": "Kadrda tiniq ko‘rinadigan masofalar oralig‘i"
 },
 {
-"t": "IES",
-"d": "Real chiroqning yorug‘lik tarqalishini yozgan fayl"
+"t": "Motion blur",
+"d": "Zatvor ochiq paytidagi harakatdan xiralik"
 },
 {
-"t": "Exposure",
-"d": "Tasvirning umumiy yorug‘lik darajasini belgilash"
+"t": "Safe Frame",
+"d": "Viewportda render chegarasi va xavfsiz zonalarni ko‘rsatuvchi ramka"
 },
 {
-"t": "OCIO",
-"d": "Rang fazolarini boshqarishning ochiq standarti (OpenColorIO)"
+"t": "Path Constraint",
+"d": "Obyekt harakatini spline’ga bog‘lovchi cheklov"
 }
 ]
 </script></div>
 </section>
 
-<section class="sec" data-toc="Standard va Photometric" data-sub="9.1-mavzu">
-<h2>Standard va Photometric yorug‘lik manbalari</h2>
-<p>Chiroqlar <b>Create &gt; Lights</b> bo‘limida. Ro‘yxatdan <b>Photometric</b>, <b>Standard</b> yoki <b>Arnold</b> tanlanadi. <b>Standard</b> chiroqlar badiiy: kuchi shartli Multiplier bilan beriladi. <b>Photometric</b> chiroqlar real birliklar (kandela, lyumen, lyuks), harorat va IES taqsimotlari bilan ishlaydi — arxitekturada qulay. Sahnada o‘z chirog‘ingiz bo‘lmasa, viewport standart yoritishdan foydalanadi.</p>
-<figure class="fig"><svg viewBox="0 0 640 160" role="img" aria-label="Chiroq turlarining nur tarqalishi"><g stroke="#ffb03f" stroke-width="2" fill="none"><circle cx="90" cy="70" r="8"/><path d="M90 50 V25 M90 90 V115 M70 70 H45 M110 70 H135 M76 56 L58 38 M104 56 L122 38 M76 84 L58 102 M104 84 L122 102"/><circle cx="290" cy="30" r="8"/><path d="M290 38 L240 120 M290 38 L340 120 M240 120 H340"/><path d="M460 30 L450 120 M500 30 L490 120 M540 30 L530 120 M580 30 L570 120"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="90" y="148">Omni: har tomonga</text><text x="290" y="148">Spot: konus</text><text x="520" y="148">Direct: parallel</text></g></svg></figure>
-<div class="table-wrap"><div class="cap">Atlas 1: Standard chiroqlar</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Target Spot</b></td><td>Konus nur, nishonli</td><td>Create &gt; Lights &gt; Standard</td><td>Sahna chirog‘i, stol lampasi</td></tr>
-<tr><td><b>Free Spot</b></td><td>Konus nur, nishonsiz</td><td>Standard</td><td>Animatsiyada buriladigan fonar</td></tr>
-<tr><td><b>Target Direct / Free Direct</b></td><td>Parallel nurlar</td><td>Standard</td><td>Quyoshga o‘xshash yoritish</td></tr>
-<tr><td><b>Omni</b></td><td>Nuqtadan har tomonga</td><td>Standard</td><td>Lampochka, to‘ldiruvchi</td></tr>
-<tr><td><b>Skylight</b></td><td>Osmondan yoyilgan nur</td><td>Standard</td><td>Yumshoq umumiy yorug‘lik</td></tr>
-<tr><td><b>Multiplier va rang</b></td><td>Kuch va tus</td><td>General Parameters / Intensity</td><td>Asosiy boshqaruv</td></tr>
-<tr><td><b>Hotspot / Falloff</b></td><td>To‘liq yorug‘ va so‘nuvchi konus</td><td>Spotlight Parameters</td><td>Chet yumshoqligi</td></tr>
-<tr><td><b>Decay va Attenuation</b></td><td>Masofa bilan so‘nish</td><td>Intensity/Color/Attenuation</td><td>Cheklangan ta’sir hududi</td></tr>
-<tr><td><b>Exclude / Include</b></td><td>Obyektlarni yoritishdan chiqaradi yoki qo‘shadi</td><td>General Parameters</td><td>Badiiy boshqaruv</td></tr>
-<tr><td><b>Projector Map</b></td><td>Chiroq orqali rasm tushiradi</td><td>Advanced Effects</td><td>Deraza soyasi, proyektor</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 2: Photometric va quyosh</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Target Light</b></td><td>Nishonli fotometrik chiroq</td><td>Create &gt; Lights &gt; Photometric</td><td>Yo‘naltirilgan real chiroq</td></tr>
-<tr><td><b>Free Light</b></td><td>Nishonsiz fotometrik chiroq</td><td>Photometric</td><td>Shift lampalari</td></tr>
-<tr><td><b>Sun Positioner</b></td><td>Joy, sana va vaqtga qarab quyosh qo‘yadi</td><td>Create &gt; Lights &gt; Photometric</td><td>Eksteryer</td></tr>
-<tr><td><b>Templates</b></td><td>Tayyor lampa turlari</td><td>Modify &gt; Templates</td><td>Tez boshlash</td></tr>
-<tr><td><b>Intensity: cd, lm, lx</b></td><td>Real o‘lchov birliklari</td><td>Intensity/Color/Attenuation</td><td>Pasport qiymatidan foydalanish</td></tr>
-<tr><td><b>Color: Kelvin yoki tayyor tur</b></td><td>Yorug‘lik harorati</td><td>Intensity/Color/Attenuation</td><td>Iliq yoki sovuq lampa</td></tr>
-<tr><td><b>Distribution</b></td><td>Uniform Spherical, Uniform Diffuse, Spotlight, Photometric Web</td><td>General Parameters</td><td>Tarqalish shakli</td></tr>
-<tr><td><b>Photometric Web (IES)</b></td><td>Ishlab chiqaruvchi faylidagi naqsh</td><td>Distribution &gt; Web</td><td>Devordagi chiroyli dog‘</td></tr>
-<tr><td><b>Emit light from (shakl)</b></td><td>Point, Line, Rectangle, Disc, Sphere, Cylinder</td><td>Shape/Area Shadows</td><td>Soya yumshoqligi</td></tr>
-<tr><td><b>Light Explorer</b></td><td>Barcha chiroqlarni jadvalda boshqarish</td><td>Tools menyusi</td><td>Ko‘p chiroqli sahna</td></tr>
-</tbody></table></div>
-<div class="callout note"><span class="ct">Kelvin haqida</span><p>Past qiymat (taxminan 2700–3000 K) iliq sarg‘ish, taxminan 5500–6500 K kunduzgi oqqa yaqin, undan yuqorisi ko‘kimtir ko‘rinadi. Yakuniy ko‘rinish kameraning White Balance sozlamasiga ham bog‘liq.</p></div>
-<h3>Dasturda takrorla: chiroqlarni solishtirish</h3>
-<ol class="steps">
-<li><div class="st-title">Sahna</div><p>Pol (Plane), shar va quti qo‘ying.</p></li>
-<li><div class="st-title">Omni</div><p>Bitta Omni qo‘shib soyani yoqing, joyini o‘zgartiring.</p></li>
-<li><div class="st-title">Spot</div><p>Uni Target Spot bilan almashtirib, Hotspot va Falloff farqini ko‘ring.</p></li>
-<li><div class="st-title">Photometric</div><p>Target Light qo‘yib, haroratni 3000 K va 6500 K qilib solishtiring.</p></li>
-<li><div class="st-title">Ro‘yxat</div><p>Chiroqlarni ma’noli nomlang: L_Key, L_Fill, L_Rim.</p></li>
-</ol>
-</section>
-
-<section class="sec" data-toc="Arnold va HDRI" data-sub="9.2-mavzu">
-<h2>Arnold Light va HDRI muhit yoritishi</h2>
-<p><b>Arnold</b> — 3ds Max bilan ishlatiladigan fizikaga asoslangan renderer; 2027 bilan Arnold for 3ds Max (MAXtoA) 5.9.0 plug-in keladi. <b>Arnold Light</b> bitta obyekt bo‘lib, uning <b>Type</b> parametri shaklni belgilaydi. Maydonli chiroq kattalashsa, soya yumshaydi. <b>HDRI</b> esa atrofni 360° rasm bilan yoritadi va yaltiroq sirtlarda haqiqiy aks beradi.</p>
-<div class="table-wrap"><div class="cap">Atlas 3: Arnold Light</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Arnold Light</b></td><td>Arnold’ning universal chirog‘i</td><td>Create &gt; Lights &gt; Arnold</td><td>Arnold renderida</td></tr>
-<tr><td><b>Type: Quad / Disc / Cylinder</b></td><td>Maydonli manbalar</td><td>Shape yoki General parametrlari</td><td>Softbox, deraza, naycha lampa</td></tr>
-<tr><td><b>Type: Point / Spot</b></td><td>Nuqta va konus manba</td><td>Type ro‘yxati</td><td>Lampochka, fonar</td></tr>
-<tr><td><b>Type: Distant</b></td><td>Uzoqdagi parallel nur</td><td>Type ro‘yxati</td><td>Quyosh</td></tr>
-<tr><td><b>Type: Skydome</b></td><td>Butun osmon gumbazi, HDRI qabul qiladi</td><td>Type ro‘yxati</td><td>Muhit yoritishi</td></tr>
-<tr><td><b>Type: Mesh / Photometric</b></td><td>Obyekt shakli yoki IES fayli asosida</td><td>Type ro‘yxati</td><td>Neon, real armatura</td></tr>
-<tr><td><b>Color: rang, Kelvin yoki tekstura</b></td><td>Nur tusi</td><td>Color bo‘limi</td><td>Haroratni berish yoki HDRI ulash</td></tr>
-<tr><td><b>Intensity va Exposure</b></td><td>Kuch; Exposure har bir birlikka ikki barobar oshiradi</td><td>Intensity bo‘limi</td><td>Keng diapazonda sozlash</td></tr>
-<tr><td><b>Normalize</b></td><td>O‘lcham o‘zgarsa umumiy kuchni saqlashga xizmat qiladi</td><td>Intensity bo‘limi</td><td>Soyani yumshatib, yorqinlikni saqlash</td></tr>
-<tr><td><b>Samples</b></td><td>Chiroq shovqinini kamaytiradi, renderni sekinlatadi</td><td>Rendering bo‘limi</td><td>Soyada donadorlik</td></tr>
-<tr><td><b>Cast Shadows va soya sozlamalari</b></td><td>Soya tushirishini boshqaradi</td><td>Shadow bo‘limi</td><td>Badiiy nazorat</td></tr>
-<tr><td><b>Portal</b></td><td>Deraza o‘rnidan osmon nurini samaraliroq yig‘ish</td><td>Quad chiroq sozlamalari</td><td>Interyer</td></tr>
-<tr><td><b>Visibility</b></td><td>Chiroqning kamera va akslardagi hissasi</td><td>Visibility / Contribution</td><td>Manba kadrda ko‘rinmasin</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 4: HDRI muhit</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Skydome + HDRI</b></td><td>Rasm yorug‘ligi bilan butun sahnani yoritadi</td><td>Arnold Light &gt; Color: tekstura</td><td>Mahsulot va eksteryer</td></tr>
-<tr><td><b>Environment Map</b></td><td>Fonga map beradi</td><td>Rendering &gt; Environment</td><td>Fon va akslar</td></tr>
-<tr><td><b>HDRI muhit map’i (OSL)</b></td><td>HDRI’ni burish va kuchini boshqarish qulay</td><td>Material/Map Browser &gt; Maps &gt; OSL</td><td>Muhitni sozlash</td></tr>
-<tr><td><b>Bitmap</b></td><td>.hdr yoki .exr faylni yuklaydi</td><td>Material/Map Browser</td><td>Manba rasm</td></tr>
-<tr><td><b>Slate’ga instance qilish</b></td><td>Muhit map’ini muharrirda tahrirlash</td><td>Environment slotidan Slate’ga sudrash</td><td>Burish va yorqinlik</td></tr>
-<tr><td><b>Physical Sun & Sky</b></td><td>Protsedural osmon va quyosh</td><td>Environment map</td><td>Sun Positioner bilan</td></tr>
-</tbody></table></div>
-<div class="callout warn"><span class="ct">LDR rasm HDRI emas</span><p>Oddiy JPG panorama fon bo‘lishi mumkin, lekin quyoshning haqiqiy yorqinligini saqlamaydi — soya kuchsiz va sahna yassi chiqadi. Yoritish uchun haqiqiy HDR yoki EXR fayl ishlating.</p></div>
-<h3>Dasturda takrorla: studiya muhiti</h3>
-<ol class="steps">
-<li><div class="st-title">Renderer</div><p><kbd>F10</kbd> bilan Render Setup’da renderer sifatida Arnold’ni tanlang.</p></li>
-<li><div class="st-title">Skydome</div><p>Arnold Light yarating, Type’ni Skydome qiling.</p></li>
-<li><div class="st-title">HDRI</div><p>Rang manbasini teksturaga o‘tkazib, .hdr faylni ulang.</p></li>
-<li><div class="st-title">Burish</div><p>HDRI’ni aylantirib, aks va soya yo‘nalishini tanlang.</p></li>
-<li><div class="st-title">Qo‘shimcha</div><p>Bitta Quad chiroqni softbox kabi qo‘shib, o‘lchami soyaga ta’sirini kuzating.</p></li>
-</ol>
-</section>
-
-<section class="sec" data-toc="Soya, ekspozitsiya, rang" data-sub="9.3-mavzu">
-<h2>Soyalar, ekspozitsiya va Color Management (OCIO)</h2>
-<p>Soya obyektni yerga «bog‘laydi». Qoida: manba obyektga nisbatan <b>katta yoki yaqin</b> bo‘lsa, soya yumshoq; <b>kichik yoki uzoq</b> bo‘lsa, o‘tkir. <b>Ekspozitsiya</b> tasvirning yorug‘lik darajasini ko‘rinadigan diapazonga moslaydi. <b>Color Management</b> esa ranglarni hisoblash fazosidan ekranga to‘g‘ri o‘tkazadi.</p>
-<div class="table-wrap"><div class="cap">Atlas 5: soya va ekspozitsiya</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Shadow Map</b></td><td>Tez, yumshoqroq, shaffoflikni yaxshi hisobga olmaydi</td><td>Standard chiroq &gt; Shadows</td><td>Eski renderer oqimi</td></tr>
-<tr><td><b>Ray Traced Shadows</b></td><td>Aniq, o‘tkir soya</td><td>Shadows ro‘yxati</td><td>Aniq kontur</td></tr>
-<tr><td><b>Area Shadows</b></td><td>Masofa bilan yumshaydigan soya</td><td>Shadows ro‘yxati</td><td>Yumshoq soya (Standard)</td></tr>
-<tr><td><b>Shadow Parameters</b></td><td>Soya rangi va zichligi</td><td>Modify paneli</td><td>Badiiy tuzatish</td></tr>
-<tr><td><b>Environment and Effects</b></td><td>Muhit va ekspozitsiya oynasi</td><td>Rendering menyusi</td><td>Global sozlama</td></tr>
-<tr><td><b>Physical Camera Exposure Control</b></td><td>Ekspozitsiyani kamera qiymatlari bilan bog‘laydi</td><td>Exposure Control ro‘yxati</td><td>Physical Camera bilan</td></tr>
-<tr><td><b>Logarithmic / Automatic / Linear Exposure Control</b></td><td>Boshqa tone usullari</td><td>Exposure Control ro‘yxati</td><td>Renderer’ga mos bo‘lsa</td></tr>
-<tr><td><b>Pseudo Color Exposure Control</b></td><td>Yorug‘lik darajasini ranglar bilan ko‘rsatadi</td><td>Exposure Control ro‘yxati</td><td>Tahlil</td></tr>
-<tr><td><b>Lighting and Shadows (viewport)</b></td><td>Viewportda chiroq va soyani ko‘rsatadi</td><td>Viewport label menyulari</td><td>Tez oldindan ko‘rish</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 6: rang boshqaruvi</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Color Management</b></td><td>Rang boshqaruvi rejimi va konfiguratsiyasi</td><td>Rendering &gt; Color Management</td><td>Loyiha boshida</td></tr>
-<tr><td><b>OCIO konfiguratsiyasi</b></td><td>Rang fazolari va ko‘rinishlar to‘plami</td><td>Color Management sozlamalari</td><td>Dasturlar orasida bir xil rang</td></tr>
-<tr><td><b>Rendering Space</b></td><td>Hisob-kitob bajariladigan rang fazosi</td><td>Color Management sozlamalari</td><td>Odatda keng chiziqli fazo</td></tr>
-<tr><td><b>Display va View Transform</b></td><td>Natijani ekranga o‘tkazish usuli</td><td>Sozlamalar va render oynasi</td><td>Ko‘rinishni tanlash</td></tr>
-<tr><td><b>Tekstura Color Space</b></td><td>Fayl qaysi fazoda o‘qilishi</td><td>Bitmap yuklash va sozlamalari</td><td>Rang va ma’lumotni ajratish</td></tr>
-<tr><td><b>Sample Display / Scene Color</b></td><td>Ekrandagi yoki sahnadagi rang qiymatini olish (2027 yangiliklaridan)</td><td>Rang tanlash asboblari</td><td>Aniq rang moslash</td></tr>
-<tr><td><b>Rendered Frame Window</b></td><td>Render natijasi va ko‘rinishi</td><td>Render paytida ochiladi</td><td>Ekspozitsiyani tekshirish</td></tr>
-</tbody></table></div>
-<div class="callout info"><span class="ct">2027 versiyasi</span><p>Autodesk 2027 relizida rang boshqaruviga oid yaxshilanishlar va OCIO 2.5.1 qayd etilgan. Konfiguratsiya va ko‘rinish nomlari loyiha sozlamasiga bog‘liq, shuning uchun jamoada bitta konfiguratsiyani kelishib oling.</p></div>
-<h3>Dasturda takrorla: soya tajribasi</h3>
-<ol class="steps">
-<li><div class="st-title">Tayyorlash</div><p>Pol ustiga shar va bitta Arnold Quad chiroq qo‘ying.</p></li>
-<li><div class="st-title">Kichik manba</div><p>Quad o‘lchamini kichraytiring, <kbd>F10</kbd> orqali renderer Arnold ekanini tekshirib render qiling.</p></li>
-<li><div class="st-title">Katta manba</div><p>O‘lchamni bir necha barobar oshirib, <kbd>F9</kbd> bilan oxirgi renderni takrorlang.</p></li>
-<li><div class="st-title">Ekspozitsiya</div><p>Environment and Effects yoki kamera ekspozitsiyasini o‘zgartirib solishtiring.</p></li>
-<li><div class="st-title">Rang</div><p>Color Management oynasida joriy konfiguratsiya va View Transform’ni yozib oling.</p></li>
-</ol>
-</section>
-
-<section class="sec" data-toc="Yoritish sxemalari" data-sub="9.4-mavzu">
-<h2>Uch nuqtali yoritish va interyer/eksteryer sxemalari</h2>
-<p><b>Uch nuqtali yoritish</b> — Key, Fill va Rim. Key odatda kameradan yon tomonda va yuqorida turadi; Fill qarama-qarshi tomondan kuchsizroq yoritadi; Rim orqadan chetni yoritib, obyektni fondan ajratadi. Nisbatlar qat’iy qonun emas — kayfiyatga qarab tanlanadi.</p>
+<section class="sec" data-toc="Physical Camera" data-sub="12.1-mavzu">
+<h2>Physical Camera: fokus masofasi, diafragma, ISO va ekspozitsiya</h2>
+<p>Kamera <b>Create &gt; Cameras</b> bo‘limidan qo‘yiladi. <b>Physical</b> kamera haqiqiy fotoapparat tushunchalari bilan ishlaydi. Perspektiva ko‘rinishini tanlab, <b>Views</b> menyusidagi ko‘rinishdan kamera yaratish buyrug‘i bilan ham tez qo‘yish mumkin. Kamera ko‘rinishiga <kbd>C</kbd> bilan o‘tiladi. «Fokus masofasi» iborasida ikki narsani ajrating: <b>Focal Length</b> (obyektiv, mm) va <b>Focus Distance</b> (tiniqlik tekisligigacha masofa).</p>
 <div class="mx-sim">
-<h3>Simulyator: yoritish studiyasi</h3>
-<p>Har chiroqning burchagi, balandligi, kuchi va haroratini o‘zgartiring. 0° — kamera tomoni, manfiy — chap, musbat — o‘ng, 180° — orqa. Burchakdagi kichik chizma — tepadan ko‘rinish. Bu soddalashtirilgan o‘quv modeli.</p>
-<div class="mx-bar"><span>Sxema</span><div class="seg" id="m09-pre"><button type="button" class="on" data-v="three">Uch nuqtali</button><button type="button" data-v="drama">Dramatik</button><button type="button" data-v="sunset">Kech payt</button><button type="button" data-v="flat">Yassi</button></div><span>Obyekt</span><select id="m09-obj"><option value="both">Shar va quti</option><option value="sph">Shar</option><option value="box">Quti</option></select></div>
-<canvas id="m09-cv" tabindex="0" aria-label="Yoritish simulyatori"></canvas>
-<div class="mx-bar"><label><input type="checkbox" id="m09-kon" checked> Key</label><label><input type="checkbox" id="m09-fon" checked> Fill</label><label><input type="checkbox" id="m09-ron" checked> Rim</label></div>
+<h3>Simulyator: Physical Camera</h3>
+<p>Uch figura kameradan taxminan 1,5 m, 4 m va 12 m uzoqda; sariq to‘p o‘ngga harakatlanadi. Focal length ko‘rish burchagini, f-stop xiralikni, shutter harakat izini, ISO esa yorqinlik va shovqinni o‘zgartiradi. Kadrni bosib fokusni o‘sha figuraga qo‘ying.</p>
+<canvas id="m10-cv" tabindex="0" aria-label="Fizik kamera simulyatori"></canvas>
 <div class="mx-grid">
-<label>Key burchagi <b id="m09-kaz-v"></b><input type="range" id="m09-kaz" min="-180" max="180" step="5" value="-45"></label>
-<label>Key balandligi <b id="m09-kel-v"></b><input type="range" id="m09-kel" min="5" max="85" step="5" value="45"></label>
-<label>Key kuchi <b id="m09-kin-v"></b><input type="range" id="m09-kin" min="0" max="3" step="0.1" value="1.5"></label>
-<label>Key harorati <b id="m09-kk-v"></b><input type="range" id="m09-kk" min="2000" max="10000" step="250" value="5000"></label>
-<label>Fill burchagi <b id="m09-faz-v"></b><input type="range" id="m09-faz" min="-180" max="180" step="5" value="55"></label>
-<label>Fill balandligi <b id="m09-fel-v"></b><input type="range" id="m09-fel" min="5" max="85" step="5" value="20"></label>
-<label>Fill kuchi <b id="m09-fin-v"></b><input type="range" id="m09-fin" min="0" max="3" step="0.1" value="0.4"></label>
-<label>Fill harorati <b id="m09-fk-v"></b><input type="range" id="m09-fk" min="2000" max="10000" step="250" value="7500"></label>
-<label>Rim burchagi <b id="m09-raz-v"></b><input type="range" id="m09-raz" min="-180" max="180" step="5" value="145"></label>
-<label>Rim balandligi <b id="m09-rel-v"></b><input type="range" id="m09-rel" min="5" max="85" step="5" value="35"></label>
-<label>Rim kuchi <b id="m09-rin-v"></b><input type="range" id="m09-rin" min="0" max="3" step="0.1" value="1.4"></label>
-<label>Rim harorati <b id="m09-rk-v"></b><input type="range" id="m09-rk" min="2000" max="10000" step="250" value="6500"></label>
-<label>Manba o‘lchami (soya yumshoqligi) <b id="m09-soft-v"></b><input type="range" id="m09-soft" min="0" max="1.5" step="0.1" value="0.4"></label>
-<label>Exposure (qadam) <b id="m09-ev-v"></b><input type="range" id="m09-ev" min="-2" max="2" step="0.25" value="0"></label>
+<label>Focal Length <b id="m10-fl-v"></b><input type="range" id="m10-fl" min="18" max="135" step="1" value="35"></label>
+<label>Aperture (f-stop) <b id="m10-ap-v"></b><input type="range" id="m10-ap" min="0" max="8" step="1" value="3"></label>
+<label>Focus Distance <b id="m10-fd-v"></b><input type="range" id="m10-fd" min="0.8" max="20" step="0.1" value="4"></label>
+<label>ISO <b id="m10-iso-v"></b><input type="range" id="m10-iso" min="0" max="6" step="1" value="2"></label>
+<label>Shutter <b id="m10-sh-v"></b><input type="range" id="m10-sh" min="0" max="8" step="1" value="4"></label>
+<label>Kadr nisbati <select id="m10-as"><option value="1.7778">16 : 9</option><option value="1.3333">4 : 3</option><option value="1">1 : 1</option><option value="0.5625">9 : 16</option><option value="2.39">2.39 : 1</option></select></label>
 </div>
-<div class="mx-out" id="m09-out" aria-live="polite"></div>
+<div class="mx-bar"><label><input type="checkbox" id="m10-dof" checked> Enable Depth of Field</label><label><input type="checkbox" id="m10-mb" checked> Enable Motion Blur</label><label><input type="checkbox" id="m10-sf" checked> Safe zonalar</label><label><input type="checkbox" id="m10-th"> Uchdan bir to‘ri</label></div>
+<div class="mx-out" id="m10-out" aria-live="polite"></div>
 </div>
-<div class="table-wrap"><div class="cap">Interyer va eksteryer sxemalari</div><table><thead><tr><th>Sahna</th><th>Asosiy manba</th><th>Qo‘shimcha</th><th>Tekshiriladigan narsa</th></tr></thead><tbody>
-<tr><td><b>Kunduzgi interyer</b></td><td>Skydome yoki quyosh va derazalardagi portal Quad</td><td>Kerakli joyda yumshoq to‘ldiruvchi</td><td>Derazalar «kuymaganmi», burchak qora emasmi</td></tr>
-<tr><td><b>Kechki interyer</b></td><td>Photometric yoki Arnold lampalari, IES</td><td>Derazadan sovuq osmon nuri</td><td>Iliq va sovuq muvozanati</td></tr>
-<tr><td><b>Kunduzgi eksteryer</b></td><td>Sun Positioner va Physical Sun &amp; Sky</td><td>HDRI muqobil sifatida</td><td>Quyosh burchagi soyani o‘qiydimi</td></tr>
-<tr><td><b>Bulutli eksteryer</b></td><td>HDRI Skydome</td><td>Past kontrast</td><td>Shakl yo‘qolib ketmaganmi</td></tr>
-<tr><td><b>Mahsulot studiyasi</b></td><td>Katta Quad softbox (key)</td><td>Fill, rim, silliq fon</td><td>Aks shakli va chet ajralishi</td></tr>
+<div class="table-wrap"><div class="cap">Atlas 1: kamera turlari va obyektiv</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Physical</b></td><td>Fizik parametrli kamera</td><td>Create &gt; Cameras &gt; Standard</td><td>Asosiy tanlov</td></tr>
+<tr><td><b>Target</b></td><td>Nishon nuqtali klassik kamera</td><td>Create &gt; Cameras</td><td>Oddiy nishonlash</td></tr>
+<tr><td><b>Free</b></td><td>Nishonsiz kamera</td><td>Create &gt; Cameras</td><td>Yo‘l bo‘ylab uchirish</td></tr>
+<tr><td><b>Targeted / Target Distance</b></td><td>Kameraning nishonli ishlashi va masofasi</td><td>Physical Camera Basic bo‘limi</td><td>Qarash nuqtasini boshqarish</td></tr>
+<tr><td><b>Film / Sensor: Width</b></td><td>Sensor kengligi</td><td>Physical Camera bo‘limi</td><td>Real kameraga moslash</td></tr>
+<tr><td><b>Focal Length</b></td><td>Ko‘rish burchagini mm bilan belgilaydi</td><td>Lens guruhi</td><td>Keng yoki yaqinlashtirilgan kadr</td></tr>
+<tr><td><b>Specify Field of View</b></td><td>FOV’ni burchakda berish</td><td>Lens guruhi</td><td>Aniq burchak kerak bo‘lsa</td></tr>
+<tr><td><b>Zoom</b></td><td>Kadrni obyektivni almashtirmay kattalashtirish</td><td>Lens guruhi</td><td>Kadrni nozik moslash</td></tr>
+<tr><td><b>Lens Breathing</b></td><td>Fokus o‘zgarganda ko‘rish burchagi ta’siri</td><td>Focus guruhi</td><td>Realizm</td></tr>
+<tr><td><b>Perspective Control: Lens Shift / Tilt Correction</b></td><td>Kadrni siljitish va tik chiziqlarni to‘g‘rilash</td><td>Perspective Control bo‘limi</td><td>Arxitektura</td></tr>
+<tr><td><b>Clipping Planes</b></td><td>Yaqin va uzoq kesish chegarasi</td><td>Miscellaneous bo‘limi</td><td>Devor ortidan qarash</td></tr>
+<tr><td><b>Lens Distortion</b></td><td>Obyektiv egriligi</td><td>Lens Distortion bo‘limi</td><td>Foto uslubi</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 7: sxemani boshqarish</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Place Highlight</b></td><td>Chiroqni aks nuqtasi bo‘yicha joylaydi</td><td>Main Toolbar’dagi Align variantlari yoki Tools menyusi</td><td>Yaltiroq nuqtani aniq qo‘yish</td></tr>
-<tr><td><b>Viewportni chiroqdan ko‘rish</b></td><td>Spot yoki Direct nuqtayi nazaridan qarash</td><td>Viewport ko‘rinish menyusi</td><td>Konusni nishonga moslash</td></tr>
-<tr><td><b>Isolate Selection</b></td><td>Faqat tanlanganlarni ko‘rsatadi</td><td>Obyekt o‘ng tugma menyusi yoki holat qatori</td><td>Bitta sozlamaga diqqat</td></tr>
-<tr><td><b>On/Off</b></td><td>Chiroqni vaqtincha o‘chiradi</td><td>Chiroq parametri yoki Light Explorer</td><td>Har manba hissasini ko‘rish</td></tr>
-<tr><td><b>Render Region</b></td><td>Faqat tanlangan sohani render qiladi</td><td>Render oynasi</td><td>Tez sinov</td></tr>
+<div class="table-wrap"><div class="cap">Atlas 2: ekspozitsiya</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Aperture f/N</b></td><td>Yorug‘lik miqdori va chuqurlik xiraligi</td><td>Lens guruhi</td><td>f kichik — yorug‘ va tor DOF</td></tr>
+<tr><td><b>Shutter Type va Duration</b></td><td>Zatvor vaqtini 1/soniya, soniya, daraja yoki kadrda beradi</td><td>Shutter guruhi</td><td>Yorqinlik va harakat izi</td></tr>
+<tr><td><b>Install Exposure Control</b></td><td>Kamera ekspozitsiyasini sahnaga ulaydi</td><td>Exposure bo‘limi</td><td>Ekspozitsiya qo‘llanmasa</td></tr>
+<tr><td><b>Exposure Gain: Manual (ISO)</b></td><td>ISO bilan kuchaytirish</td><td>Exposure bo‘limi</td><td>Foto mantiqi</td></tr>
+<tr><td><b>Exposure Gain: Target (EV)</b></td><td>Bitta EV qiymati bilan boshqarish</td><td>Exposure bo‘limi</td><td>Tez moslash</td></tr>
+<tr><td><b>White Balance</b></td><td>Oq rang tayanchini belgilaydi</td><td>Exposure bo‘limi</td><td>Iliq yoki sovuq tusni to‘g‘rilash</td></tr>
+<tr><td><b>Vignetting</b></td><td>Chetlarni biroz qoraytiradi</td><td>Exposure bo‘limi</td><td>Foto effekti</td></tr>
 </tbody></table></div>
-<h3>Dasturda takrorla: uch nuqtali yoritish</h3>
+<div class="table-wrap"><div class="cap">Ekspozitsiya uchburchagi</div><table><thead><tr><th>Sozlama</th><th>Oshirilsa yoki o‘zgartirilsa</th><th>Yon ta’siri</th></tr></thead><tbody>
+<tr><td><b>f-number kichraytirilsa</b></td><td>Tasvir yorug‘roq</td><td>DOF torayadi</td></tr>
+<tr><td><b>Shutter vaqti uzaytirilsa</b></td><td>Tasvir yorug‘roq</td><td>Harakat izi uzayadi</td></tr>
+<tr><td><b>ISO oshirilsa</b></td><td>Tasvir yorug‘roq</td><td>Haqiqiy fotoda shovqin ko‘payadi; renderda shovqin asosan namunalarga bog‘liq</td></tr>
+</tbody></table></div>
+<div class="callout def"><span class="ct">Bir qadam qoidasi</span><p>Ekspozitsiyada bir «stop» yorug‘likni ikki barobar o‘zgartiradi: ISO 100 dan 200 ga, zatvor 1/200 dan 1/100 ga yoki f/4 dan f/2.8 ga o‘tish taxminan bir stop yorug‘lashtiradi.</p></div>
+<h3>Dasturda takrorla: birinchi fizik kamera</h3>
 <ol class="steps">
-<li><div class="st-title">Kamera</div><p>Avval kadrni belgilang — yoritish kameraga nisbatan quriladi.</p></li>
-<li><div class="st-title">Key</div><p>Kameradan taxminan 45° yonda, yuqorida Quad chiroq qo‘ying.</p></li>
-<li><div class="st-title">Fill</div><p>Qarama-qarshi tomonga kattaroq va kuchsizroq chiroq qo‘ying.</p></li>
-<li><div class="st-title">Rim</div><p>Obyekt orqasiga chetni ajratadigan chiroq joylang.</p></li>
-<li><div class="st-title">Solishtirish</div><p>Har birini yolg‘iz yoqib render qiling, so‘ng uchalasini birga.</p></li>
+<li><div class="st-title">Qo‘yish</div><p>Create &gt; Cameras’dan Physical kamerani Top oynada sudrab yarating.</p></li>
+<li><div class="st-title">Ko‘rinish</div><p>Viewportni tanlab <kbd>C</kbd> bilan kamera ko‘rinishiga o‘ting.</p></li>
+<li><div class="st-title">Obyektiv</div><p>Focal Length’ni 24, 50 va 100 qilib, har safar obyekt kadrda bir xil kattalikda bo‘ladigan masofani toping.</p></li>
+<li><div class="st-title">Ekspozitsiya</div><p>Exposure Control’ni o‘rnatib, ISO va shutter bilan yorqinlikni moslang.</p></li>
+<li><div class="st-title">Saqlash</div><p>Kamerani nomlang va tasodifan surilmasligi uchun Freeze qiling.</p></li>
+</ol>
+</section>
+
+<section class="sec" data-toc="Kadr va kompozitsiya" data-sub="12.2-mavzu">
+<h2>Kadr nisbati, Safe Frame va kompozitsiya</h2>
+<p>Kadr nisbati chiqish joyidan kelib chiqadi: video uchun ko‘pincha 16:9, vertikal ijtimoiy tarmoq uchun 9:16, post uchun 1:1. 3ds Max’da u <b>Render Setup</b> (<kbd>F10</kbd>) ichidagi Output Size orqali beriladi. <b>Safe Frame</b> yoqilsa, viewport render qilinadigan sohani ko‘rsatadi.</p>
+<div class="table-wrap"><div class="cap">Atlas 3: kadr asboblari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Output Size: Width / Height</b></td><td>Render piksel o‘lchami</td><td>Render Setup &gt; Common</td><td>Format tanlash</td></tr>
+<tr><td><b>Image Aspect</b></td><td>Kadr eni va bo‘yi nisbati</td><td>Output Size</td><td>Nisbatni saqlash</td></tr>
+<tr><td><b>Pixel Aspect</b></td><td>Piksel shakli nisbati</td><td>Output Size</td><td>Maxsus video formatlari</td></tr>
+<tr><td><b>Tayyor o‘lcham presetlari</b></td><td>Tez format tanlash</td><td>Output Size ro‘yxati va tugmalari</td><td>Standart chiqish</td></tr>
+<tr><td><b>Show Safe Frames</b></td><td>Viewportda render chegarasi</td><td><kbd>Shift</kbd>+<kbd>F</kbd> yoki viewport menyusi</td><td>Kompozitsiya tuzishda</td></tr>
+<tr><td><b>Live Area / Action Safe / Title Safe</b></td><td>Kesilmaydigan harakat va yozuv zonalari</td><td>Viewport Configuration &gt; Safe Frames</td><td>Video va titrlar</td></tr>
+<tr><td><b>Region / Crop render</b></td><td>Kadrning bir qismini render qilish</td><td>Render oynasi yoki Render Setup</td><td>Tez tekshiruv</td></tr>
+<tr><td><b>Truck / Dolly / Orbit / Roll Camera</b></td><td>Kamerani surish, yaqinlashtirish, aylantirish</td><td>Kamera ko‘rinishidagi navigatsiya tugmalari</td><td>Kadrni sozlash</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><div class="cap">Kompozitsiya qoidalari</div><table><thead><tr><th>Qoida</th><th>Mazmuni</th><th>Qachon</th></tr></thead><tbody>
+<tr><td><b>Uchdan bir</b></td><td>Muhim nuqtani kadrni uchga bo‘lgan chiziqlar kesishmasiga qo‘yish</td><td>Tabiiy, jonli kadr</td></tr>
+<tr><td><b>Markaziy simmetriya</b></td><td>Obyekt aniq o‘rtada</td><td>Mahsulot, rasmiy bino</td></tr>
+<tr><td><b>Yo‘naltiruvchi chiziqlar</b></td><td>Yo‘l, panjara ko‘zni obyektga olib boradi</td><td>Interyer va eksteryer</td></tr>
+<tr><td><b>Bo‘sh joy</b></td><td>Harakat yoki nigoh tomonda joy qoldirish</td><td>Personaj va transport</td></tr>
+<tr><td><b>Balandlik</b></td><td>Pastdan — ulug‘vor, tepadan — umumiy sharh</td><td>Kayfiyat tanlash</td></tr>
+</tbody></table></div>
+<div class="callout tip"><span class="ct">Tik chiziqlar</span><p>Binoga pastdan tepaga qarab olsangiz, devorlar yuqoriga torayadi. Kamerani gorizontal tutib Lens Shift ishlating yoki Tilt Correction’ni sinang.</p></div>
+<h3>Dasturda takrorla: uch format</h3>
+<ol class="steps">
+<li><div class="st-title">Sahna</div><p>Bitta mahsulot va fon tayyorlang.</p></li>
+<li><div class="st-title">Format</div><p>Render Setup’da 16:9 o‘lcham bering va Safe Frame’ni yoqing.</p></li>
+<li><div class="st-title">Kompozitsiya</div><p>Mahsulotni uchdan bir chizig‘iga joylang.</p></li>
+<li><div class="st-title">Boshqa formatlar</div><p>1:1 va 9:16 uchun alohida kamera yarating, har birini nomlang.</p></li>
+<li><div class="st-title">Tekshirish</div><p>Yozuv uchun joy Title Safe ichida qolganini ko‘ring.</p></li>
+</ol>
+</section>
+
+<section class="sec" data-toc="DOF va motion blur" data-sub="12.3-mavzu">
+<h2>Chuqurlik effekti (DOF) va harakat xiraligi</h2>
+<p><b>DOF</b> fokus tekisligidan uzoqlashgan narsalarni xiralashtiradi. U kuchayadi, agar: diafragma ochiqroq (f kichik), focal length kattaroq yoki fokuslangan obyekt kameraga yaqin bo‘lsa. <b>Motion blur</b> zatvor ochiq paytida harakatlangan narsani iz qilib ko‘rsatadi. Ikkalasi ham Physical Camera’da alohida yoqiladi.</p>
+<figure class="fig"><svg viewBox="0 0 640 150" role="img" aria-label="Chuqurlik effekti sxemasi: yaqin chegara, fokus, uzoq chegara"><g stroke="currentColor" stroke-width="2" fill="none"><rect x="20" y="55" width="50" height="34"/><path d="M70 72 L600 20 M70 72 L600 128" stroke-dasharray="5 5"/></g><rect x="250" y="25" width="190" height="94" fill="#35b765" opacity=".22"/><g stroke-width="3"><path d="M250 25 V119 M440 25 V119" stroke="#5a8cff"/><path d="M320 25 V119" stroke="#ffb03f"/></g><g fill="currentColor" font-size="13" text-anchor="middle"><text x="45" y="108">Kamera</text><text x="240" y="140">Yaqin chegara</text><text x="325" y="16">Fokus</text><text x="455" y="140">Uzoq chegara</text></g></svg></figure>
+<div class="table-wrap"><div class="cap">Atlas 4: DOF va blur</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Enable Depth of Field</b></td><td>Chuqurlik xiraligini yoqadi</td><td>Physical Camera &gt; Focus</td><td>Diqqatni ajratish</td></tr>
+<tr><td><b>Use Target Distance / Custom Focus Distance</b></td><td>Fokus nishondan yoki qo‘lda olinadi</td><td>Focus guruhi</td><td>Aniq fokus</td></tr>
+<tr><td><b>Bokeh: Aperture Shape</b></td><td>Doira, parrakli yoki teksturali shakl</td><td>Bokeh (Depth of Field) bo‘limi</td><td>Xira nuqtalar uslubi</td></tr>
+<tr><td><b>Center Bias</b></td><td>Xira doira markazi yoki chetini kuchaytiradi</td><td>Bokeh bo‘limi</td><td>Halqasimon bokeh</td></tr>
+<tr><td><b>Optical Vignetting</b></td><td>Chetdagi bokehni «mushuk ko‘zi»dek qiladi</td><td>Bokeh bo‘limi</td><td>Obyektiv ta’siri</td></tr>
+<tr><td><b>Anisotropy</b></td><td>Bokehni cho‘zadi</td><td>Bokeh bo‘limi</td><td>Kino uslubi</td></tr>
+<tr><td><b>Enable Motion Blur</b></td><td>Harakat xiraligini yoqadi</td><td>Physical Camera &gt; Shutter</td><td>Tez harakat</td></tr>
+<tr><td><b>Shutter Offset</b></td><td>Zatvor oralig‘ini kadrga nisbatan siljitadi</td><td>Shutter guruhi</td><td>Iz yo‘nalishini moslash</td></tr>
+<tr><td><b>Camera (AA) Samples</b></td><td>DOF va blur donadorligini kamaytiradi, vaqtni oshiradi</td><td>Render Setup &gt; Arnold Renderer</td><td>Yakuniy render</td></tr>
+<tr><td><b>Z Depth render element</b></td><td>Masofa ma’lumotini alohida chiqaradi</td><td>Render Setup &gt; Render Elements yoki Arnold AOV</td><td>Kompozitingda DOF</td></tr>
+</tbody></table></div>
+<div class="callout warn"><span class="ct">Masshtabni tekshiring</span><p>DOF haqiqiy o‘lchamga bog‘liq. Krujkani 10 metrli qilib modellasangiz, xiralik «noto‘g‘ri» chiqadi. Avval Units Setup va obyekt o‘lchamini tekshiring. Viewportdagi ko‘rinish yakuniy renderdan farq qilishi mumkin.</p></div>
+<h3>Dasturda takrorla: fokus mashqi</h3>
+<ol class="steps">
+<li><div class="st-title">Qator</div><p>Uchta bir xil obyektni kameradan turli masofaga qo‘ying.</p></li>
+<li><div class="st-title">Fokus</div><p>Enable Depth of Field’ni yoqib, fokusni o‘rtadagisiga bering.</p></li>
+<li><div class="st-title">Diafragma</div><p>f/1.8 va f/8 renderlarini solishtiring.</p></li>
+<li><div class="st-title">Harakat</div><p>Bitta obyektni animatsiyalab, Enable Motion Blur bilan harakat o‘rtasidagi kadrni render qiling.</p></li>
+<li><div class="st-title">Shovqin</div><p>Camera (AA) qiymatini oshirib, donadorlik va render vaqtini yozib boring.</p></li>
+</ol>
+</section>
+
+<section class="sec" data-toc="Kamera animatsiyasi" data-sub="12.4-mavzu">
+<h2>Kamera animatsiyasi va Path Constraint</h2>
+<p>Eng oddiy usul — <b>Auto Key</b> yoqib, kamerani turli kadrlarda joylash. Silliq uchish uchun esa spline chizib, <b>Animation &gt; Constraints &gt; Path Constraint</b> bilan kamerani unga bog‘lang. Qarash yo‘nalishini alohida nishon (target yoki Dummy) boshqarsa, harakat tinch va boshqariladigan bo‘ladi.</p>
+<div class="table-wrap"><div class="cap">Atlas 5: animatsiya asboblari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Auto Key</b></td><td>O‘zgarishlarni joriy kadrga kalit qilib yozadi</td><td>Vaqt chizig‘i boshqaruvlari</td><td>Tez animatsiya</td></tr>
+<tr><td><b>Set Key</b></td><td>Kalitni siz buyurganda qo‘yadi</td><td>Vaqt chizig‘i boshqaruvlari</td><td>Aniq nazorat</td></tr>
+<tr><td><b>Time Configuration</b></td><td>Kadr tezligi va uzunlik</td><td>Animatsiya boshqaruvlari yonida</td><td>Boshlashdan oldin</td></tr>
+<tr><td><b>Path Constraint</b></td><td>Pozitsiyani spline bo‘ylab yuritadi</td><td>Animation &gt; Constraints</td><td>Kamera uchishi</td></tr>
+<tr><td><b>% Along Path</b></td><td>Yo‘lning qaysi foizida turishi, animatsiyalanadi</td><td>Path Parameters (Motion paneli)</td><td>Tezlikni boshqarish</td></tr>
+<tr><td><b>Follow</b></td><td>Obyektni yo‘l yo‘nalishiga buradi</td><td>Path Options</td><td>Oldinga qaragan harakat</td></tr>
+<tr><td><b>Bank / Bank Amount</b></td><td>Burilishda qiyalik beradi</td><td>Path Options</td><td>Samolyot hissi</td></tr>
+<tr><td><b>Smoothness</b></td><td>Qiyalik o‘zgarishini silliqlaydi</td><td>Path Options</td><td>Keskin burilish</td></tr>
+<tr><td><b>Constant Velocity</b></td><td>Yo‘l bo‘ylab tezlikni tenglashtiradi</td><td>Path Options</td><td>Notekis verteksli spline</td></tr>
+<tr><td><b>Loop / Relative</b></td><td>Yo‘l oxiridan boshiga qaytish; boshlang‘ich siljishni saqlash</td><td>Path Options</td><td>Aylanma harakat va siljitilgan obyekt</td></tr>
+<tr><td><b>Add Path / Weight</b></td><td>Bir nechta yo‘l ta’sirini aralashtiradi</td><td>Path Parameters</td><td>Yo‘llar orasida o‘tish</td></tr>
+<tr><td><b>LookAt Constraint</b></td><td>Kamerani nishonga qaratib turadi</td><td>Animation &gt; Constraints</td><td>Obyektni kuzatish</td></tr>
+<tr><td><b>Walkthrough Assistant</b></td><td>Yurib kirish animatsiyasini sozlash yordamchisi</td><td>Animation menyusi</td><td>Interyer sayri</td></tr>
+<tr><td><b>Track View - Curve Editor</b></td><td>Harakat tezligini egri bilan tahrirlash</td><td>Graph Editors menyusi</td><td>Silliq boshlanish va to‘xtash</td></tr>
+<tr><td><b>Make Preview</b></td><td>Animatsiyaning tez viewport videosi</td><td>Preview buyrug‘i (menyu)</td><td>Render oldidan tekshirish</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><div class="cap">Mahsulot rendri: kamera, yorug‘lik, Arnold</div><table><thead><tr><th>Bosqich</th><th>Nima qilinadi</th><th>Nazorat</th></tr></thead><tbody>
+<tr><td><b>Kamera</b></td><td>Physical, o‘rtacha yoki uzunroq focal length</td><td>Shakl buzilmaganmi</td></tr>
+<tr><td><b>Fon</b></td><td>Egilgan silliq fon (cyclorama)</td><td>Burchak chizig‘i ko‘rinmaydimi</td></tr>
+<tr><td><b>Yorug‘lik</b></td><td>Arnold Quad key, fill, rim yoki Skydome</td><td>Akslar chiroylimi</td></tr>
+<tr><td><b>Arnold</b></td><td>Renderer tanlash, namunalar</td><td>Shovqin qabul qilinadimi</td></tr>
+<tr><td><b>Chiqish</b></td><td>Output Size va fayl yo‘li</td><td>Format to‘g‘rimi</td></tr>
+</tbody></table></div>
+<h3>Dasturda takrorla: kamerani yo‘lga qo‘yish</h3>
+<ol class="steps">
+<li><div class="st-title">Yo‘l</div><p>Top oynada model atrofida silliq spline (yoki Circle) chizing va balandlikka ko‘taring.</p></li>
+<li><div class="st-title">Kamera</div><p>Free yoki Physical kamera yarating (nishonsiz).</p></li>
+<li><div class="st-title">Constraint</div><p>Kamerani tanlab Animation &gt; Constraints &gt; Path Constraint, keyin spline’ni bosing.</p></li>
+<li><div class="st-title">Nishon</div><p>Model markaziga Dummy qo‘yib, LookAt Constraint bilan kamerani unga qarating va viewportda o‘qlarni tekshiring.</p></li>
+<li><div class="st-title">Tezlik</div><p>Constant Velocity’ni sinang, Curve Editor’da boshlanish va to‘xtashni yumshating.</p></li>
 </ol>
 </section>
 
 <section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
 <h2>Ko‘p uchraydigan xatolar</h2>
 <div class="table-wrap"><div class="cap">Xato, sababi va davosi</div><table><thead><tr><th>Xato</th><th>Nega yuz beradi</th><th>Davosi</th></tr></thead><tbody>
-<tr><td><b>Render qop-qora</b></td><td>Chiroq o‘chiq, kuch yoki ekspozitsiya mos emas</td><td>Exposure va birliklarni tekshiring</td></tr>
-<tr><td><b>Render oppoq «kuygan»</b></td><td>Kuch juda katta</td><td>Exposure’ni kamaytiring, kuchni moslang</td></tr>
-<tr><td><b>Sahna yassi</b></td><td>Fill key bilan teng yoki chiroq kamera yonida</td><td>Nisbatni oshiring, key’ni yonga oling</td></tr>
-<tr><td><b>Soya donador</b></td><td>Namunalar kam</td><td>Samples va render sozlamasini oshiring</td></tr>
-<tr><td><b>Photometric natija kutilmagan</b></td><td>Sahna birligi va o‘lchami noto‘g‘ri</td><td>Units Setup va model o‘lchamini tekshiring</td></tr>
-<tr><td><b>Arnold’da chiroq g‘alati ishlaydi</b></td><td>Eski turdagi sozlama qo‘llab-quvvatlanmaydi</td><td>Arnold Light ishlating, Help’ni tekshiring</td></tr>
-<tr><td><b>Ranglar boshqa dasturda boshqacha</b></td><td>Rang fazosi mos emas</td><td>OCIO konfiguratsiyasi va view’ni kelishing</td></tr>
+<tr><td><b>Render qora yoki oq</b></td><td>Kamera ekspozitsiyasi chiroqlarga mos emas</td><td>ISO, shutter, f yoki EV’ni moslang</td></tr>
+<tr><td><b>Hamma narsa xira</b></td><td>Fokus masofasi noto‘g‘ri</td><td>Target Distance yoki Focus Distance’ni tekshiring</td></tr>
+<tr><td><b>DOF sezilmaydi</b></td><td>f katta, obyektlar uzoq yoki o‘chiq</td><td>f’ni kichraytiring, yoqilganini tekshiring</td></tr>
+<tr><td><b>Shakllar cho‘zilgan</b></td><td>Juda keng burchak va yaqin masofa</td><td>Uzoqlashib, focal length’ni oshiring</td></tr>
+<tr><td><b>Render kadri boshqacha kesildi</b></td><td>Safe Frame o‘chiq</td><td>Safe Frame va Output Size</td></tr>
+<tr><td><b>Kamera yo‘lda teskari qaraydi</b></td><td>O‘q yo‘nalishi yoki Follow sozlamasi</td><td>Axis va Flip’ni tekshiring yoki LookAt ishlating</td></tr>
+<tr><td><b>Harakat silkinadi</b></td><td>Kalitlar va spline verteksi notekis</td><td>Constant Velocity, yo‘lni silliqlang</td></tr>
 </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
 <h2>Yakuniy test</h2>
-<div class="w-quiz" data-title="9-modul bo‘yicha test"><script type="application/json">
+<div class="w-quiz" data-title="12-modul bo‘yicha test"><script type="application/json">
 [
 {
-"q": "Real o‘lchov birliklari va IES bilan ishlaydigan chiroqlar?",
+"q": "Focal length kattalashsa ko‘rish burchagi?",
 "o": [
-"Photometric",
-"Standard",
-"Helpers",
-"Shapes"
+"Torayadi",
+"Kengayadi",
+"O‘zgarmaydi",
+"Nolga teng bo‘lib qoladi"
 ],
 "a": 0,
-"e": "Photometric — fizik birliklar."
+"e": "Uzun obyektiv tor burchak beradi."
 },
 {
-"q": "Soya yumshoqroq bo‘lishi uchun nima qilinadi?",
+"q": "Qaysi diafragma yorug‘likni ko‘proq o‘tkazadi?",
 "o": [
-"Manba o‘lchami kattalashtiriladi",
-"Manba nuqtagacha kichraytiriladi",
-"Kamera uzoqlashtiriladi",
-"UV qayta yoyiladi"
+"f/1.8",
+"f/4",
+"f/8",
+"f/16"
 ],
 "a": 0,
-"e": "Katta manba yumshoq soya beradi."
+"e": "f soni kichik — teshik katta."
 },
 {
-"q": "HDRI bilan butun muhitni yoritish uchun Arnold Light turi?",
+"q": "Tor DOF uchun nima yordam beradi?",
 "o": [
-"Skydome",
-"Point",
-"Spot",
-"Mesh"
+"Ochiqroq diafragma",
+"f sonini oshirish",
+"Obyektdan uzoqlashish",
+"Qisqaroq focal length"
 ],
 "a": 0,
-"e": "Skydome HDRI qabul qiladi."
+"e": "f kichik bo‘lsa xiralik kuchayadi."
 },
 {
-"q": "Obyektni fondan chet yorug‘ligi bilan ajratadigan chiroq?",
+"q": "Harakat izi qaysi sozlamaga bevosita bog‘liq?",
 "o": [
-"Rim",
-"Fill",
-"Skylight faqat",
-"Ambient"
+"Shutter vaqti",
+"Material ID",
+"Output yo‘li",
+"UV kanali"
 ],
 "a": 0,
-"e": "Rim orqadan tushadi."
+"e": "Zatvor uzoq ochiq — iz uzun."
 },
 {
-"q": "Fill chirog‘ining vazifasi?",
+"q": "ISO 100 dan 400 ga o‘tish necha stop?",
 "o": [
-"Soyani yumshatish",
-"Teksturani yoyish",
-"Kamerani nishonlash",
-"Poligon qo‘shish"
+"2 stop",
+"1 stop",
+"3 stop",
+"4 stop"
 ],
 "a": 0,
-"e": "U soyadagi qismni to‘ldiradi."
+"e": "Har ikki barobar — bir stop."
 },
 {
-"q": "Quyidagilardan qaysi biri iliqroq nur?",
+"q": "Render chegarasini viewportda ko‘rsatadigan imkoniyat?",
 "o": [
-"2700 K",
-"5600 K",
-"7500 K",
-"9000 K"
+"Safe Frame",
+"Isolate",
+"Soft Selection",
+"Edged Faces"
 ],
 "a": 0,
-"e": "Past Kelvin — sarg‘ish."
+"e": "Safe Frame chiqish nisbatini ko‘rsatadi."
 },
 {
-"q": "OCIO nimaga tegishli?",
+"q": "Kamerani spline bo‘ylab yuritadigan vosita?",
 "o": [
-"Rang boshqaruvi",
-"Boolean amali",
-"Skinning",
-"UV joylash"
+"Path Constraint",
+"ShapeMerge",
+"Unwrap UVW",
+"Multi/Sub-Object"
 ],
 "a": 0,
-"e": "OpenColorIO."
+"e": "Animation &gt; Constraints."
 },
 {
-"q": "Oxirgi renderni takrorlash tugmasi?",
+"q": "Path Constraint’da yo‘ldagi o‘rinni belgilaydigan qiymat?",
 "o": [
-"F9",
-"F3",
-"F4",
-"G"
+"% Along Path",
+"Cap Start",
+"Tiling",
+"Falloff"
 ],
 "a": 0,
-"e": "F9; F10 esa Render Setup."
+"e": "U kadrlar bo‘yicha animatsiyalanadi."
 }
 ]
 </script></div>
@@ -961,13 +952,24 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
 <h2>Mustaqil ish</h2>
-<p>Bitta sahnani uch kayfiyatda yoriting: kunduzgi, kechki va studiya. Model va kamera o‘zgarmasin, farqni faqat yorug‘lik bersin.</p>
-<ul class="checklist"><li data-pts="3">Studiya variantida Key, Fill, Rim aniq ajraladi</li><li data-pts="2">Bir variantda HDRI Skydome yoki Sun Positioner ishlatilgan</li><li data-pts="2">Soya yumshoqligi va harorat tanlovi izohlangan</li><li data-pts="2">Kuygan yoki butunlay qora sohalar nazorat qilingan</li><li data-pts="1">Chiroqlar nomlangan va sxema chizmasi ilova qilingan</li></ul>
+<p>Dastur topshirig‘i: <b>«Mahsulot rendri: studiya yoritishi, kamera va Arnold»</b> (3 soat). Oldingi modullardagi modelingiz va materialingizni ishlating.</p>
+<ul class="checklist"><li data-pts="3">Physical Camera: focal length, f va ekspozitsiya asoslangan</li><li data-pts="3">Studiya yoritishi: kamida key va fill, fon toza</li><li data-pts="2">Arnold bilan render, shovqin nazorat qilingan</li><li data-pts="1">Kadr nisbati va kompozitsiya maqsadga mos</li><li data-pts="1">Bonus variant: DOF yoki qisqa Path Constraint animatsiyasi</li></ul>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Sinov">
+<h2>Boss level</h2>
+<div class="boss">
+<h3>Boss level: operator imtihoni</h3>
+<p>Bitta mahsulot uchun uch kadr oling: keng umumiy plan, xira fonli yaqin plan va kamera yo‘l bo‘ylab aylanadigan qisqa harakat. <span class="xp">+75 XP</span></p>
+<div class="timer" data-min="35" data-label="Taymer ostida bajaring"></div>
+<p><b>Qabul mezonlari:</b></p>
+<ul class="checklist"><li data-pts="2">Uch kadrda focal length tanlovi asoslangan</li><li data-pts="3">Yaqin planda mahsulotning asosiy qismi tiniq, fon xira</li><li data-pts="2">Kompozitsiya Safe Frame ichida, muhim qism chetga taqalmagan</li><li data-pts="2">Harakat silliq, kamera mahsulotdan nigohini uzmaydi</li><li data-pts="1">Uch kadrning ekspozitsiyasi bir-biriga mos</li></ul>
+</div>
 </section>
 
 <section class="sec" data-toc="Xulosa" data-sub="Yakun">
 <h2>Xulosa</h2>
-<div class="takeaways"><div><b>Standard</b>Badiiy boshqaruv: Omni, Spot, Direct, Skylight.</div><div><b>Photometric</b>Real birliklar, Kelvin va IES.</div><div><b>Arnold Light</b>Bitta obyekt, turli Type: Quad, Disc, Skydome va boshqalar.</div><div><b>HDRI</b>Muhit yorug‘ligi va akslar.</div><div><b>Soya</b>Katta manba — yumshoq, kichik manba — o‘tkir.</div><div><b>Ekspozitsiya</b>Yorug‘lik darajasini ko‘rinadigan oraliqqa moslaydi.</div><div><b>OCIO</b>Rang fazolarini izchil boshqaradi.</div><div><b>Uch nuqta</b>Key shakl beradi, Fill yumshatadi, Rim ajratadi.</div></div>
+<div class="takeaways"><div><b>Focal length</b>Katta qiymat — tor ko‘rish burchagi.</div><div><b>Diafragma</b>f kichik — yorug‘ va tor DOF.</div><div><b>Shutter</b>Uzun vaqt — yorug‘ tasvir va uzun harakat izi.</div><div><b>ISO</b>Yorqinlikni kuchaytiradi; stop mantiqi bilan o‘ylang.</div><div><b>Kadr</b>Avval format, keyin kompozitsiya; Safe Frame bilan tekshiring.</div><div><b>DOF</b>Fokus tekisligi tiniq, uzoqlashgani xira.</div><div><b>Animatsiya</b>Path Constraint va LookAt silliq harakat beradi.</div><div><b>Mahsulot rendri</b>Kamera, yorug‘lik va Arnold birga sozlanadi.</div></div>
 </section>
 
 <style>
@@ -1072,63 +1074,57 @@ function $id(x){return document.getElementById(x);}
 function bind(id,fn){var e=$id(id);e.addEventListener('input',fn);e.addEventListener('change',fn);}
 function num(id){return parseFloat($id(id).value);}
 function seg(id,fn){var box=$id(id);Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(box.querySelectorAll('button'),function(x){x.classList.remove('on');});b.classList.add('on');fn(b.getAttribute('data-v'));});});}
-var cv=$id('m09-cv'),off=document.createElement('canvas'),W=300,H=200;
-off.width=W;off.height=H;var og=off.getContext('2d'),img=og.createImageData(W,H);
-var IDS=['kaz','kel','kin','kk','faz','fel','fin','fk','raz','rel','rin','rk','soft','ev'];
-var PRE={three:[-45,45,1.5,5000,55,20,0.4,7500,145,35,1.4,6500,0.4,0],drama:[-90,35,2,4500,60,15,0,8000,135,40,2,8500,0.1,0],
-  sunset:[-75,10,2.2,2500,60,45,0.5,9000,130,15,1,3000,0.2,0],flat:[0,25,1.2,5500,25,25,1.2,5500,150,35,0,6500,1.2,0]};
-var SC=[-0.75,0,0.9],SR=0.9,B0=[0.55,-0.4,0],B1=[1.75,0.8,1.5];
-function hitSphere(o,d){var x=o[0]-SC[0],y=o[1]-SC[1],z=o[2]-SC[2],b=x*d[0]+y*d[1]+z*d[2],c=x*x+y*y+z*z-SR*SR,q=b*b-c;if(q<0)return -1;var t=-b-Math.sqrt(q);return t>0.001?t:-1;}
-function hitBox(o,d){var t0=-1e9,t1=1e9,ax=0,k;for(k=0;k<3;k++){var inv=1/(d[k]||1e-9),a=(B0[k]-o[k])*inv,b=(B1[k]-o[k])*inv;if(a>b){var s=a;a=b;b=s;}if(a>t0){t0=a;ax=k;}t1=Math.min(t1,b);}return t0>0.001&&t0<=t1?[t0,ax]:null;}
-var cache={};
-function geom(obj){if(cache[obj])return cache[obj];var list=[],o=[0,-7,3.4],f=M3D.norm(M3D.sub([0,0,0.7],o)),r=[1,0,0],u=M3D.cross(r,f),i,j;
-  for(j=0;j<H;j++)for(i=0;i<W;i++){var x=(i+0.5-W/2)/W*0.86,y=(H/2-j-0.5)/W*0.86,d=M3D.norm(M3D.add(f,M3D.add(M3D.mul(r,x),M3D.mul(u,y)))),best=1e9,n=null,col=null,t;
-    if(d[2]<0){t=-o[2]/d[2];if(t<40){best=t;n=[0,0,1];col=[0.3,0.3,0.31];}}
-    if(obj!=='box'){t=hitSphere(o,d);if(t>0&&t<best){best=t;col=[0.65,0.5,0.4];n=M3D.norm(M3D.sub(M3D.add(o,M3D.mul(d,t)),SC));}}
-    if(obj!=='sph'){var h=hitBox(o,d);if(h&&h[0]<best){best=h[0];col=[0.35,0.48,0.62];n=[0,0,0];n[h[1]]=d[h[1]]>0?-1:1;}}
-    list.push(n?{p:M3D.add(o,M3D.mul(d,best)),n:n,c:col,v:M3D.mul(d,-1),floor:n[2]===1&&best>0&&col[0]===0.3}:null);}
-  cache[obj]=list;return list;}
-function kelvin(K){var t=K/100,r=t<=66?255:329.7*Math.pow(t-60,-0.1332),g=t<=66?99.47*Math.log(t)-161.12:288.12*Math.pow(t-60,-0.0755),b=t>=66?255:t<=19?0:138.52*Math.log(t-10)-305.04;
-  return [r,g,b].map(function(x){return Math.pow(Math.max(0,Math.min(255,x))/255,2.2);});}
-var OFFS=[[0,0,0],[1,0,0.3],[-1,0.2,0],[0,1,-0.3],[0.2,-1,0.2],[0,0.2,1],[-0.2,0,-1],[0.7,0.7,0.7]];
-function render(){var p={};IDS.forEach(function(k){p[k]=num('m09-'+k);$id('m09-'+k+'-v').textContent=p[k]+(/az|el$/.test(k)?'°':/k$/.test(k)?' K':'');});
-  var obj=$id('m09-obj').value,list=geom(obj),lights=[];
-  [['k','Key'],['f','Fill'],['r','Rim']].forEach(function(a){var q=a[0],on=$id('m09-'+q+'on').checked,az=p[q+'az']*Math.PI/180,el=p[q+'el']*Math.PI/180;
-    lights.push({name:a[1],on:on&&p[q+'in']>0,az:az,I:p[q+'in'],col:kelvin(p[q+'k']),pos:[5*Math.sin(az)*Math.cos(el),-5*Math.cos(az)*Math.cos(el),0.8+5*Math.sin(el)]});});
-  var soft=p.soft,ns=soft>0?OFFS.length:1,gain=Math.pow(2,p.ev),d=img.data,i,c,L,s;
-  var amb=[0.025,0.028,0.035];
-  for(i=0;i<W*H;i++){var h=list[i],col=[0.008,0.009,0.011];
-    if(h){col=[h.c[0]*amb[0],h.c[1]*amb[1],h.c[2]*amb[2]];var o=M3D.add(h.p,M3D.mul(h.n,0.004));
-      for(L=0;L<lights.length;L++){var l=lights[L];if(!l.on)continue;var vis=0,dif=0,sp=0;
-        for(s=0;s<ns;s++){var q=OFFS[s],tx=l.pos[0]+q[0]*soft-o[0],ty=l.pos[1]+q[1]*soft-o[1],tz=l.pos[2]+q[2]*soft-o[2],d2=tx*tx+ty*ty+tz*tz,len=Math.sqrt(d2),dir=[tx/len,ty/len,tz/len];
-          var nl=h.n[0]*dir[0]+h.n[1]*dir[1]+h.n[2]*dir[2];if(nl<=0)continue;
-          if(obj!=='box'){var ts=hitSphere(o,dir);if(ts>0&&ts<len)continue;}
-          if(obj!=='sph'&&hitBox(o,dir))continue;
-          var att=25/Math.max(4,d2);dif+=nl*att;
-          if(!h.floor){var hv=M3D.norm(M3D.add(dir,h.v));sp+=Math.pow(Math.max(0,M3D.dot(h.n,hv)),40)*att*0.35;}vis++;}
-        if(vis)for(c=0;c<3;c++)col[c]+=l.col[c]*l.I*(h.c[c]*dif+sp)/ns;}}
-    var k=i*4;for(c=0;c<3;c++){var v=col[c]*gain;d[k+c]=255*Math.pow(Math.min(1,v),1/2.2);}d[k+3]=255;}
-  var clip=0,dark=0,hits=0;for(i=0;i<W*H;i++){if(!list[i]||list[i].floor)continue;hits++;var m=Math.max(d[i*4],d[i*4+1],d[i*4+2]);if(m>=254)clip++;if(m<30)dark++;}
-  og.putImageData(img,0,0);
-  var cs=M3D.fit(cv,H/W),g=cs.g;g.imageSmoothingEnabled=true;g.drawImage(off,0,0,cs.w,cs.h);
-  var R=Math.max(26,cs.w*0.07),mx=cs.w-R-14,my=R+14,hex=['#ffd23f','#6bd0ff','#ff7ad0'];
-  g.fillStyle='rgba(20,24,28,.8)';g.beginPath();g.arc(mx,my,R+8,0,2*Math.PI);g.fill();
-  g.strokeStyle='#8a949c';g.beginPath();g.arc(mx,my,R,0,2*Math.PI);g.stroke();
-  g.fillStyle='#e8edf0';g.fillRect(mx-3,my-3,6,6);g.font='bold 10px sans-serif';g.fillText('cam',mx-9,my+R+6);
-  lights.forEach(function(l,n){if(!l.on)return;var x=mx+Math.sin(l.az)*R,y=my+Math.cos(l.az)*R;M3D.line(g,[x,y],[mx,my],hex[n],1);g.fillStyle=hex[n];g.beginPath();g.arc(x,y,5,0,2*Math.PI);g.fill();g.fillText(l.name.charAt(0),x+6,y-4);});
-  var key=lights[0],fill=lights[1],rim=lights[2],t=[];
-  if(!key.on&&!fill.on&&!rim.on)t.push('Barcha chiroqlar o‘chiq: faqat juda kuchsiz muhit nuri qoldi.');
-  else if(key.on&&fill.on){var ratio=key.I/fill.I;t.push('Key : Fill kuch nisbati <b>'+ratio.toFixed(1)+' : 1</b> — '+(ratio<1.5?'yassi, yumshoq ko‘rinish.':ratio<4?'muvozanatli hajm.':'kontrastli, dramatik.'));}
-  else t.push((key.on?'Fill o‘chiq: soya tomoni qorayadi.':'Key o‘chiq: asosiy shakl beruvchi yo‘nalish yo‘q.'));
-  if(rim.on)t.push(Math.abs(p.raz)>=100?'Rim orqada: obyekt cheti fondan ajraladi.':'Rim hozir oldinroqda turibdi — u chet chizig‘i bermaydi; burchagini 100° dan kattaroq qiling.');
-  t.push('Obyektlarda to‘la oqargan piksellar: <b>'+Math.round(clip/Math.max(1,hits)*100)+'%</b>, juda qorong‘i: <b>'+Math.round(dark/Math.max(1,hits)*100)+'%</b>.');
-  t.push(soft===0?'Manba nuqtaviy: soya cheti o‘tkir.':'Manba kattalashgani sari soya cheti yumshaydi (bu modelda bir nechta namuna bilan taqlid qilinadi).');
-  $id('m09-out').innerHTML=t.join('<br>');}
-var timer=null;
-function later(){if(timer)return;timer=setTimeout(function(){timer=null;render();},30);}
-seg('m09-pre',function(v){PRE[v].forEach(function(x,i){$id('m09-'+IDS[i]).value=x;});['k','f','r'].forEach(function(q){$id('m09-'+q+'on').checked=true;});render();});
-IDS.concat(['obj','kon','fon','ron']).forEach(function(k){bind('m09-'+k,later);});
-M3D.onResize(render);render();
+var cv=$id('m10-cv'),lay=document.createElement('canvas'),small=document.createElement('canvas'),view=null;
+var AP=[1.4,2,2.8,4,5.6,8,11,16,22],ISO=[100,200,400,800,1600,3200,6400],SH=[8,15,30,60,125,250,500,1000,2000];
+/* x — yon masofa (m), d — kameradan masofa (m), h — balandlik (m) */
+var OBJ=[{x:-0.42,d:1.5,h:0.5,c:'#e0574f',n:'1,5 m'},{x:0.45,d:4,h:1.6,c:'#4f9be0',n:'4 m'},{x:2.2,d:12,h:2.4,c:'#9a6fd6',n:'12 m'}];
+[-9,-5.5,-2.5,1,5,8.5].forEach(function(x,i){OBJ.push({x:x,d:24+(i%3)*5,h:4+(i%2)*1.5,c:'#3f7d4c',tree:1});});
+OBJ.push({x:-0.7,d:5,h:0.45,c:'#ffd23f',ball:1,n:'to‘p 5 m'});
+OBJ.sort(function(a,b){return b.d-a.d;});
+function shape(g,o,px,base,s,W){var h=o.h*s;
+  g.fillStyle=o.c;
+  if(o.ball){g.beginPath();g.arc(px,base-h*2.4,h/2,0,2*Math.PI);g.fill();return;}
+  if(o.tree){g.fillRect(px-h*0.04,base-h*0.35,h*0.08,h*0.35);g.beginPath();g.moveTo(px,base-h);g.lineTo(px-h*0.24,base-h*0.28);g.lineTo(px+h*0.24,base-h*0.28);g.closePath();g.fill();return;}
+  g.fillRect(px-h*0.14,base-h*0.7,h*0.28,h*0.7);g.beginPath();g.arc(px,base-h*0.84,h*0.15,0,2*Math.PI);g.fill();
+  g.fillStyle='#ffffff';for(var i=0;i<4;i++)g.fillRect(px-h*0.14,base-h*(0.62-i*0.16),h*0.28,h*0.025);}
+function draw(){var f=num('m10-fl'),N=AP[num('m10-ap')],S=num('m10-fd'),iso=ISO[num('m10-iso')],t=1/SH[num('m10-sh')],asp=parseFloat($id('m10-as').value),dof=$id('m10-dof').checked,mb=$id('m10-mb').checked;
+  $id('m10-fl-v').textContent=f+' mm';$id('m10-ap-v').textContent='f/'+N;$id('m10-fd-v').textContent=S.toFixed(1)+' m';$id('m10-iso-v').textContent=iso;$id('m10-sh-v').textContent='1/'+Math.round(1/t)+' s';
+  var s=M3D.fit(cv,cv.clientWidth<520?0.85:0.58),g=s.g,W=s.w,H=s.h,fw=W-16,fh=fw/asp;if(fh>H-16){fh=H-16;fw=fh*asp;}
+  var fx=(W-fw)/2,fy=(H-fh)/2,long=Math.max(fw,fh),pxm=long/36,F=f*pxm,hy=fy+fh*0.45,camH=1.35;view={fx:fx,fw:fw,F:F};
+  g.fillStyle='#14171a';g.fillRect(0,0,W,H);
+  g.save();g.beginPath();g.rect(fx,fy,fw,fh);g.clip();
+  var sky=g.createLinearGradient(0,fy,0,hy);sky.addColorStop(0,'#5b86b5');sky.addColorStop(1,'#c9dbe8');g.fillStyle=sky;g.fillRect(fx,fy,fw,hy-fy);
+  var gr=g.createLinearGradient(0,hy,0,fy+fh);gr.addColorStop(0,'#8d9488');gr.addColorStop(1,'#565b50');g.fillStyle=gr;g.fillRect(fx,hy,fw,fy+fh-hy);
+  var speed=3,dpr=window.devicePixelRatio||1;
+  OBJ.forEach(function(o){var px=fx+fw/2+F*o.x/o.d,base=hy+F*camH/o.d,sc=F/o.d;
+    /* xiralik doirasi (sensorda, mm) */
+    var coc=dof?(f*f/(N*(S*1000-f)))*Math.abs(o.d-S)/o.d:0,blur=Math.min(40,coc*pxm),trail=o.ball&&mb?speed*t*sc:0;
+    lay.width=Math.max(1,Math.round(W));lay.height=Math.max(1,Math.round(H));var l=lay.getContext('2d'),n=trail>1?16:1,i;
+    for(i=0;i<n;i++){l.globalAlpha=n>1?Math.min(1,2.2/n):1;shape(l,o,px+(n>1?(i/(n-1)-0.5)*trail:0),base,sc,W);}
+    l.globalAlpha=1;
+    if(blur<0.8)g.drawImage(lay,0,0,W,H);
+    else if(typeof g.filter==='string'){g.filter='blur('+(blur*0.5*dpr).toFixed(1)+'px)';g.drawImage(lay,0,0,W,H);g.filter='none';}
+    else{var k=1/(1+blur*0.5);small.width=Math.max(1,Math.round(W*k));small.height=Math.max(1,Math.round(H*k));small.getContext('2d').drawImage(lay,0,0,small.width,small.height);g.imageSmoothingEnabled=true;g.drawImage(small,0,0,W,H);}});
+  /* ekspozitsiya: f/4, 1/125, ISO 400 — shu sahna uchun me’yor */
+  var stops=Math.log((t*iso/(N*N))/((1/125)*400/16))/Math.LN2;
+  if(stops<-0.1){g.fillStyle='rgba(0,0,0,'+(1-Math.pow(2,stops/1.6)).toFixed(3)+')';g.fillRect(fx,fy,fw,fh);}
+  else if(stops>0.1){g.fillStyle='rgba(255,255,255,'+(1-Math.pow(2,-stops/2.2)).toFixed(3)+')';g.fillRect(fx,fy,fw,fh);}
+  var noise=Math.round(num('m10-iso')*num('m10-iso')*45),seed=11,i;
+  for(i=0;i<noise;i++){seed=(seed*16807)%2147483647;var nx=seed%1000/1000;seed=(seed*16807)%2147483647;var ny=seed%1000/1000;g.fillStyle=i%2?'rgba(255,255,255,.28)':'rgba(0,0,0,.28)';g.fillRect(fx+nx*fw,fy+ny*fh,2,2);}
+  g.restore();
+  g.strokeStyle='#ffd23f';g.lineWidth=2;g.strokeRect(fx,fy,fw,fh);g.lineWidth=1;
+  if($id('m10-sf').checked){[[0.9,'#35e0c0'],[0.8,'#ff9a3f']].forEach(function(a){g.strokeStyle=a[1];g.strokeRect(fx+fw*(1-a[0])/2,fy+fh*(1-a[0])/2,fw*a[0],fh*a[0]);});}
+  if($id('m10-th').checked){for(i=1;i<3;i++){M3D.line(g,[fx+fw*i/3,fy],[fx+fw*i/3,fy+fh],'rgba(255,255,255,.7)');M3D.line(g,[fx,fy+fh*i/3],[fx+fw,fy+fh*i/3],'rgba(255,255,255,.7)');}}
+  function deg(w){return (2*Math.atan(w/(2*f))*180/Math.PI).toFixed(1);}
+  var hw=asp>=1?36:36*asp,Sm=S*1000,Hf=f*f/(N*0.03)+f,near=Sm*(Hf-f)/(Hf+Sm-2*f),far=Sm<Hf?Sm*(Hf-f)/(Hf-Sm):Infinity;
+  var ev=Math.log(N*N/t)/Math.LN2-Math.log(iso/100)/Math.LN2;
+  var ex=Math.abs(stops)<0.35?'to‘g‘ri':(stops>0?'+':'−')+Math.abs(stops).toFixed(1)+' stop '+(stops>0?'(yorug‘)':'(qorong‘i)');
+  $id('m10-out').innerHTML='Gorizontal ko‘rish burchagi: <b>'+deg(hw)+'°</b> (kadrning uzun tomoni 36 mm deb olingan). Ekspozitsiya: <b>'+ex+'</b>, EV (ISO 100 ga keltirilgan): <b>'+ev.toFixed(1)+'</b>.<br>'+
+    (dof?'Taxminiy tiniq oraliq: <b>'+(near/1000).toFixed(2)+' m — '+(far===Infinity?'cheksiz':(far/1000).toFixed(2)+' m')+'</b> (xiralik doirasi chegarasi 0,03 mm).':'DOF o‘chiq: hamma masofa tiniq.')+
+    '<br>To‘p (taxminan 3 m/s) zatvor davomida <b>'+(speed*t*100).toFixed(1)+' sm</b> yuradi'+(mb?'.':', lekin Motion Blur o‘chiq.')+(num('m10-iso')>=4?'<br>Yuqori ISO: simulyator fotodagidek shovqin qo‘shdi.':'');}
+['fl','ap','fd','iso','sh','as','dof','mb','sf','th'].forEach(function(k){bind('m10-'+k,draw);});
+M3D.drag(cv,{click:function(p){if(!view)return;var best=null,bd=1e9;OBJ.forEach(function(o){if(o.tree||o.ball)return;var d=Math.abs(p[0]-(view.fx+view.fw/2+view.F*o.x/o.d));if(d<bd){bd=d;best=o;}});if(best){$id('m10-fd').value=best.d;draw();}}});
+M3D.onResize(draw);draw();
 })();
 </script>
 <section class="final" id="natija">
@@ -1140,7 +1136,7 @@ M3D.onResize(render);render();
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
 </section>
-<nav class="pager"><a class="prev" href="08_UV_yoyish_va_teksturalar.html"><small>← Oldingi dars</small><b>8-modul. UV yoyish va teksturalar</b></a><a class="next" href="10_Kameralar.html"><small>Keyingi dars →</small><b>10-modul. Kameralar</b></a></nav>
+<nav class="pager"><a class="prev" href="11_Yoruglik.html"><small>← Oldingi dars</small><b>11-modul. Yorug‘lik</b></a><a class="next" href="13_Arnold_bilan_render.html"><small>Keyingi dars →</small><b>13-modul. Arnold bilan render</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «3ds Max: asboblar atlasi» muallif kursi · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
 </main>
 </div>

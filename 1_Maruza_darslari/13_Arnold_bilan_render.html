@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8-modul. UV yoyish va teksturalar — 3ds Max: asboblar atlasi</title>
-<meta name="description" content="3D modelga tekis rasm kiydirish uchun avval uning «bichimi»ni tayyorlash kerak. Bu modulda UVW Map va Unwrap UVW bilan sirtni yoyamiz, orollarni tartiblab joylaymiz va natijani teksturaga pishiramiz.">
+<title>13-modul. Arnold bilan render — 3ds Max: asboblar atlasi</title>
+<meta name="description" content="Render — sahnaning yakuniy tasvirga aylanish bosqichi. Bu modulda Arnold uchun chiqish fayllarini sozlaymiz, shovqin manbasini topib sampling bilan boshqaramiz, AOV qatlamlarini chiqaramiz va ko‘p kadrli ishni navbatga qo‘yamiz.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
-<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/08_UV_yoyish_va_teksturalar.html">
+<link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/13_Arnold_bilan_render.html">
 <meta name="theme-color" content="#0E1114">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mx326:theme')||'dark')}catch(e){}</script>
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 </style>
 </head>
 <body data-prog="max">
-<script type="application/json" id="lesson-meta">{"id": "M08", "kind": "maruza", "num": 8, "prog": "max", "title": "UV yoyish va teksturalar", "lead": "3D modelga tekis rasm kiydirish uchun avval uning «bichimi»ni tayyorlash kerak. Bu modulda UVW Map va Unwrap UVW bilan sirtni yoyamiz, orollarni tartiblab joylaymiz va natijani teksturaga pishiramiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["UVW Map proyeksiya turini obyekt shakliga qarab tanlay olasiz", "Seam qo‘yib, Peel va Pelt bilan murakkab sirtni yoya olasiz", "Orollarni tartiblab, texel zichligi va overlap’ni tekshirasiz", "Bake to Texture bilan normal, soya va rang ma’lumotini teksturaga yozasiz", "Checker yordamida cho‘zilish va chok xatolarini viewportda topasiz"], "plan": ["UVW Map va proyeksiya turlari", "Unwrap UVW: seam, peel, pelt va relax", "UV joylashtirish (packing), texel zichligi va overlap tekshiruvi", "Tekstura pishirish (baking) va viewportda ko‘rish"], "file": "08_UV_yoyish_va_teksturalar.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M13", "kind": "maruza", "num": 13, "prog": "max", "title": "Arnold bilan render", "lead": "Render — sahnaning yakuniy tasvirga aylanish bosqichi. Bu modulda Arnold uchun chiqish fayllarini sozlaymiz, shovqin manbasini topib sampling bilan boshqaramiz, AOV qatlamlarini chiqaramiz va ko‘p kadrli ishni navbatga qo‘yamiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Render Setup’da o‘lcham, kadr diapazoni va chiqish faylini to‘g‘ri belgilaysiz", "Shovqin qaysi nur turidan kelayotganini aniqlab, mos sample qiymatini oshirasiz", "Denoiser’ning foydasi va cheklovini tushuntira olasiz", "AOV Manager orqali kompozit uchun kerakli qatlamlarni chiqarasiz", "Batch Render va optimallashtirish bilan render vaqtini qisqartirasiz"], "plan": ["Render Setup: o‘lcham, kadrlar va chiqish fayllari", "Sampling, shovqin (noise) va denoising", "AOV’lar va kompozit uchun chiqarish", "Batch render va render vaqtini qisqartirish"], "file": "13_Arnold_bilan_render.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">3ds</span><span>3ds Max: asboblar atlasi</span></a>
-  <span class="crumb">/ Modul / 8-modul</span>
+  <span class="crumb">/ Modul / 13-modul</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -632,307 +632,300 @@ code{color:var(--accent)}
 <main>
 <header class="hero">
   <span class="kicker">Modul · Autodesk 3ds Max 2027</span>
-  <h1>UV yoyish va teksturalar</h1>
-  <p class="lead">3D modelga tekis rasm kiydirish uchun avval uning «bichimi»ni tayyorlash kerak. Bu modulda UVW Map va Unwrap UVW bilan sirtni yoyamiz, orollarni tartiblab joylaymiz va natijani teksturaga pishiramiz.</p>
+  <h1>Arnold bilan render</h1>
+  <p class="lead">Render — sahnaning yakuniy tasvirga aylanish bosqichi. Bu modulda Arnold uchun chiqish fayllarini sozlaymiz, shovqin manbasini topib sampling bilan boshqaramiz, AOV qatlamlarini chiqaramiz va ko‘p kadrli ishni navbatga qo‘yamiz.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>8-modul</b></span>
+    <span class="chip">:ik-kitob: <b>13-modul</b></span>
     <span class="chip">⏱ <b>3 akademik soat (120 daqiqa)</b></span>
     <span class="chip">🧊 <b>3D simulyatorlar</b> · 3ds Max 2027</span>
-    <span class="chip">⚡ Avval bichamiz, keyin bo‘yaymiz</span>
+    <span class="chip">⚡ Aqlli sample, qisqa kutish</span>
   </div>
-  <div class="num">08</div>
+  <div class="num">13</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>UVW Map proyeksiya turini obyekt shakliga qarab tanlay olasiz</li><li>Seam qo‘yib, Peel va Pelt bilan murakkab sirtni yoya olasiz</li><li>Orollarni tartiblab, texel zichligi va overlap’ni tekshirasiz</li><li>Bake to Texture bilan normal, soya va rang ma’lumotini teksturaga yozasiz</li><li>Checker yordamida cho‘zilish va chok xatolarini viewportda topasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>UVW Map va proyeksiya turlari</li><li>Unwrap UVW: seam, peel, pelt va relax</li><li>UV joylashtirish (packing), texel zichligi va overlap tekshiruvi</li><li>Tekstura pishirish (baking) va viewportda ko‘rish</li></ol></div></div><div class="pyto"><p>Teksturani chizishdan oldin katak (checker) qo‘ying: kvadratlar kvadrat bo‘lib tursa, UV joyida!</p></div></section>
-<div class="hook"><b class="q">Sharbat qutisini yoyib stolga tekis yotqizsa bo‘ladimi?</b><p>Bo‘ladi: qutini ayrim qirralaridan kessangiz, tekis bichim chiqadi. Dizayner rasmni shu bichimga chizadi, yig‘ilganda hamma yozuv o‘z joyiga tushadi. 3D modelda bu jarayon <b>UV yoyish</b> deyiladi.</p></div>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Render Setup’da o‘lcham, kadr diapazoni va chiqish faylini to‘g‘ri belgilaysiz</li><li>Shovqin qaysi nur turidan kelayotganini aniqlab, mos sample qiymatini oshirasiz</li><li>Denoiser’ning foydasi va cheklovini tushuntira olasiz</li><li>AOV Manager orqali kompozit uchun kerakli qatlamlarni chiqarasiz</li><li>Batch Render va optimallashtirish bilan render vaqtini qisqartirasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Render Setup: o‘lcham, kadrlar va chiqish fayllari</li><li>Sampling, shovqin (noise) va denoising</li><li>AOV’lar va kompozit uchun chiqarish</li><li>Batch render va render vaqtini qisqartirish</li></ol></div></div><div class="pyto"><p>Hamma slayderni birdan ko‘tarmang. Avval qaysi joy va qaysi nur turi shovqinli ekanini AOV’dan ko‘ring.</p></div></section>
+<div class="hook"><b class="q">Nega tunda olingan telefon surati donador chiqadi?</b><p>Yorug‘lik kam bo‘lsa, sensorga kam ma’lumot tushadi. Render dvigateli ham shunday: har piksel uchun cheklangan sondagi tasodifiy nur yuboradi. Nur kam — rasm donador, nur ko‘p — rasm toza, lekin kutish uzun.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
 <h2>Tayanch iboralar</h2>
-<div class="w-flip" data-title="UV atamalari"><script type="application/json">
+<div class="w-flip" data-title="Render atamalari"><script type="application/json">
 [
 {
-"t": "UV",
-"d": "Teksturaning tekis koordinatalari: U gorizontal, V vertikal"
+"t": "Sample",
+"d": "Piksel rangini hisoblash uchun olinadigan bitta namuna"
 },
 {
-"t": "Unwrap",
-"d": "3D sirtni tekislikka yoyish"
+"t": "Noise",
+"d": "Namuna yetishmasligidan paydo bo‘ladigan tasodifiy donadorlik"
 },
 {
-"t": "Seam",
-"d": "Sirt UV’da kesiladigan chok qirrasi"
+"t": "Camera (AA)",
+"d": "Kameradan piksel orqali yuboriladigan nurlar sozlamasi"
 },
 {
-"t": "Island",
-"d": "UV’da bir bo‘lak bo‘lib yotgan yoqlar guruhi"
+"t": "Ray depth",
+"d": "Nur sirtlardan necha marta davom etishi"
 },
 {
-"t": "Distortion",
-"d": "Teksturaning cho‘zilishi yoki siqilishi"
+"t": "Adaptive sampling",
+"d": "Shovqinli piksellarga ko‘proq sample beradigan usul"
 },
 {
-"t": "Packing",
-"d": "Orollarni UV maydoniga ixcham joylash"
+"t": "Denoiser",
+"d": "Tayyor tasvirdagi shovqinni algoritm bilan kamaytirish"
 },
 {
-"t": "Texel density",
-"d": "Haqiqiy uzunlik birligiga to‘g‘ri keladigan tekstura pikseli soni"
+"t": "AOV",
+"d": "Renderning alohida chiqariladigan tarkibiy qatlami"
 },
 {
-"t": "Overlap",
-"d": "Ikki yoki undan ortiq UV bo‘lagining ustma-ust tushishi"
+"t": "EXR",
+"d": "Yuqori dinamik diapazonli va ko‘p kanalli rasm formati"
 },
 {
-"t": "Baking",
-"d": "Yorug‘lik yoki geometriya ma’lumotini teksturaga yozish"
+"t": "Sequence",
+"d": "Raqamlangan kadrlar ketma-ketligi"
 }
 ]
 </script></div>
 </section>
 
-<section class="sec" data-toc="UVW Map" data-sub="8.1-mavzu">
-<h2>UVW Map va proyeksiya turlari</h2>
-<p><b>UVW Map</b> modifikatori teksturani obyektga proyektor kabi tushiradi. Proyeksiya shakli obyektga qancha o‘xshasa, cho‘zilish shuncha kam bo‘ladi: devorga Planar, bankaga Cylindrical, sharga Spherical, qutiga Box. Modifikator ichidagi <b>Gizmo</b> sub-obyektini surib, burib va masshtablab rasm joyini boshqarasiz.</p>
-<div class="table-wrap"><div class="cap">Proyeksiya tanlash</div><table><thead><tr><th>Proyeksiya</th><th>Mos shakl</th><th>Zaif joyi</th></tr></thead><tbody>
-<tr><td><b>Planar</b></td><td>Devor, pol, rasm ramkasi</td><td>Yon yoqlarda rasm cho‘ziladi</td></tr>
-<tr><td><b>Cylindrical</b></td><td>Banka, ustun, shisha</td><td>Bitta chok va qopqoqlar alohida e’tibor talab qiladi</td></tr>
-<tr><td><b>Spherical</b></td><td>Globus, to‘p</td><td>Qutblarda siqilish</td></tr>
-<tr><td><b>Shrink Wrap</b></td><td>Dumaloqroq organik shakl</td><td>Bir nuqtada yig‘ilish</td></tr>
-<tr><td><b>Box</b></td><td>Qutisimon mebel, bino</td><td>Yoqlar chegarasida naqsh uzilishi</td></tr>
-<tr><td><b>Face</b></td><td>Har yoqqa to‘liq rasm</td><td>Yaxlit naqsh chiqmaydi</td></tr>
-<tr><td><b>XYZ to UVW</b></td><td>Protsedural naqshni sirtga «yopishtirish»</td><td>Rasm joylash uchun emas</td></tr>
+<section class="sec" data-toc="Render Setup" data-sub="13.1-mavzu">
+<h2>Render Setup: o‘lcham, kadrlar va chiqish fayllari</h2>
+<p><kbd>F10</kbd> <b>Render Setup</b> oynasini ochadi, <kbd>F9</kbd> oxirgi renderni takrorlaydi. Yuqorida renderer sifatida <b>Arnold</b> tanlanganini tekshiring. Umumiy sozlamalar <b>Common</b> yorlig‘ida turadi.</p>
+<div class="table-wrap"><div class="cap">Atlas 1: Common yorlig‘i</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Renderer</b></td><td>Hisoblaydigan dvigatelni tanlaydi</td><td>Render Setup yuqori qismi</td><td>Arnold’ga o‘tish</td></tr>
+<tr><td><b>View to Render</b></td><td>Qaysi viewport yoki kamera chiqishini belgilaydi</td><td>Render Setup yuqori qismi</td><td>Noto‘g‘ri ko‘rinishdan saqlanish</td></tr>
+<tr><td><b>Single</b></td><td>Faqat joriy kadr</td><td>Time Output</td><td>Statik rasm</td></tr>
+<tr><td><b>Active Time Segment</b></td><td>Faol vaqt oralig‘idagi barcha kadrlar</td><td>Time Output</td><td>To‘liq animatsiya</td></tr>
+<tr><td><b>Range / Frames</b></td><td>Oraliq yoki alohida kadrlar ro‘yxati</td><td>Time Output</td><td>Qisman qayta render</td></tr>
+<tr><td><b>Every Nth Frame</b></td><td>Har N-kadrni oladi</td><td>Time Output</td><td>Tez tekshiruv</td></tr>
+<tr><td><b>Output Size: Width / Height</b></td><td>Tasvir o‘lchami piksellarda</td><td>Output Size</td><td>Platformaga moslash</td></tr>
+<tr><td><b>Render Output: Save File</b></td><td>Natijani diskka yozadi</td><td>Render Output</td><td>Yo‘qotmaslik</td></tr>
+<tr><td><b>Files</b></td><td>Papka, nom va formatni tanlaydi</td><td>Render Output</td><td>Birinchi sozlash</td></tr>
+<tr><td><b>Skip Existing Images</b></td><td>Bor kadrni qayta hisoblamaydi</td><td>Render Output</td><td>To‘xtagan ishni davom ettirish</td></tr>
+<tr><td><b>Options</b></td><td>Atmospherics, Effects, Displacement kabi qismlarni yoqadi</td><td>Common Parameters</td><td>Sinov renderini yengillatish</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 1: UVW Map asboblari</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>UVW Map</b></td><td>Proyeksiya bilan UV beradi</td><td>Modify &gt; Modifier List</td><td>Oddiy shakllar</td></tr>
-<tr><td><b>Planar / Cylindrical / Spherical / Shrink Wrap / Box / Face / XYZ to UVW</b></td><td>Proyeksiya turlari</td><td>Parameters &gt; Mapping</td><td>Shaklga moslash</td></tr>
-<tr><td><b>Cap</b></td><td>Silindrik proyeksiyada uchlarni alohida yopadi</td><td>Cylindrical yonidagi belgi</td><td>Banka qopqog‘i</td></tr>
-<tr><td><b>Length / Width / Height</b></td><td>Proyeksiya gizmosi o‘lchami</td><td>Parameters</td><td>Naqsh masshtabi</td></tr>
-<tr><td><b>U / V / W Tile</b></td><td>Takrorlanish soni</td><td>Parameters</td><td>Takroriy naqsh</td></tr>
-<tr><td><b>Flip</b></td><td>Yo‘nalishni teskari qiladi</td><td>Tile maydonlari yonida</td><td>Ko‘zgu aks bo‘lib chiqsa</td></tr>
-<tr><td><b>Real-World Map Size</b></td><td>O‘lchamni haqiqiy birlikda oladi</td><td>Parameters</td><td>Arxitektura materiallari</td></tr>
-<tr><td><b>Map Channel</b></td><td>Qaysi UV kanaliga yozishni tanlaydi</td><td>Channel bo‘limi</td><td>Ikkinchi tekstura yoki baking</td></tr>
-<tr><td><b>Alignment X / Y / Z</b></td><td>Gizmoni o‘qqa qaratadi</td><td>Alignment bo‘limi</td><td>Proyeksiya yo‘nalishi</td></tr>
-<tr><td><b>Fit</b></td><td>Gizmoni obyekt gabaritiga moslaydi</td><td>Alignment bo‘limi</td><td>Tez moslash</td></tr>
-<tr><td><b>Center</b></td><td>Gizmoni markazga qo‘yadi</td><td>Alignment bo‘limi</td><td>Siljib ketganda</td></tr>
-<tr><td><b>Bitmap Fit</b></td><td>Gizmo nisbatini rasm nisbatiga moslaydi</td><td>Alignment bo‘limi</td><td>Yorliq cho‘zilmasin</td></tr>
-<tr><td><b>Normal Align / View Align / Region Fit</b></td><td>Yuzaga, ko‘rinishga yoki chizilgan hududga moslash</td><td>Alignment bo‘limi</td><td>Nuqtaviy joylash</td></tr>
-<tr><td><b>Reset / Acquire</b></td><td>Boshlang‘ich holat yoki boshqa obyekt gizmosini olish</td><td>Alignment bo‘limi</td><td>Moslikni tiklash</td></tr>
+<div class="table-wrap"><div class="cap">Chiqish formatini tanlash</div><table><thead><tr><th>Format</th><th>Xususiyati</th><th>Qachon</th></tr></thead><tbody>
+<tr><td><b>PNG</b></td><td>Yo‘qotishsiz siqish, alfa kanali</td><td>Veb va maket</td></tr>
+<tr><td><b>JPEG</b></td><td>Kichik hajm, yo‘qotishli, alfa yo‘q</td><td>Tez ko‘rsatuv</td></tr>
+<tr><td><b>EXR</b></td><td>Yuqori dinamik diapazon, ko‘p kanal</td><td>Kompozit</td></tr>
+<tr><td><b>TIFF</b></td><td>Yuqori sifatli saqlash</td><td>Bosma ishlari</td></tr>
+<tr><td><b>Kadrlar ketma-ketligi</b></td><td>Uzilsa tayyor kadrlar saqlanadi</td><td>Har qanday animatsiya</td></tr>
 </tbody></table></div>
-<h3>Dasturda takrorla: uch obyektga uch proyeksiya</h3>
+<div class="callout tip"><span class="ct">Video fayl emas, kadrlar</span><p>Uzun animatsiyani to‘g‘ridan-to‘g‘ri video faylga emas, raqamlangan rasmlarga chiqaring. Nosozlik bo‘lsa, faqat qolgan kadrlar hisoblanadi, videoni keyin montaj dasturida yig‘asiz.</p></div>
+<h3>Dasturda takrorla: chiqishni sozlash</h3>
 <ol class="steps">
-<li><div class="st-title">Obyektlar</div><p>Plane, Cylinder va Box yarating, hammasiga Checker map’li material bering.</p></li>
-<li><div class="st-title">Planar</div><p>Plane’ga UVW Map qo‘shib Planar’ni qoldiring, Fit’ni bosing.</p></li>
-<li><div class="st-title">Cylindrical</div><p>Silindrga Cylindrical va Cap’ni yoqing.</p></li>
-<li><div class="st-title">Box</div><p>Qutiga Box qo‘llab Length, Width, Height’ni bir xil qiling — kataklar tenglashadi.</p></li>
-<li><div class="st-title">Gizmo</div><p>Modifikator ichida Gizmo‘ni tanlab suring va burab, rasm qanday ergashishini kuzating.</p></li>
+<li><div class="st-title">Renderer</div><p>F10 bosing va Arnold’ni tanlang.</p></li>
+<li><div class="st-title">O‘lcham</div><p>Sinov uchun yakuniy o‘lchamning yarmini kiriting.</p></li>
+<li><div class="st-title">Kadr</div><p>Range’da qisqa oraliq belgilang.</p></li>
+<li><div class="st-title">Fayl</div><p>Save File’ni yoqib, alohida papkada PNG yoki EXR ketma-ketligini tanlang.</p></li>
+<li><div class="st-title">Nazorat</div><p>Renderdan so‘ng papkada kadr raqamlari to‘g‘ri ekanini tekshiring.</p></li>
 </ol>
 </section>
 
-<section class="sec" data-toc="Unwrap UVW" data-sub="8.2-mavzu">
-<h2>Unwrap UVW: seam, peel, pelt va relax</h2>
-<p>Stul, personaj yoki poyabzalni bitta proyeksiya yoya olmaydi. <b>Unwrap UVW</b> modifikatori qirralarni qo‘lda tanlab chok qo‘yish, so‘ng sirtni yoyish imkonini beradi. <b>Open UV Editor</b> tekis UV oynasini ochadi. Chokni ko‘rinmaydigan joyga — orqaga, pastga, ichki burchakka qo‘ying.</p>
+<section class="sec" data-toc="Sampling va noise" data-sub="13.2-mavzu">
+<h2>Sampling, shovqin (noise) va denoising</h2>
+<p>Arnold’da sample sozlamalari <b>Sampling and Ray Depth</b> bo‘limida. <b>Camera (AA)</b> qiymati kvadratga ko‘tariladi: 3 qiymati pikselga 9 ta kamera nuri degani. Diffuse, Specular kabi qiymatlar ham shu mantiqda bo‘lib, AA ko‘paytmasiga kiradi: AA 3 va Diffuse 2 birinchi diffuse sakrash uchun taxminan 3² × 2² = 36 nur beradi. Shovqin sample sonining kvadrat ildiziga teskari kamayadi: uni ikki baravar kamaytirish uchun taxminan to‘rt baravar ko‘p namuna kerak.</p>
 <div class="mx-sim">
-<h3>Simulyator: UV stoli</h3>
-<p>Chapda — UV maydoni (0–1 kvadrat), o‘ngda — katakli teksturali model. Chokni o‘chirib yoqing, bitta orolni (yuqori yoq yoki qopqoqni) suring va masshtablang. Qizil soha — overlap. Modelni sudrab aylantiring.</p>
-<div class="mx-bar"><span>Shakl</span><div class="seg" id="m08-shape"><button type="button" class="on" data-v="cube">Cube</button><button type="button" data-v="cyl">Cylinder</button></div><label><input type="checkbox" id="m08-seam" checked> Chok (seam) qo‘yilgan</label><label><input type="checkbox" id="m08-split"> Kub: har qirrada chok</label></div>
-<canvas id="m08-cv" tabindex="0" aria-label="UV yoyish simulyatori"></canvas>
-<div class="mx-grid"><label>Tekstura kataklari <b id="m08-ck-v"></b><input type="range" id="m08-ck" min="4" max="20" step="2" value="12"></label><label>Orolni pastga surish <b id="m08-off-v"></b><input type="range" id="m08-off" min="0" max="0.5" step="0.01" value="0"></label><label>Orol masshtabi <b id="m08-sc-v"></b><input type="range" id="m08-sc" min="0.4" max="1.6" step="0.05" value="1"></label></div>
-<div class="mx-out" id="m08-out" aria-live="polite"></div>
+<h3>Simulyator: shovqin va vaqt</h3>
+<p>Bu <b>shartli o‘quv modeli</b>: haqiqiy Arnold vaqti sahnaga bog‘liq. Chap sharda diffuse, o‘ng sharda yaltiroq (specular) shovqin kuchli. Slayderlarni o‘zgartirib, qaysi biri qaysi joyni tozalashini va nisbiy vaqtni kuzating.</p>
+<canvas id="m13-cv" tabindex="0" aria-label="Sampling va shovqin simulyatori"></canvas>
+<div class="mx-grid"><label>Camera (AA) <b id="m13-aa-v"></b><input type="range" id="m13-aa" min="1" max="8" step="1" value="2"></label><label>Diffuse <b id="m13-df-v"></b><input type="range" id="m13-df" min="1" max="6" step="1" value="2"></label><label>Specular <b id="m13-sp-v"></b><input type="range" id="m13-sp" min="1" max="6" step="1" value="2"></label></div>
+<div class="mx-bar"><label><input type="checkbox" id="m13-ad"> Adaptive sampling (shartli)</label><label><input type="checkbox" id="m13-dn"> Denoiser</label></div>
+<div class="mx-out" id="m13-out" aria-live="polite"></div>
 </div>
-<div class="table-wrap"><div class="cap">Atlas 2: tanlash va chok</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Unwrap UVW</b></td><td>UV’ni qo‘lda tahrirlash modifikatori</td><td>Modify &gt; Modifier List</td><td>Murakkab modellar</td></tr>
-<tr><td><b>Open UV Editor</b></td><td>UV oynasini ochadi</td><td>Edit UVs rollout</td><td>Har doim</td></tr>
-<tr><td><b>Vertex / Edge / Polygon rejimlari</b></td><td>Nimani tanlashni belgilaydi</td><td>Modifikator tanlov asboblari</td><td>Aniq tanlash</td></tr>
-<tr><td><b>Point-to-Point Seams</b></td><td>Ikki nuqta orasidagi yo‘lga chok qo‘yadi</td><td>Peel / seam asboblari</td><td>Uzun chok chizish</td></tr>
-<tr><td><b>Edge selection to Seams</b></td><td>Tanlangan qirralarni chokka aylantiradi</td><td>Peel / seam asboblari</td><td>Aniq qirralar bo‘yicha</td></tr>
-<tr><td><b>Planar Map</b></td><td>Tanlangan yoqlarni tekis proyeksiyalaydi</td><td>Projection bo‘limi</td><td>Tekis qism</td></tr>
-<tr><td><b>Cylindrical / Spherical / Box Map</b></td><td>Tanlovga mos proyeksiya</td><td>Projection bo‘limi</td><td>Boshlang‘ich yoyma</td></tr>
-<tr><td><b>Flatten Mapping</b></td><td>Burchak chegarasi bo‘yicha avtomatik bo‘ladi</td><td>UV Editor &gt; Mapping menyusi</td><td>Qattiq sirtli modelga tez yo‘l</td></tr>
-<tr><td><b>Normal Mapping / Unfold Mapping</b></td><td>Normal yo‘nalishi bo‘yicha yoki yoqlarni ochib joylash</td><td>Mapping menyusi</td><td>Maxsus holatlar</td></tr>
+<div class="table-wrap"><div class="cap">Atlas 2: Arnold sampling</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Preview (AA)</b></td><td>Interaktiv ko‘rish uchun past sifat darajasi</td><td>Sampling and Ray Depth</td><td>Tez sinov</td></tr>
+<tr><td><b>Camera (AA)</b></td><td>Umumiy silliqlik: chet, DOF, harakat xiraligi</td><td>Sampling and Ray Depth</td><td>Umumiy shovqin</td></tr>
+<tr><td><b>Diffuse</b></td><td>Bilvosita diffuse yorug‘lik namunalari</td><td>Sampling and Ray Depth</td><td>Burchaklar donador bo‘lsa</td></tr>
+<tr><td><b>Specular</b></td><td>Aks va yaltirash namunalari</td><td>Sampling and Ray Depth</td><td>Xira aksdagi shovqin</td></tr>
+<tr><td><b>Transmission</b></td><td>Shaffof materiallar namunalari</td><td>Sampling and Ray Depth</td><td>Shisha</td></tr>
+<tr><td><b>SSS</b></td><td>Sirt osti sochilishi namunalari</td><td>Sampling and Ray Depth</td><td>Teri, mum</td></tr>
+<tr><td><b>Volume Indirect</b></td><td>Hajmdagi bilvosita yorug‘lik</td><td>Sampling and Ray Depth</td><td>Tutun, tuman</td></tr>
+<tr><td><b>Light Samples</b></td><td>Chiroqning to‘g‘ridan-to‘g‘ri soya sifati</td><td>Arnold Light parametrlari</td><td>Soya donador bo‘lsa</td></tr>
+<tr><td><b>Adaptive Sampling: Enable</b></td><td>Piksel shovqiniga qarab namuna taqsimlaydi</td><td>Arnold Renderer yorlig‘i</td><td>Notekis shovqin</td></tr>
+<tr><td><b>Max. Camera (AA) / Noise Threshold</b></td><td>Yuqori chegara va maqsadli shovqin</td><td>Adaptive Sampling</td><td>Sifat va vaqt muvozanati</td></tr>
+<tr><td><b>Ray Depth</b></td><td>Har nur turining sakrash chegarasi</td><td>Sampling and Ray Depth</td><td>Ichma-ich shisha, interyer</td></tr>
+<tr><td><b>Clamping</b></td><td>Haddan yorqin namunalarni cheklaydi</td><td>Arnold Renderer yorlig‘i</td><td>«Olov chivin» nuqtalari</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Atlas 3: yoyish va tahrirlash</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Quick Peel</b></td><td>Choklar bo‘yicha tez yoyadi</td><td>Peel rollout</td><td>Dastlabki natija</td></tr>
-<tr><td><b>Peel Mode</b></td><td>Yoyishni interaktiv holatda bajaradi, nuqtani mahkamlab siljitsa bo‘ladi</td><td>Peel rollout</td><td>Shaklni boshqarish</td></tr>
-<tr><td><b>Reset Peel</b></td><td>Tanlovni qaytadan yoyadi</td><td>Peel rollout</td><td>Natija buzilsa</td></tr>
-<tr><td><b>Pelt</b></td><td>Sirtni «terini tortgandek» chetga cho‘zib yoyadi</td><td>Peel rollout</td><td>Organik shakl, mato</td></tr>
-<tr><td><b>Relax</b></td><td>Burchak yoki qirra uzunligi xatosini kamaytirib tekislaydi</td><td>UV Editor &gt; Tools &gt; Relax</td><td>Cho‘zilishni kamaytirish</td></tr>
-<tr><td><b>Break</b></td><td>Tanlangan joyni ajratadi</td><td>UV Editor asboblari</td><td>Qo‘shimcha kesish</td></tr>
-<tr><td><b>Weld / Target Weld</b></td><td>Nuqta yoki qirralarni birlashtiradi</td><td>UV Editor asboblari</td><td>Keraksiz chokni yopish</td></tr>
-<tr><td><b>Stitch</b></td><td>Qo‘shni orolni tanlangan qirraga tikadi</td><td>UV Editor asboblari</td><td>Bo‘laklarni ulash</td></tr>
-<tr><td><b>Move / Rotate / Scale / Freeform</b></td><td>Orollarni transformatsiya qiladi</td><td>UV Editor yuqori paneli</td><td>Joylash</td></tr>
-<tr><td><b>Mirror</b></td><td>Orolni aks ettiradi</td><td>UV Editor asboblari</td><td>Teskari chiqqan yozuv</td></tr>
-<tr><td><b>Straighten Selection</b></td><td>Egri qatorni to‘g‘ri to‘rtburchakka yaqinlashtiradi</td><td>UV Editor asboblari</td><td>Kamar, quvur</td></tr>
+<div class="table-wrap"><div class="cap">Shovqin tashxisi</div><table><thead><tr><th>Ko‘rinish</th><th>Ehtimoliy manba</th><th>Birinchi chora</th></tr></thead><tbody>
+<tr><td><b>Soya chetida donalar</b></td><td>Chiroq namunasi kam</td><td>Light Samples</td></tr>
+<tr><td><b>Burchak va soyada dog‘lar</b></td><td>Bilvosita diffuse</td><td>Diffuse</td></tr>
+<tr><td><b>G‘adir metallda uchqun</b></td><td>Specular</td><td>Specular</td></tr>
+<tr><td><b>Shisha ichida shovqin</b></td><td>Transmission</td><td>Transmission</td></tr>
+<tr><td><b>Harakat va DOF donador</b></td><td>Kamera namunasi</td><td>Camera (AA)</td></tr>
+<tr><td><b>Yakka oq nuqtalar</b></td><td>Kuchli kichik manba yoki aks</td><td>Clamping, manbani kattalashtirish</td></tr>
 </tbody></table></div>
-<div class="table-wrap"><div class="cap">Peel, Pelt va Relax farqi</div><table><thead><tr><th>Usul</th><th>G‘oyasi</th><th>Qachon</th></tr></thead><tbody>
-<tr><td><b>Peel</b></td><td>Chok bo‘yicha ochib, shaklni saqlashga intiladi</td><td>Ko‘pchilik modellar</td></tr>
-<tr><td><b>Pelt</b></td><td>Chetlarni tortib yoyadi</td><td>Bir butun organik bo‘lak</td></tr>
-<tr><td><b>Relax</b></td><td>Mavjud yoymani tekislaydi</td><td>Peel yoki proyeksiyadan keyin</td></tr>
-</tbody></table></div>
-<h3>Dasturda takrorla: qutichani yoyish</h3>
+<p><b>Denoising.</b> Arnold’da shovqin tozalovchilar, jumladan OptiX va Intel Open Image Denoise asosidagi imager’lar hamda ketma-ketliklar uchun mo‘ljallangan alohida <b>Arnold Denoiser (noice)</b> mavjud. Ular vaqtni tejaydi, ammo juda kam sample’li rasmda mayda tafsilotni yuvib, animatsiyada miltillash berishi mumkin. Mavjud variantlar versiya va qurilmaga bog‘liq.</p>
+<h3>Dasturda takrorla: shovqinni ovlash</h3>
 <ol class="steps">
-<li><div class="st-title">Modifikator</div><p>Chamfer qilingan Box’ga Unwrap UVW qo‘shib Open UV Editor’ni oching.</p></li>
-<li><div class="st-title">Chok</div><p>Edge rejimida orqa va pastki qirralarni tanlab chokka aylantiring.</p></li>
-<li><div class="st-title">Yoyish</div><p>Yoqlarni tanlab Quick Peel’ni bosing.</p></li>
-<li><div class="st-title">Tekislash</div><p>Tools &gt; Relax bilan natijani yumshating.</p></li>
-<li><div class="st-title">Nazorat</div><p>Checker bilan kataklar kvadrat ekanini tekshiring, kerak bo‘lsa yana chok qo‘shing.</p></li>
+<li><div class="st-title">Sahna</div><p>G‘adir metall, mat shar va kichik Arnold Light qo‘ying.</p></li>
+<li><div class="st-title">Past sifat</div><p>Kichik qiymatlar bilan render qilib vaqtni yozib oling.</p></li>
+<li><div class="st-title">Bittadan</div><p>Har safar faqat bitta sozlamani oshirib, qaysi joy tozalanganini solishtiring.</p></li>
+<li><div class="st-title">Denoiser</div><p>Denoiser’ni yoqib, tafsilot saqlanganini kattalashtirib tekshiring.</p></li>
 </ol>
 </section>
 
-<section class="sec" data-toc="Packing va texel" data-sub="8.3-mavzu">
-<h2>UV joylashtirish (packing), texel zichligi va overlap tekshiruvi</h2>
-<p>Orollar 0–1 kvadratiga imkon qadar zich, lekin orasida <b>padding</b> (bo‘shliq) bilan joylanadi. Bo‘shliq bo‘lmasa, uzoqdan qaralganda qo‘shni orol rangi «sizib» chiqadi.</p>
-<div class="callout def"><span class="ct">Texel zichligi</span><p>Texel zichligi = orolga tushgan piksellar soni / haqiqiy uzunlik. Masalan, 2048 pikselli teksturaning yarmi (1024 px) 2 metrlik devor qirrasiga berilsa, zichlik <b>512 px/m</b>. Yonma-yon turgan obyektlarda zichlik yaqin bo‘lsin, aks holda biri tiniq, boshqasi xira ko‘rinadi.</p></div>
-<div class="table-wrap"><div class="cap">Atlas 4: joylash va tekshirish</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Pack (Arrange Elements)</b></td><td>Orollarni avtomatik joylaydi</td><td>UV Editor joylash asboblari</td><td>Yoyib bo‘lgach</td></tr>
-<tr><td><b>Padding</b></td><td>Orollar orasidagi bo‘shliq</td><td>Joylash sozlamasi</td><td>Rang sizishining oldini olish</td></tr>
-<tr><td><b>Rescale Elements</b></td><td>Orollar nisbatini mutanosib qiladi</td><td>Joylash sozlamasi</td><td>Zichlikni tenglash</td></tr>
-<tr><td><b>Rotate Elements</b></td><td>Joylashda orolni burishga ruxsat</td><td>Joylash sozlamasi</td><td>Maydonni tejash</td></tr>
-<tr><td><b>Select Overlapped Polygons</b></td><td>Ustma-ust yoqlarni tanlaydi</td><td>UV Editor &gt; Select menyusi</td><td>Baking‘dan oldin</td></tr>
-<tr><td><b>Select Inverted Polygons</b></td><td>Teskari (ko‘zgu) yoqlarni tanlaydi</td><td>UV Editor &gt; Select menyusi</td><td>Teskari yozuv va normal xatosi</td></tr>
-<tr><td><b>Checker pattern</b></td><td>Katakli naqshni ko‘rsatadi</td><td>UV Editor map ro‘yxati yoki material</td><td>Cho‘zilish nazorati</td></tr>
-<tr><td><b>Render UVW Template</b></td><td>UV chizmasini rasm qilib saqlaydi</td><td>UV Editor &gt; Tools menyusi</td><td>Rasm muharririda chizish</td></tr>
+<section class="sec" data-toc="AOV" data-sub="13.3-mavzu">
+<h2>AOV’lar va kompozit uchun chiqarish</h2>
+<p><b>AOV</b> (Arbitrary Output Variable) — yakuniy rasm tarkibidagi alohida ma’lumot. Arnold’da ular Render Setup’ning <b>AOVs</b> yorlig‘idagi <b>AOV Manager</b> orqali qo‘shiladi. Yorug‘lik qatlamlarini qo‘shganda yakuniy <i>beauty</i> tiklanishi uchun uning barcha tegishli qismlari chiqarilgan bo‘lishi va qo‘shish chiziqli (linear) rang fazosida bajarilishi kerak.</p>
+<div class="table-wrap"><div class="cap">Atlas 3: ko‘p ishlatiladigan AOV’lar</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>RGBA</b></td><td>Yakuniy rang va alfa</td><td>AOV Manager</td><td>Asosiy tasvir</td></tr>
+<tr><td><b>diffuse_direct / diffuse_indirect</b></td><td>To‘g‘ri va bilvosita diffuse</td><td>AOV Manager</td><td>Rang va to‘ldiruvchi yorug‘lik</td></tr>
+<tr><td><b>specular_direct / specular_indirect</b></td><td>Yaltiroqlik va akslar</td><td>AOV Manager</td><td>Aks kuchini sozlash</td></tr>
+<tr><td><b>transmission</b></td><td>Shaffoflik orqali yorug‘lik</td><td>AOV Manager</td><td>Shisha</td></tr>
+<tr><td><b>sss</b></td><td>Sirt osti sochilishi</td><td>AOV Manager</td><td>Teri</td></tr>
+<tr><td><b>emission</b></td><td>O‘zi nur sochadigan sirt</td><td>AOV Manager</td><td>Neon, ekran</td></tr>
+<tr><td><b>Z</b></td><td>Kameradan chuqurlik</td><td>AOV Manager</td><td>Tuman, DOF</td></tr>
+<tr><td><b>N / P</b></td><td>Sirt normali va fazodagi o‘rni</td><td>AOV Manager</td><td>Kompozitda qayta yoritish va niqob</td></tr>
+<tr><td><b>crypto_object / crypto_material</b></td><td>Obyekt yoki material bo‘yicha niqob</td><td>Cryptomatte sozlamasi</td><td>Rangni tanlab tuzatish</td></tr>
+<tr><td><b>Light Groups</b></td><td>Chiroqlar guruhi hissasi</td><td>Chiroq va AOV sozlamasi</td><td>Renderdan keyin yorug‘lik nisbati</td></tr>
 </tbody></table></div>
-<div class="callout tip"><span class="ct">Overlap har doim xatomi?</span><p>Yo‘q. Bir xil ikki g‘ildirak yoki simmetrik yarmi bir joyni ataylab bo‘lishsa, tekstura tejaladi. Lekin <b>baking</b> va noyob yozuv uchun har yoq o‘z joyiga ega bo‘lishi kerak.</p></div>
-<h3>Dasturda takrorla: joylashni tekshirish</h3>
+<div class="callout note"><span class="ct">Ma’lumot va rang farqi</span><p>Z, N, P kabi qatlamlar rang emas, sonli ma’lumot. Ularga rang tuzatish qo‘llamang va yetarli bit chuqurligidagi EXR’da saqlang.</p></div>
+<h3>Dasturda takrorla: qatlamlarni chiqarish</h3>
 <ol class="steps">
-<li><div class="st-title">Joylash</div><p>UV Editor’da hamma orolni tanlab Pack qiling, kichik padding bering.</p></li>
-<li><div class="st-title">Zichlik</div><p>Bir xil kataklar ko‘rinmayotgan orolni masshtablab tenglashtiring.</p></li>
-<li><div class="st-title">Overlap</div><p>Select &gt; Select Overlapped Polygons’ni ishga tushiring; tanlangan yoq qolmasin.</p></li>
-<li><div class="st-title">Chegara</div><p>Hech bir orol 0–1 kvadratidan chiqmaganini tekshiring.</p></li>
-<li><div class="st-title">Shablon</div><p>Render UVW Template bilan 2048 × 2048 chizma saqlang.</p></li>
+<li><div class="st-title">Manager</div><p>AOVs yorlig‘ida AOV Manager’ni oching.</p></li>
+<li><div class="st-title">Tanlash</div><p>diffuse, specular juftlari, emission va Z’ni qo‘shing.</p></li>
+<li><div class="st-title">Saqlash</div><p>EXR chiqishini belgilang.</p></li>
+<li><div class="st-title">Tekshirish</div><p>Fayllarni ochib, har qatlam bo‘sh emasligini ko‘ring.</p></li>
 </ol>
 </section>
 
-<section class="sec" data-toc="Baking va viewport" data-sub="8.4-mavzu">
-<h2>Tekstura pishirish (baking) va viewportda ko‘rish</h2>
-<p><b>Baking</b> — render yoki geometriya ma’lumotini obyektning UV’siga rasm qilib yozish. O‘yinlarda juda ko‘p ishlatiladi: millionlab poligonli modelning relyefi yengil modelning <b>normal map</b>iga o‘tkaziladi. Asosiy oyna: <b>Rendering &gt; Bake to Texture</b>.</p>
-<figure class="fig"><svg viewBox="0 0 640 150" role="img" aria-label="Baking zanjiri: zich model, yengil model, normal map"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="40" width="160" height="70"/><rect x="240" y="40" width="160" height="70"/><rect x="460" y="40" width="160" height="70" stroke="#5a8cff"/><path d="M185 75 H235 M405 75 H455"/><path d="M225 68 L235 75 L225 82 M445 68 L455 75 L445 82"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="100" y="72">Zich model</text><text x="100" y="94">(relyef)</text><text x="320" y="72">Yengil model</text><text x="320" y="94">+ toza UV</text><text x="540" y="72">Normal map</text><text x="540" y="94">(tekstura)</text></g></svg></figure>
-<div class="table-wrap"><div class="cap">Atlas 5: baking va ko‘rish</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
-<tr><td><b>Bake to Texture</b></td><td>Tanlangan obyektlar uchun map’larni pishiradi</td><td>Rendering menyusi</td><td>Normal, AO, rang olish</td></tr>
-<tr><td><b>Bake ro‘yxati (obyektlar)</b></td><td>Qaysi obyekt pishirilishini belgilaydi</td><td>Bake to Texture oynasi</td><td>Bir nechta obyekt</td></tr>
-<tr><td><b>Map turlari</b></td><td>Beauty, normal, soyalanish kabi chiqishlar (renderer’ga bog‘liq)</td><td>Oynada map qo‘shish</td><td>Kerakli natijani tanlash</td></tr>
-<tr><td><b>Output o‘lchami va yo‘li</b></td><td>Tekstura piksellari va papka</td><td>Bake sozlamalari</td><td>Fayllarni tartiblash</td></tr>
-<tr><td><b>UV kanali va padding</b></td><td>Qaysi UV’ga yozish va chet bo‘shlig‘i</td><td>Bake sozlamalari</td><td>Chokdagi chiziqni yo‘qotish</td></tr>
-<tr><td><b>Projection (modifier) va Cage</b></td><td>Zich modeldan yengil modelga nur qaysi hajmdan olinishini belgilaydi</td><td>Modify &gt; Modifier List va bake sozlamalari</td><td>High-to-low baking</td></tr>
-<tr><td><b>Shell Material</b></td><td>Asl va pishirilgan materialni birga tutadi</td><td>Material/Map Browser</td><td>Eski baking oqimi</td></tr>
-<tr><td><b>Show Shaded Material in Viewport</b></td><td>Teksturani modelda ko‘rsatadi</td><td>Material Editor</td><td>Natijani tekshirish</td></tr>
-<tr><td><b>Viewport label menyulari</b></td><td>Ko‘rinish sifati va shading rejimini tanlash</td><td>Viewport burchagidagi yozuvlar</td><td>Tekstura va yorug‘likni ko‘rish</td></tr>
-<tr><td><b><kbd>F3</kbd> / <kbd>F4</kbd></b></td><td>Wireframe va Edged Faces</td><td>Klaviatura</td><td>Chok va to‘rni ko‘rish</td></tr>
+<section class="sec" data-toc="Batch va tezlik" data-sub="13.4-mavzu">
+<h2>Batch render va render vaqtini qisqartirish</h2>
+<p><b>Rendering > Batch Render</b> bir nechta kamera yoki holatni navbatga qo‘yadi: har vazifaga kamera, chiqish yo‘li, kadr oralig‘i, Scene State yoki Render Preset berish mumkin. Interfeyssiz ishga tushirish uchun o‘rnatma tarkibidagi <b>3dsmaxcmd.exe</b> buyruq qatori vositasi bor; parametrlarini Help’dan oling.</p>
+<div class="table-wrap"><div class="cap">Atlas 4: Batch Render</div><table><thead><tr><th>Asbob</th><th>Nima qiladi</th><th>Qayerda turadi</th><th>Qachon ishlatiladi</th></tr></thead><tbody>
+<tr><td><b>Add</b></td><td>Yangi vazifa qo‘shadi</td><td>Batch Render oynasi</td><td>Har kamera uchun</td></tr>
+<tr><td><b>Camera</b></td><td>Vazifaning kamerasi</td><td>Vazifa parametrlari</td><td>Ko‘p rakurs</td></tr>
+<tr><td><b>Output Path</b></td><td>Vazifaning chiqish fayli</td><td>Vazifa parametrlari</td><td>Ustiga yozilmaslik</td></tr>
+<tr><td><b>Override Preset: Frame Start / End</b></td><td>Kadr oralig‘ini almashtiradi</td><td>Vazifa parametrlari</td><td>Bo‘lib hisoblash</td></tr>
+<tr><td><b>Scene State</b></td><td>Yorug‘lik, ko‘rinish kabi holatni tanlaydi</td><td>Batch Render</td><td>Variantlar</td></tr>
+<tr><td><b>Render Preset</b></td><td>Saqlangan sozlamalar to‘plami</td><td>Batch Render, Render Setup</td><td>Bir xil sifat</td></tr>
+<tr><td><b>Export to .bat</b></td><td>Navbatni buyruq fayliga yozadi</td><td>Batch Render</td><td>Tashqaridan ishga tushirish</td></tr>
+<tr><td><b>Net Render</b></td><td>Vazifani tarmoq renderiga yuboradi</td><td>Batch Render</td><td>Bir nechta kompyuter</td></tr>
 </tbody></table></div>
-<div class="callout warn"><span class="ct">Pishirishdan oldin</span><p>UV’da overlap bo‘lmasin, orollar 0–1 ichida tursin, padding yetarli bo‘lsin, chiqish papkasi tanlangan bo‘lsin. Avval kichik o‘lchamda sinab ko‘ring, natija to‘g‘ri bo‘lsa katta o‘lchamda qayta pishiring.</p></div>
-<h3>Dasturda takrorla: birinchi bake</h3>
+<div class="table-wrap"><div class="cap">Vaqtni qisqartirish tartibi</div><table><thead><tr><th>Chora</th><th>Nega ishlaydi</th><th>Ehtiyot</th></tr></thead><tbody>
+<tr><td><b>Region va yarim o‘lchamda sinash</b></td><td>Piksel kamayadi</td><td>Yakunda to‘liq tekshiring</td></tr>
+<tr><td><b>Faqat shovqinli turni oshirish</b></td><td>Keraksiz nur yuborilmaydi</td><td>Bittadan o‘zgartiring</td></tr>
+<tr><td><b>Adaptive sampling</b></td><td>Toza piksellar erta to‘xtaydi</td><td>Threshold’ni tekshiring</td></tr>
+<tr><td><b>Ray Depth’ni me’yorlash</b></td><td>Nur yo‘li qisqaradi</td><td>Shisha qorayib qolmasin</td></tr>
+<tr><td><b>Instance ishlatish</b></td><td>Xotira tejaladi</td><td>Alohida o‘zgartirish kerak bo‘lsa Copy</td></tr>
+<tr><td><b>Ko‘rinmas tafsilotni soddalashtirish</b></td><td>Geometriya va tekstura yengil</td><td>Yaqin plan sifatini saqlang</td></tr>
+<tr><td><b>Interyerda portal</b></td><td>Tashqi yorug‘lik samarali namunalanadi</td><td>Faqat teshiklarga qo‘ying</td></tr>
+<tr><td><b>CPU yoki GPU tanlash</b></td><td>Sahnaga mos qurilma tezroq</td><td>Imkoniyat va natijani solishtiring</td></tr>
+</tbody></table></div>
+<h3>Dasturda takrorla: uch kamerali navbat</h3>
 <ol class="steps">
-<li><div class="st-title">Tayyorlash</div><p>Yoyilgan va overlap’siz modelni tanlang, unga material va yorug‘lik bering.</p></li>
-<li><div class="st-title">Oyna</div><p>Rendering &gt; Bake to Texture’ni oching va obyektni ro‘yxatga qo‘shing.</p></li>
-<li><div class="st-title">Map</div><p>Bitta map turini qo‘shib, 512 × 512 o‘lcham va chiqish papkasini bering.</p></li>
-<li><div class="st-title">Pishirish</div><p>Jarayonni boshlang, chiqqan rasmni oching.</p></li>
-<li><div class="st-title">Tekshirish</div><p>Rasmni yangi materialning mos slotiga ulab, viewportda natijani solishtiring.</p></li>
+<li><div class="st-title">Kameralar</div><p>Uch kamera qo‘yib, har biriga tushunarli nom bering.</p></li>
+<li><div class="st-title">Navbat</div><p>Batch Render’da uch vazifa qo‘shing.</p></li>
+<li><div class="st-title">Yo‘llar</div><p>Har biriga alohida Output Path belgilang.</p></li>
+<li><div class="st-title">Sinov</div><p>Kichik o‘lchamda ishga tushirib, fayllarni tekshiring, keyin yakuniy sifatga o‘ting.</p></li>
 </ol>
 </section>
 
 <section class="sec" data-toc="Ko‘p uchraydigan xatolar" data-sub="Ogohlantirish">
 <h2>Ko‘p uchraydigan xatolar</h2>
 <div class="table-wrap"><div class="cap">Xato, sababi va davosi</div><table><thead><tr><th>Xato</th><th>Nega yuz beradi</th><th>Davosi</th></tr></thead><tbody>
-<tr><td><b>Kataklar cho‘zilgan</b></td><td>Mos bo‘lmagan proyeksiya yoki chok kam</td><td>Chok qo‘shing, Peel va Relax</td></tr>
-<tr><td><b>Rasm orqada ko‘zgu bo‘lib chiqdi</b></td><td>Planar proyeksiya ikki tomonga tushgan</td><td>Yoqlarni alohida yoying</td></tr>
-<tr><td><b>Chokda rangli chiziq</b></td><td>Padding kam</td><td>Bo‘shliqni oshirib qayta pishiring</td></tr>
-<tr><td><b>Bir obyekt tiniq, qo‘shnisi xira</b></td><td>Texel zichligi har xil</td><td>Orol masshtabini tenglang</td></tr>
-<tr><td><b>Bake’da qora dog‘lar</b></td><td>Overlap yoki cage noto‘g‘ri</td><td>UV va cage’ni tekshiring</td></tr>
-<tr><td><b>UV keyin buzildi</b></td><td>Unwrap ostidagi to‘r o‘zgartirilgan</td><td>Geometriyani yakunlab, keyin yoying</td></tr>
-<tr><td><b>Tekstura takrorlanib ketdi</b></td><td>Tiling yoki Real-World Scale</td><td>Coordinates’ni tekshiring</td></tr>
+<tr><td><b>Natija saqlanmadi</b></td><td>Save File yoqilmagan</td><td>Yo‘l va formatni oldindan belgilang</td></tr>
+<tr><td><b>Vaqt keskin oshdi, shovqin qoldi</b></td><td>Noto‘g‘ri sample turi ko‘tarilgan</td><td>AOV bilan manbani toping</td></tr>
+<tr><td><b>Hamma qiymat juda katta</b></td><td>AA barcha namunalarni ko‘paytiradi</td><td>AA’ni ehtiyot bilan oshiring</td></tr>
+<tr><td><b>Animatsiya miltillaydi</b></td><td>Kam sample ustidan denoiser</td><td>Sample oshiring, ketma-ketlikka mos tozalash</td></tr>
+<tr><td><b>Qatlamlar yig‘indisi beauty’ga teng emas</b></td><td>Qism yetishmaydi yoki chiziqli bo‘lmagan qo‘shish</td><td>Barcha qismlar, linear fazo</td></tr>
+<tr><td><b>Kadrlar ustiga yozildi</b></td><td>Vazifalar bir xil nomda</td><td>Alohida Output Path</td></tr>
 </tbody></table></div>
 </section>
 
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
 <h2>Yakuniy test</h2>
-<div class="w-quiz" data-title="8-modul bo‘yicha test"><script type="application/json">
+<div class="w-quiz" data-title="13-modul bo‘yicha test"><script type="application/json">
 [
 {
-"q": "Banka yorlig‘i uchun eng mos boshlang‘ich proyeksiya?",
+"q": "Render Setup qaysi tugma bilan ochiladi?",
 "o": [
-"Cylindrical",
-"Planar",
-"Face",
-"XYZ to UVW"
+"F10",
+"F9",
+"F4",
+"F3"
 ],
 "a": 0,
-"e": "Shakl silindrik."
+"e": "F10 sozlama oynasini ochadi."
 },
 {
-"q": "Seam nima?",
+"q": "Camera (AA) = 4 bo‘lsa pikselga nechta kamera nuri?",
 "o": [
-"UV’da sirt kesiladigan qirra",
-"Yorug‘lik turi",
-"Kamera chizig‘i",
-"Material nomi"
+"16",
+"4",
+"8",
+"64"
 ],
 "a": 0,
-"e": "Chok bo‘ylab sirt ochiladi."
+"e": "Qiymat kvadratga ko‘tariladi."
 },
 {
-"q": "UV oynasini ochadigan tugma?",
+"q": "Shovqinni taxminan ikki baravar kamaytirish uchun namuna?",
 "o": [
-"Open UV Editor",
-"Render Setup",
-"Select by Name",
-"Bake List"
+"To‘rt baravar",
+"Ikki baravar",
+"Yarmi",
+"O‘zgarmaydi"
 ],
 "a": 0,
-"e": "U Unwrap UVW parametrlarida."
+"e": "Shovqin kvadrat ildizga teskari."
 },
 {
-"q": "Relax nima qiladi?",
+"q": "G‘adir metallda uchqunsimon shovqin uchun avval?",
 "o": [
-"Yoymadagi buzilishni kamaytirib tekislaydi",
-"Modelni o‘chiradi",
-"Chiroq qo‘shadi",
-"Poligon sonini oshiradi"
+"Specular",
+"SSS",
+"Volume Indirect",
+"Width"
 ],
 "a": 0,
-"e": "U UV nuqtalarini tekislaydi."
+"e": "Aks namunalari oshiriladi."
 },
 {
-"q": "2048 px li teksturaning 1024 px qismi 2 m ga berilsa, zichlik?",
+"q": "AOV’lar qayerda boshqariladi?",
 "o": [
-"512 px/m",
-"1024 px/m",
-"2048 px/m",
-"256 px/m"
+"AOV Manager",
+"Material Editor",
+"Scene Explorer",
+"Track View"
 ],
 "a": 0,
-"e": "1024 / 2 = 512."
+"e": "Render Setup’ning AOVs yorlig‘i."
 },
 {
-"q": "Padding nima uchun kerak?",
+"q": "Chuqurlik ma’lumoti qatlami?",
 "o": [
-"Orollar ranglari bir-biriga sizmasligi uchun",
-"Modelni yengillashtirish uchun",
-"Kamerani tezlatish uchun",
-"Fayl nomini saqlash uchun"
+"Z",
+"emission",
+"RGBA",
+"sss"
 ],
 "a": 0,
-"e": "Ayniqsa uzoqdan ko‘rinishda muhim."
+"e": "Z kameradan masofani saqlaydi."
 },
 {
-"q": "Noyob bake uchun UV’da nima bo‘lmasligi kerak?",
+"q": "Uzun animatsiya uchun xavfsiz chiqish?",
 "o": [
-"Overlap",
-"Chok",
-"Orol",
-"Padding"
+"Kadrlar ketma-ketligi",
+"Bitta JPEG",
+"Faqat ekran surati",
+"Saqlamaslik"
 ],
 "a": 0,
-"e": "Ustma-ust yoqlar bir pikselga yoziladi."
+"e": "Uzilishda tayyor kadrlar qoladi."
 },
 {
-"q": "Bake to Texture qayerda?",
+"q": "Bir nechta kamerani navbat bilan hisoblaydi?",
 "o": [
-"Rendering menyusida",
-"Group menyusida",
-"Edit menyusida",
-"Create panelida"
+"Batch Render",
+"Align",
+"ShapeMerge",
+"Quick Peel"
 ],
 "a": 0,
-"e": "Rendering &gt; Bake to Texture."
+"e": "Rendering menyusida."
 }
 ]
 </script></div>
@@ -940,13 +933,24 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Mustaqil ish" data-sub="Topshiriq">
 <h2>Mustaqil ish</h2>
-<p>O‘zingiz modellagan quti, krujka yoki mebelni to‘liq yoying: chok rejasini tuzing, orollarni joylang, UV shablonini saqlab ustiga o‘z naqshingizni chizing va modelga qaytaring.</p>
-<ul class="checklist"><li data-pts="2">Choklar ko‘rinmaydigan joyda va asoslangan</li><li data-pts="3">Checker’da kataklar sezilarli cho‘zilmagan</li><li data-pts="2">Overlap yo‘q (ataylab qilingan bo‘lsa, izohlangan), padding bor</li><li data-pts="2">Orollar zichligi yaqin va 0–1 ichida</li><li data-pts="1">UV shabloni va tayyor tekstura loyiha papkasida</li></ul>
+<p>Dastur topshirig‘i: <b>«Mahsulot rendri: studiya yoritishi, kamera va Arnold»</b> (3 soat). Bu modulda ishning Arnold qismiga e’tibor bering: sampling, AOV va chiqish fayllari.</p>
+<ul class="checklist"><li data-pts="2">Chiqish o‘lchami va EXR yoki PNG yo‘li to‘g‘ri sozlangan</li><li data-pts="3">Kamida uch sinov: sample qiymati, vaqt va shovqin yozilgan</li><li data-pts="3">Diffuse, specular va Z qatlamlari chiqarilgan</li><li data-pts="2">Yakuniy kadr toza, tafsilotlar saqlangan</li></ul>
+</section>
+
+<section class="sec" data-toc="Boss level" data-sub="Sinov">
+<h2>Boss level</h2>
+<div class="boss">
+<h3>Boss level: yarim vaqtda o‘sha sifat</h3>
+<p>G‘adir metall va shisha qatnashgan sahnani avval «hammasini oshirib» render qiling va vaqtni yozing. So‘ng sifatni ko‘zda sezilarli tushirmasdan vaqtni kamida ikki baravar qisqartiring. O‘lcham o‘zgarmaydi. <span class="xp">+80 XP</span></p>
+<div class="timer" data-min="40" data-label="Optimallashtirish vaqti"></div>
+<p><b>Qabul mezonlari:</b></p>
+<ul class="checklist"><li data-pts="2">Boshlang‘ich va yakuniy vaqt bir xil kompyuter va o‘lchamda o‘lchangan</li><li data-pts="3">Yakuniy vaqt boshlang‘ichning yarmidan oshmaydi</li><li data-pts="3">Ikki rasm 100 foiz masshtabda solishtirilganda aniq sifat yo‘qolishi yo‘q</li><li data-pts="2">Har o‘zgarish va uning ta’siri jadvalda yozilgan</li></ul>
+</div>
 </section>
 
 <section class="sec" data-toc="Xulosa" data-sub="Yakun">
 <h2>Xulosa</h2>
-<div class="takeaways"><div><b>UV</b>Rasmning sirtga qanday tushishini belgilaydigan koordinatalar.</div><div><b>UVW Map</b>Oddiy shakl uchun proyeksiya: Planar, Cylindrical, Box va boshqalar.</div><div><b>Unwrap</b>Chok qo‘yib, Peel, Pelt va Relax bilan yoyiladi.</div><div><b>Chok</b>Ko‘rinmaydigan joyda, lekin buzilishni kamaytiradigan miqdorda.</div><div><b>Packing</b>Ixcham joylash va yetarli padding.</div><div><b>Texel</b>Yonma-yon obyektlarda zichlik yaqin bo‘lsin.</div><div><b>Overlap</b>Baking‘dan oldin tekshiriladi.</div><div><b>Baking</b>Ma’lumotni UV bo‘yicha teksturaga yozadi.</div></div>
+<div class="takeaways"><div><b>Chiqish</b>O‘lcham, kadr va faylni renderdan oldin belgilang.</div><div><b>Camera (AA)</b>Kvadratga ko‘tariladi va hammasiga ta’sir qiladi.</div><div><b>Shovqin</b>Manbasini topib, faqat mos turni oshiring.</div><div><b>Qonun</b>Ikki baravar toza rasm taxminan to‘rt baravar namuna so‘raydi.</div><div><b>Denoiser</b>Yordamchi vosita, sample o‘rnini to‘liq bosmaydi.</div><div><b>AOV</b>Renderdan keyin nazorat qilish imkonini beradi.</div><div><b>Batch</b>Ko‘p vazifani navbat bilan hisoblaydi.</div><div><b>Tezlik</b>Avval kichik sinov, keyin yakuniy render.</div></div>
 </section>
 
 <style>
@@ -1051,68 +1055,35 @@ function $id(x){return document.getElementById(x);}
 function bind(id,fn){var e=$id(id);e.addEventListener('input',fn);e.addEventListener('change',fn);}
 function num(id){return parseFloat($id(id).value);}
 function seg(id,fn){var box=$id(id);Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(box.querySelectorAll('button'),function(x){x.classList.remove('on');});b.classList.add('on');fn(b.getAttribute('data-v'));});});}
-var cv=$id('m08-cv'),shape='cube',cam=M3D.camera({yaw:30,pitch:30,size:5.4,target:[0,0,1.1]});
-var G=100,PAL=[[235,140,70],[90,170,230],[120,200,120],[200,130,215],[230,200,80],[90,200,195]];
-/* har bo‘lak: P(a,b) — 3D nuqta, U(a,b) — UV nuqta, n — to‘r */
-function parts(seam,split){var L=[],s=0.25;
-  if(shape==='cube'){
-    var F=[function(a,b){return [-1+2*a,-1,2*b];},function(a,b){return [1,-1+2*a,2*b];},function(a,b){return [1-2*a,1,2*b];},
-      function(a,b){return [-1,1-2*a,2*b];},function(a,b){return [-1+2*a,-1+2*b,2];},function(a,b){return [-1+2*a,1-2*b,0];}];
-    var cross=[[0.25,0.375],[0.5,0.375],[0.75,0.375],[0,0.375],[0.25,0.625],[0.25,0.125]],six=[[0.03,0.53],[0.355,0.53],[0.68,0.53],[0.03,0.18],[0.355,0.18],[0.68,0.18]];
-    F.forEach(function(P,i){var o=split?six[i]:cross[i],w=split?0.29:s;
-      L.push({P:P,U:seam?function(a,b){return [o[0]+a*w,o[1]+b*w];}:function(a,b){var p=P(a,b);return [(p[0]+1)/4+0.25,p[2]/4+0.25];},nu:12,nv:12,move:i===4});});
-  }else{var R=1.1,H=2.4,k=0.9/(2*Math.PI*R),r=R*k;
-    function ang(a){return (a-0.5)*2*Math.PI-Math.PI/2;}
-    function planar(P){return function(a,b){var p=P(a,b);return [(p[0]/R+1)/4+0.25,p[2]/H*0.5+0.25];};}
-    var side=function(a,b){return [R*Math.cos(ang(a)),R*Math.sin(ang(a)),H*b];};
-    L.push({P:side,U:seam?function(a,b){return [0.05+a*0.9,0.08+b*H*k];}:planar(side),nu:48,nv:12});
-    [[H,[0.28,0.7],1],[0,[0.72,0.7],-1]].forEach(function(c){var P=function(a,b){var t=a*2*Math.PI*c[2];return [R*b*Math.cos(t),R*b*Math.sin(t),c[0]];};
-      L.push({P:P,U:seam?function(a,b){var t=a*2*Math.PI;return [c[1][0]+r*b*Math.cos(t),c[1][1]+r*b*Math.sin(t)];}:planar(P),nu:48,nv:4,move:c[2]===1});});}
-  return L;}
-function inPoly(x,y,q){var c=false,i,j;for(i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>y)!==(q[j][1]>y)&&x<(q[j][0]-q[i][0])*(y-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;return c;}
-function draw(){var seam=$id('m08-seam').checked,split=$id('m08-split').checked,N=num('m08-ck'),off=num('m08-off'),sc=num('m08-sc');
-  $id('m08-ck-v').textContent=N+' × '+N;$id('m08-off-v').textContent=off.toFixed(2);$id('m08-sc-v').textContent=sc.toFixed(2)+'×';
-  var meshes=[],quads=[],seams=[],cnt=new Array(G*G).fill(0),outside=false;
-  parts(seam,split).forEach(function(pt,pi){var U=pt.U;
-    if(seam&&pt.move){var c=pt.U(shape==='cube'?0.5:0,shape==='cube'?0.5:0),base=pt.U;U=function(a,b){var q=base(a,b);return [c[0]+(q[0]-c[0])*sc,c[1]+(q[1]-c[1])*sc-off];};}
-    var i,j;for(j=0;j<pt.nv;j++)for(i=0;i<pt.nu;i++){
-      var ab=[[i/pt.nu,j/pt.nv],[(i+1)/pt.nu,j/pt.nv],[(i+1)/pt.nu,(j+1)/pt.nv],[i/pt.nu,(j+1)/pt.nv]];
-      var P=ab.map(function(t){return pt.P(t[0],t[1]);}),Q=ab.map(function(t){return U(t[0],t[1]);});
-      var mu=(Q[0][0]+Q[1][0]+Q[2][0]+Q[3][0])/4,mv=(Q[0][1]+Q[1][1]+Q[2][1]+Q[3][1])/4,iu=Math.floor(mu*N),iv=Math.floor(mv*N);
-      var base3=PAL[pi%PAL.length],dark=((iu+iv)%2+2)%2,col=dark?[base3[0]*0.38,base3[1]*0.38,base3[2]*0.38]:base3;
-      meshes.push({v:P,f:[[0,1,2,3]],color:col});quads.push({q:Q,col:col});
-      var x0=1,x1=0,y0=1,y1=0;Q.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
-      if(x0<-0.001||y0<-0.001||x1>1.001||y1>1.001)outside=true;
-      var gx,gy;for(gy=Math.max(0,Math.floor(y0*G));gy<=Math.min(G-1,Math.floor(y1*G));gy++)for(gx=Math.max(0,Math.floor(x0*G));gx<=Math.min(G-1,Math.floor(x1*G));gx++)
-        if(inPoly((gx+0.5137)/G,(gy+0.5071)/G,Q))cnt[gy*G+gx]++;}
-    if(seam){var edges=[];for(i=0;i<=pt.nu;i++)edges.push([i/pt.nu,0]);for(j=0;j<=pt.nv;j++)edges.push([1,j/pt.nv]);for(i=pt.nu;i>=0;i--)edges.push([i/pt.nu,1]);for(j=pt.nv;j>=0;j--)edges.push([0,j/pt.nv]);
-      seams.push(edges.map(function(t){return {p:pt.P(t[0],t[1]),u:U(t[0],t[1])};}));}});
-  var narrow=cv.clientWidth<520,s=M3D.fit(cv,narrow?1.7:0.5),g=s.g,half=narrow?{w:s.w,h:s.h/2}:{w:s.w/2,h:s.h};
-  g.fillStyle='#202428';g.fillRect(0,0,s.w,s.h);
-  var side=Math.min(half.w,half.h)-34,ox=(half.w-side)/2,oy=(half.h-side)/2;
-  function uv(q){return [ox+q[0]*side,oy+(1-q[1])*side];}
-  g.fillStyle='#2c3136';g.fillRect(ox,oy,side,side);
-  quads.forEach(function(o){var p=o.q.map(uv);M3D.path(g,p);g.fillStyle='rgb('+o.col.map(function(c){return Math.round(c*0.95);}).join(',')+')';g.fill();});
-  var over=0,used=0,k;g.fillStyle='rgba(255,30,40,.72)';
-  for(k=0;k<G*G;k++){if(cnt[k])used++;if(cnt[k]>1){over++;var p=uv([(k%G)/G,(Math.floor(k/G)+1)/G]);g.fillRect(p[0],p[1],side/G+0.4,side/G+0.4);}}
-  g.strokeStyle='#e8edf0';g.lineWidth=1;g.strokeRect(ox,oy,side,side);
-  seams.forEach(function(e){for(var i=1;i<e.length;i++)M3D.line(g,uv(e[i-1].u),uv(e[i].u),'#ffffff',1.2);});
-  g.fillStyle='#e8edf0';g.font='bold 12px sans-serif';g.fillText('UV (0–1)',ox,oy-6);
-  var rect=narrow?{x:0,y:half.h,w:half.w,h:half.h}:{x:half.w,y:0,w:half.w,h:half.h};
-  var Pj=M3D.draw(g,cam,rect,meshes,{grid:false,bg:'#262b30'});
-  if(seam&&shape==='cyl'){g.save();g.beginPath();g.rect(rect.x,rect.y,rect.w,rect.h);g.clip();var back=M3D.basis(cam).f;
-    if(back[1]<0){M3D.line(g,Pj([0,1.1,0]),Pj([0,1.1,2.4]),'#ffffff',2.5);}g.restore();}
-  g.fillStyle='#e8edf0';g.font='bold 12px sans-serif';g.fillText('3D model',rect.x+10,rect.y+18);
-  var msg=[];
-  msg.push('UV maydonidan foydalanish: <b>'+Math.round(used/(G*G)*100)+'%</b>. Overlap: <b>'+(over?(over/(G*G)*100).toFixed(1)+'% (bor)':'yo‘q')+'</b>.');
-  if(!seam)msg.push('Choksiz bitta tekis proyeksiya: old va orqa tomon bir joyga tushdi (overlap), yon tomonlarda kataklar cho‘zildi.');
-  else{msg.push(shape==='cyl'?'Yon sirt bitta tik chok bo‘yicha to‘rtburchakka yoyildi, qopqoqlar alohida dumaloq orol (chok modelning orqasida).':split?'Har qirrada chok: 6 ta alohida orol. Buzilish yo‘q, lekin chok ko‘p.':'Xoch shaklidagi yoyma: ayrim qirralar ulangan qoldi, qolganlari chok.');
-    msg.push('Suriladigan orol (yuqori '+(shape==='cube'?'yoq':'qopqoq')+') zichligi qolganlarga nisbatan: <b>'+sc.toFixed(2)+'×</b>'+(Math.abs(sc-1)>0.01?' — kataklar o‘lchami farq qilyapti.':' — teng.'));}
-  if(outside)msg.push('<b>Diqqat:</b> UV’ning bir qismi 0–1 kvadratidan tashqarida.');
-  $id('m08-out').innerHTML=msg.join('<br>');}
-seg('m08-shape',function(v){shape=v;draw();});
-['seam','split','ck','off','sc'].forEach(function(k){bind('m08-'+k,draw);});
-M3D.orbit(cv,cam,draw);M3D.onResize(draw);draw();
+var cv=$id('m13-cv'),lay=document.createElement('canvas'),W=192,H=108;
+function rnd(i,k){var x=Math.sin(i*12.9898+k*78.233)*43758.5453;return x-Math.floor(x);}
+/* toza rasm: [rang, diffuse ulushi, specular ulushi] */
+function scene(x,y){var sy=y/H,c=sy<0.55?[34,40,52]:[120+60*(sy-0.55),108+50*(sy-0.55),96+40*(sy-0.55)],df=sy<0.55?0.15:0.55,sp=0.05;
+  [[55,60,30,[214,86,66],0],[140,60,30,[110,130,160],1]].forEach(function(b){var dx=x-b[0],dy=y-b[1],r=b[2],q=(dx*dx+dy*dy)/(r*r),ex=(x-b[0]-8)/(r*1.1),ey=(y-b[1]-r*0.95)/(r*0.28);
+    if(q>=1){if(ex*ex+ey*ey<1&&sy>=0.55){c=[c[0]*0.45,c[1]*0.45,c[2]*0.45];df=1;}return;}
+    var nx=dx/r,ny=dy/r,nz=Math.sqrt(1-q),l=Math.max(0,-0.5*nx-0.6*ny+0.62*nz),s=Math.pow(l,b[4]?12:40)*(b[4]?190:90);
+    c=[b[3][0]*(0.2+0.8*l)+s,b[3][1]*(0.2+0.8*l)+s,b[3][2]*(0.2+0.8*l)+s];df=b[4]?0.15:0.35+0.65*(1-l);sp=b[4]?0.4+0.6*l:0.08;});
+  return [c,df,sp];}
+var base=[];(function(){for(var y=0;y<H;y++)for(var x=0;x<W;x++)base.push(scene(x,y));})();
+function cost(aa,d,s){return aa*aa*(1+d*d+s*s);}
+function draw(){var aa=num('m13-aa'),d=num('m13-df'),s=num('m13-sp'),ad=$id('m13-ad').checked,dn=$id('m13-dn').checked,N=W*H,px=new Float64Array(N*3),err=0,use=0,i,k;
+  for(i=0;i<N;i++){var b=base[i],nd=b[1]*0.9/(aa*d),ns=b[2]*0.9/(aa*s),na=0.12/aa,sig=Math.sqrt(nd*nd+ns*ns+na*na),f=1;
+    /* adaptive: toza piksel kam, shovqinlisi ko‘proq namuna oladi */
+    if(ad){f=Math.max(0.3,Math.min(1.8,sig/0.14));sig/=Math.sqrt(f);}use+=f;err+=sig;
+    var a=Math.max(1e-6,rnd(i,1)),g=Math.sqrt(-2*Math.log(a))*Math.cos(6.2832*rnd(i,2))*sig*150;for(k=0;k<3;k++)px[i*3+k]=b[0][k]+g*(0.85+0.3*rnd(i,3+k));}
+  var out=px,res=err/N;
+  if(dn){out=new Float64Array(N*3);for(i=0;i<N;i++){var x=i%W,y=(i-x)/W,sum=[0,0,0],wt=0,dx,dy;for(dy=-1;dy<=1;dy++)for(dx=-1;dx<=1;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;var j=yy*W+xx,df2=0;for(k=0;k<3;k++){var t=base[j][0][k]-base[i][0][k];df2+=t*t;}var w=df2<900?1:0.05;for(k=0;k<3;k++)sum[k]+=px[j*3+k]*w;wt+=w;}for(k=0;k<3;k++)out[i*3+k]=sum[k]/wt;}res*=0.45;}
+  lay.width=W;lay.height=H;var l=lay.getContext('2d'),im=l.createImageData(W,H);for(i=0;i<N;i++){for(k=0;k<3;k++)im.data[i*4+k]=Math.max(0,Math.min(255,out[i*3+k]));im.data[i*4+3]=255;}l.putImageData(im,0,0);
+  var c=M3D.fit(cv,cv.clientWidth<520?0.95:0.7),G=c.g,cw=c.w,ih=cw*H/W,ph=c.h-ih;if(ph<90){ih=c.h-90;ph=90;}var iw=ih*W/H;
+  G.fillStyle='#14171a';G.fillRect(0,0,cw,c.h);G.imageSmoothingEnabled=false;G.drawImage(lay,(cw-iw)/2,0,iw,ih);
+  var rel=cost(aa,d,s)*(use/N)*(dn?1.03:1)/cost(2,2,2);
+  /* AA bo‘yicha vaqt va shovqin egri chizig‘i */
+  var L=34,R=cw-12,T=ih+16,B=c.h-14,tm=cost(8,d,s),n1=null,n2=null,a2;
+  for(a2=1;a2<=8;a2++){var xp=L+(R-L)*(a2-1)/7,q1=[xp,B-(B-T)*cost(a2,d,s)/tm],q2=[xp,B-(B-T)/a2];if(n1){M3D.line(G,n1,q1,'#ffb347',2);M3D.line(G,n2,q2,'#5fb8ff',2);}n1=q1;n2=q2;G.fillStyle='#9aa7b0';G.font='10px sans-serif';G.fillText(String(a2),xp-3,c.h-3);if(a2===aa)M3D.line(G,[xp,T],[xp,B],'#ffffff',1);}
+  G.font='11px sans-serif';G.fillStyle='#ffb347';G.fillText('vaqt',L,T-5);G.fillStyle='#5fb8ff';G.fillText('shovqin',L+44,T-5);
+  $id('m13-aa-v').textContent=aa;$id('m13-df-v').textContent=d;$id('m13-sp-v').textContent=s;
+  $id('m13-out').innerHTML='Kamera nurlari: <b>'+aa*aa+'</b>/piksel · Diffuse: <b>'+aa*aa*d*d+'</b> · Specular: <b>'+aa*aa*s*s+'</b> · Nisbiy vaqt: <b>'+rel.toFixed(2)+'×</b> (2/2/2 = 1) · Shartli shovqin: <b>'+(res*100).toFixed(1)+'</b>. '+(dn?'Denoiser tez tozalaydi, lekin mayda tafsilotni yuvishi mumkin.':'Egri chiziq: vaqt AA bilan tez o‘sadi, shovqin esa sekin kamayadi.');}
+['m13-aa','m13-df','m13-sp','m13-ad','m13-dn'].forEach(function(i){bind(i,draw);});M3D.onResize(draw);draw();
 })();
 </script>
 <section class="final" id="natija">
@@ -1124,7 +1095,7 @@ M3D.orbit(cv,cam,draw);M3D.onResize(draw);draw();
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
 </section>
-<nav class="pager"><a class="prev" href="07_Materiallar_va_Slate_Material_Editor.html"><small>← Oldingi dars</small><b>7-modul. Materiallar va Slate Material Editor</b></a><a class="next" href="09_Yoruglik.html"><small>Keyingi dars →</small><b>9-modul. Yorug‘lik</b></a></nav>
+<nav class="pager"><a class="prev" href="12_Kameralar.html"><small>← Oldingi dars</small><b>12-modul. Kameralar</b></a><a class="next" href="14_Environment_Effects_va_kompozit.html"><small>Keyingi dars →</small><b>14-modul. Environment, Effects va kompozit</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «3ds Max: asboblar atlasi» muallif kursi · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
 </main>
 </div>
