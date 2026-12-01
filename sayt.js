@@ -31,7 +31,7 @@
       if (!m) { return null; }
       var n = parseInt(m[2], 10), mz = m[1] === "1";
       if (m[1] === "3" && this.tur3) { return { raqam: n, kalit: "l" + n, post: n + this.tur3.post, fayl: n + this.tur3.fayl }; }
-      return { raqam: n, kalit: (mz ? "m" : "a") + n, post: n + (mz ? "-sex" : "-amaliy mashg‘ulot"), fayl: n + (mz ? "-maruza" : "-amaliy") };
+      return { raqam: n, kalit: (mz ? "m" : "a") + n, post: n + (mz ? "-modul" : "-amaliy mashg‘ulot"), fayl: n + (mz ? "-maruza" : "-amaliy") };
     },
     ichkiRe: /\/[123]_[^\/]+\/\d{2}_/,
     chuqurRe: /\/[123]_[^\/]+\/[^\/]*$/,

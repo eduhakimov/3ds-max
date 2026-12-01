@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3-sex. Editable Poly bilan modellashtirish — 3ds Max: asboblar atlasi</title>
-<meta name="description" content="Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu sexda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.">
+<title>3-modul. Editable Poly bilan modellashtirish — 3ds Max: asboblar atlasi</title>
+<meta name="description" content="Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu modulda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/03_Editable_Poly_bilan_modellashtirish.html">
 <meta name="theme-color" content="#0E1114">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 </style>
 </head>
 <body data-prog="max">
-<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "max", "title": "Editable Poly bilan modellashtirish", "lead": "Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu sexda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Beshta sub-obyekt darajasidan vazifaga mosini tanlay olasiz", "Extrude, Bevel, Inset, Bridge, Connect va Cut asboblarini farqlab ishlata olasiz", "Loop, Ring, Soft Selection va Symmetry bilan tahrirni tezlashtira olasiz", "Quad, tri va n-gon oqibatlarini tushunib, toza topologiya qura olasiz", "Subdivision va Smoothing Groups farqini tushuntira olasiz"], "plan": ["Sub-obyekt darajalari: Vertex, Edge, Border, Polygon, Element", "Extrude, Bevel, Inset, Bridge, Connect va Cut", "Loop va Ring, Soft Selection, Symmetry", "Topologiya qoidalari, Subdivision Surface va Smoothing Groups"], "file": "03_Editable_Poly_bilan_modellashtirish.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M03", "kind": "maruza", "num": 3, "prog": "max", "title": "Editable Poly bilan modellashtirish", "lead": "Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu modulda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Beshta sub-obyekt darajasidan vazifaga mosini tanlay olasiz", "Extrude, Bevel, Inset, Bridge, Connect va Cut asboblarini farqlab ishlata olasiz", "Loop, Ring, Soft Selection va Symmetry bilan tahrirni tezlashtira olasiz", "Quad, tri va n-gon oqibatlarini tushunib, toza topologiya qura olasiz", "Subdivision va Smoothing Groups farqini tushuntira olasiz"], "plan": ["Sub-obyekt darajalari: Vertex, Edge, Border, Polygon, Element", "Extrude, Bevel, Inset, Bridge, Connect va Cut", "Loop va Ring, Soft Selection, Symmetry", "Topologiya qoidalari, Subdivision Surface va Smoothing Groups"], "file": "03_Editable_Poly_bilan_modellashtirish.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">3ds</span><span>3ds Max: asboblar atlasi</span></a>
-  <span class="crumb">/ Sex / 3-sex</span>
+  <span class="crumb">/ Modul / 3-modul</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Sex · Autodesk 3ds Max 2027</span>
+  <span class="kicker">Modul · Autodesk 3ds Max 2027</span>
   <h1>Editable Poly bilan modellashtirish</h1>
-  <p class="lead">Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu sexda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.</p>
+  <p class="lead">Editable Poly — 3ds Max’ning asosiy ustaxonasi: nuqta, qirra va yoqlarni qo‘l bilan boshqarib, qutidan telefon, mebel yoki bino yasaladi. Bu modulda sub-obyektlar, asosiy poligon asboblari va toza topologiya qoidalarini o‘rganamiz.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>3-sex</b></span>
+    <span class="chip">:ik-kitob: <b>3-modul</b></span>
     <span class="chip">⏱ <b>3 akademik soat (120 daqiqa)</b></span>
     <span class="chip">🧊 <b>3D simulyatorlar</b> · 3ds Max 2027</span>
     <span class="chip">⚡ Toza to‘r — silliq model</span>
   </div>
   <div class="num">03</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Beshta sub-obyekt darajasidan vazifaga mosini tanlay olasiz</li><li>Extrude, Bevel, Inset, Bridge, Connect va Cut asboblarini farqlab ishlata olasiz</li><li>Loop, Ring, Soft Selection va Symmetry bilan tahrirni tezlashtira olasiz</li><li>Quad, tri va n-gon oqibatlarini tushunib, toza topologiya qura olasiz</li><li>Subdivision va Smoothing Groups farqini tushuntira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Sex tarkibi</h4><ol class="plan"><li>Sub-obyekt darajalari: Vertex, Edge, Border, Polygon, Element</li><li>Extrude, Bevel, Inset, Bridge, Connect va Cut</li><li>Loop va Ring, Soft Selection, Symmetry</li><li>Topologiya qoidalari, Subdivision Surface va Smoothing Groups</li></ol></div></div><div class="pyto"><p>Poligonni bosib tanlang, miqdorni suring, keyin «Qo‘llash»ni bosing. Xato bo‘lsa, «Bekor qilish» bor.</p></div></section>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Beshta sub-obyekt darajasidan vazifaga mosini tanlay olasiz</li><li>Extrude, Bevel, Inset, Bridge, Connect va Cut asboblarini farqlab ishlata olasiz</li><li>Loop, Ring, Soft Selection va Symmetry bilan tahrirni tezlashtira olasiz</li><li>Quad, tri va n-gon oqibatlarini tushunib, toza topologiya qura olasiz</li><li>Subdivision va Smoothing Groups farqini tushuntira olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Sub-obyekt darajalari: Vertex, Edge, Border, Polygon, Element</li><li>Extrude, Bevel, Inset, Bridge, Connect va Cut</li><li>Loop va Ring, Soft Selection, Symmetry</li><li>Topologiya qoidalari, Subdivision Surface va Smoothing Groups</li></ol></div></div><div class="pyto"><p>Poligonni bosib tanlang, miqdorni suring, keyin «Qo‘llash»ni bosing. Xato bo‘lsa, «Bekor qilish» bor.</p></div></section>
 <div class="hook"><b class="q">Bitta qutidan o‘yin qahramonining uyi chiqadimi?</b><p>Chiqadi. Tom yoqini ko‘tarasiz, derazalar uchun yoqni ichkariga kiritasiz, eshikni botirasiz. O‘yinlardagi juda ko‘p narsa shunday — oddiy shakldan, poligonlarni qadamma-qadam siljitib qurilgan.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
@@ -862,7 +862,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
 <h2>Yakuniy test</h2>
-<div class="w-quiz" data-title="3-sex bo‘yicha test"><script type="application/json">
+<div class="w-quiz" data-title="3-modul bo‘yicha test"><script type="application/json">
 [
 {
 "q": "Ochiq teshik atrofidagi chegarani tanlaydigan daraja?",
@@ -1162,7 +1162,7 @@ M3D.onResize(draw);mesh=M3D.box(4,3,2.4,3,2,2);setLevel('p');
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
 </section>
-<nav class="pager"><a class="prev" href="02_Obyektlar_primitivlar_tanlash_va_transformatsiya.html"><small>← Oldingi dars</small><b>2-sex. Obyektlar: primitivlar, tanlash va transformatsiya</b></a><a class="next" href="04_Modifikatorlar_toplami.html"><small>Keyingi dars →</small><b>4-sex. Modifikatorlar to‘plami</b></a></nav>
+<nav class="pager"><a class="prev" href="02_Obyektlar_primitivlar_tanlash_va_transformatsiya.html"><small>← Oldingi dars</small><b>2-modul. Obyektlar: primitivlar, tanlash va transformatsiya</b></a><a class="next" href="04_Modifikatorlar_toplami.html"><small>Keyingi dars →</small><b>4-modul. Modifikatorlar to‘plami</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «3ds Max: asboblar atlasi» muallif kursi · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
 </main>
 </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4-sex. Modifikatorlar to‘plami — 3ds Max: asboblar atlasi</title>
-<meta name="description" content="Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu sexda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.">
+<title>4-modul. Modifikatorlar to‘plami — 3ds Max: asboblar atlasi</title>
+<meta name="description" content="Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu modulda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.">
 <meta name="author" content="Hakimov Bahtiyorjon Muzaffar o‘g‘li">
 <link rel="canonical" href="https://eduhakimov.github.io/3ds-max/1_Maruza_darslari/04_Modifikatorlar_toplami.html">
 <meta name="theme-color" content="#0E1114">
@@ -611,11 +611,11 @@ code{color:var(--accent)}
 </style>
 </head>
 <body data-prog="max">
-<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "max", "title": "Modifikatorlar to‘plami", "lead": "Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu sexda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Modifier Stack pastdan yuqoriga qanday hisoblanishini tushuntira olasiz", "Collapse, Copy, Instance va Make Unique amallarini o‘rinli ishlata olasiz", "Bend, Taper, Twist, Noise va Noise Plus bilan shaklni o‘zgartira olasiz", "Shell, TurboSmooth, Chamfer, FFD va Lattice’ni vazifaga qarab tanlay olasiz", "Array, Boolean va Retopology modifikatorlarining o‘rnini ayta olasiz"], "plan": ["Modifier Stack ishlash tartibi, yig‘ish (Collapse) va nusxalar", "Shakl o‘zgartiruvchilar: Bend, Taper, Twist, Noise va Noise Plus", "Strukturaviy: Shell, TurboSmooth, Chamfer, FFD va Lattice", "Array, Boolean va Retopology modifikatorlari (2027 yangiliklari bilan)"], "file": "04_Modifikatorlar_toplami.html"}</script>
+<script type="application/json" id="lesson-meta">{"id": "M04", "kind": "maruza", "num": 4, "prog": "max", "title": "Modifikatorlar to‘plami", "lead": "Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu modulda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.", "duration": "3 akademik soat (120 daqiqa)", "goals": ["Modifier Stack pastdan yuqoriga qanday hisoblanishini tushuntira olasiz", "Collapse, Copy, Instance va Make Unique amallarini o‘rinli ishlata olasiz", "Bend, Taper, Twist, Noise va Noise Plus bilan shaklni o‘zgartira olasiz", "Shell, TurboSmooth, Chamfer, FFD va Lattice’ni vazifaga qarab tanlay olasiz", "Array, Boolean va Retopology modifikatorlarining o‘rnini ayta olasiz"], "plan": ["Modifier Stack ishlash tartibi, yig‘ish (Collapse) va nusxalar", "Shakl o‘zgartiruvchilar: Bend, Taper, Twist, Noise va Noise Plus", "Strukturaviy: Shell, TurboSmooth, Chamfer, FFD va Lattice", "Array, Boolean va Retopology modifikatorlari (2027 yangiliklari bilan)"], "file": "04_Modifikatorlar_toplami.html"}</script>
 <header class="topbar">
   <button class="icon-btn toc-toggle" id="tocBtn" type="button" aria-label="Mundarija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <a class="brand" href="../index.html"><span class="logo">3ds</span><span>3ds Max: asboblar atlasi</span></a>
-  <span class="crumb">/ Sex / 4-sex</span>
+  <span class="crumb">/ Modul / 4-modul</span>
   <div class="actions">
     <a class="icon-btn" href="../index.html" aria-label="Bosh sahifa" title="Bosh sahifa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzu rangini almashtirish" title="Qorong‘i / yorug‘ rejim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -631,18 +631,18 @@ code{color:var(--accent)}
 </aside>
 <main>
 <header class="hero">
-  <span class="kicker">Sex · Autodesk 3ds Max 2027</span>
+  <span class="kicker">Modul · Autodesk 3ds Max 2027</span>
   <h1>Modifikatorlar to‘plami</h1>
-  <p class="lead">Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu sexda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.</p>
+  <p class="lead">Modifikator — obyekt ustiga kiyiladigan «filtr»: egadi, buraydi, qalinlik beradi, silliqlaydi. Asl geometriya saqlanib qoladi, tartibni almashtirsangiz natija ham o‘zgaradi. Bu modulda Modifier Stack mantig‘ini va eng kerakli modifikatorlarni ochamiz.</p>
   <div class="meta">
-    <span class="chip">:ik-kitob: <b>4-sex</b></span>
+    <span class="chip">:ik-kitob: <b>4-modul</b></span>
     <span class="chip">⏱ <b>3 akademik soat (120 daqiqa)</b></span>
     <span class="chip">🧊 <b>3D simulyatorlar</b> · 3ds Max 2027</span>
     <span class="chip">⚡ Tartib natijani hal qiladi</span>
   </div>
   <div class="num">04</div>
 </header>
-<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Modifier Stack pastdan yuqoriga qanday hisoblanishini tushuntira olasiz</li><li>Collapse, Copy, Instance va Make Unique amallarini o‘rinli ishlata olasiz</li><li>Bend, Taper, Twist, Noise va Noise Plus bilan shaklni o‘zgartira olasiz</li><li>Shell, TurboSmooth, Chamfer, FFD va Lattice’ni vazifaga qarab tanlay olasiz</li><li>Array, Boolean va Retopology modifikatorlarining o‘rnini ayta olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Sex tarkibi</h4><ol class="plan"><li>Modifier Stack ishlash tartibi, yig‘ish (Collapse) va nusxalar</li><li>Shakl o‘zgartiruvchilar: Bend, Taper, Twist, Noise va Noise Plus</li><li>Strukturaviy: Shell, TurboSmooth, Chamfer, FFD va Lattice</li><li>Array, Boolean va Retopology modifikatorlari (2027 yangiliklari bilan)</li></ol></div></div><div class="pyto"><p>Simulyatorda Bend va Twist o‘rnini almashtiring. Bir xil raqamlar, boshqa shakl!</p></div></section>
+<section class="sec" data-toc="Maqsad va reja" data-no="★"><h2>Dars maqsadi va rejasi</h2><div class="grid c2"><div class="card"><h4 style="margin-top:0;color:var(--accent)">Dars yakunida siz…</h4><ul class="clean"><li>Modifier Stack pastdan yuqoriga qanday hisoblanishini tushuntira olasiz</li><li>Collapse, Copy, Instance va Make Unique amallarini o‘rinli ishlata olasiz</li><li>Bend, Taper, Twist, Noise va Noise Plus bilan shaklni o‘zgartira olasiz</li><li>Shell, TurboSmooth, Chamfer, FFD va Lattice’ni vazifaga qarab tanlay olasiz</li><li>Array, Boolean va Retopology modifikatorlarining o‘rnini ayta olasiz</li></ul></div><div class="card"><h4 style="margin-top:0;color:var(--accent)">Modul tarkibi</h4><ol class="plan"><li>Modifier Stack ishlash tartibi, yig‘ish (Collapse) va nusxalar</li><li>Shakl o‘zgartiruvchilar: Bend, Taper, Twist, Noise va Noise Plus</li><li>Strukturaviy: Shell, TurboSmooth, Chamfer, FFD va Lattice</li><li>Array, Boolean va Retopology modifikatorlari (2027 yangiliklari bilan)</li></ol></div></div><div class="pyto"><p>Simulyatorda Bend va Twist o‘rnini almashtiring. Bir xil raqamlar, boshqa shakl!</p></div></section>
 <div class="hook"><b class="q">Instagram filtrlari tartibini almashtirsangiz, surat o‘zgaradimi?</b><p>Ko‘pincha ha. 3ds Max’da modifikatorlar ham navbat bilan ishlaydi: avval burab keyin egish bilan avval egib keyin burash — ikki xil shakl. Yaxshi tomoni: har bosqichni istalgan payt qaytib sozlaysiz.</p></div>
 
 <section class="sec" data-toc="Tayanch iboralar" data-sub="Lug‘at">
@@ -776,7 +776,7 @@ code{color:var(--accent)}
 <tr><td><b>Symmetry</b></td><td>Yarmini aks ettiradi va choklarni ulaydi</td><td>Modifier List</td><td>Simmetrik model</td></tr>
 <tr><td><b>Slice</b></td><td>Tekislik bilan kesadi yoki bir qismini olib tashlaydi</td><td>Modifier List</td><td>Kesim ko‘rinishi</td></tr>
 <tr><td><b>Optimize / ProOptimizer</b></td><td>Poligon sonini kamaytiradi</td><td>Modifier List</td><td>Og‘ir modelni yengillashtirish</td></tr>
-<tr><td><b>UVW Map</b></td><td>Tekstura proyeksiyasini beradi</td><td>Modifier List</td><td>Tez UV (8-sexda batafsil)</td></tr>
+<tr><td><b>UVW Map</b></td><td>Tekstura proyeksiyasini beradi</td><td>Modifier List</td><td>Tez UV (8-modulda batafsil)</td></tr>
 </tbody></table></div>
 <div class="callout tip"><span class="ct">Tavsiya etiladigan tartib</span><p>Ko‘p qattiq yuzali modellarda: Editable Poly → Symmetry → Shell → Chamfer → TurboSmooth. Bu qat’iy qonun emas: har safar natijani tekshiring. TurboSmooth odatda yuqoriroqda turadi, chunki undan keyingi har amal ko‘p poligon ustida ishlaydi.</p></div>
 <div class="w-match" data-title="Vazifa va modifikator"><script type="application/json">
@@ -830,7 +830,7 @@ code{color:var(--accent)}
 <tr><td><b>Smart Bevel</b></td><td>Boolean kesishmalarini yumaloqlash (2027)</td><td>O‘z versiyangiz Help’ida joyini tekshiring</td><td>Qattiq yuzali modelning choklari</td></tr>
 <tr><td><b>Retopology modifier</b></td><td>Maqsadli zichlik bo‘yicha yangi to‘r hisoblaydi</td><td>Modifier List</td><td>Skan, CAD yoki Boolean natijasi</td></tr>
 <tr><td><b>Flow Retopology</b></td><td>Retopologiyaning Tools menyusidagi 2027 asbobi</td><td>Tools &gt; Flow Retopology</td><td>Sirtni qayta qurishda</td></tr>
-<tr><td><b>Extrude modifier</b></td><td>Spline’ga qalinlik beradi; 2027’da Custom yo‘nalish qo‘shildi</td><td>Modifier List</td><td>Reja va logotip (5-sex)</td></tr>
+<tr><td><b>Extrude modifier</b></td><td>Spline’ga qalinlik beradi; 2027’da Custom yo‘nalish qo‘shildi</td><td>Modifier List</td><td>Reja va logotip (5-modul)</td></tr>
 </tbody></table></div>
 <div class="callout note"><span class="ct">Retopology’dan oldin</span><p>Katta modelda hisoblash uzoq davom etishi mumkin. Avval faylni saqlang va kichikroq maqsadli qiymatdan boshlang. Natija har doim tekshirilishi kerak: avtomatik to‘r qo‘lda quriladigan topologiyaning to‘liq o‘rnini bosmaydi.</p></div>
 <h3>Dasturda takrorla: protsedural panel</h3>
@@ -859,7 +859,7 @@ code{color:var(--accent)}
 
 <section class="sec" data-toc="Yakuniy test" data-sub="Nazorat">
 <h2>Yakuniy test</h2>
-<div class="w-quiz" data-title="4-sex bo‘yicha test"><script type="application/json">
+<div class="w-quiz" data-title="4-modul bo‘yicha test"><script type="application/json">
 [
 {
 "q": "Modifier Stack qaysi tartibda hisoblanadi?",
@@ -1117,7 +1117,7 @@ M3D.orbit(cv,cam,draw);M3D.onResize(draw);reset();
   <div class="notes-box"></div>
   <div class="row" style="margin-top:16px"><button class="btn sm" id="resetBtn" type="button">↻ Natijalarni tozalash</button></div>
 </section>
-<nav class="pager"><a class="prev" href="03_Editable_Poly_bilan_modellashtirish.html"><small>← Oldingi dars</small><b>3-sex. Editable Poly bilan modellashtirish</b></a><a class="next" href="05_Splinelar_va_ulardan_model_yasash.html"><small>Keyingi dars →</small><b>5-sex. Splinelar va ulardan model yasash</b></a></nav>
+<nav class="pager"><a class="prev" href="03_Editable_Poly_bilan_modellashtirish.html"><small>← Oldingi dars</small><b>3-modul. Editable Poly bilan modellashtirish</b></a><a class="next" href="05_Splinelar_va_ulardan_model_yasash.html"><small>Keyingi dars →</small><b>5-modul. Splinelar va ulardan model yasash</b></a></nav>
 <footer class="foot">© 2026 Hakimov Bahtiyorjon Muzaffar o‘g‘li · «3ds Max: asboblar atlasi» muallif kursi · Andijon davlat universiteti · <a href="../index.html">Kurs sahifasi</a> · <a href="https://eduhakimov.github.io/" rel="author">:ik-uy: Bosh sahifa · eduhakimov.github.io</a></footer>
 </main>
 </div>
